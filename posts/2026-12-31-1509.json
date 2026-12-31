@@ -10,7 +10,7 @@
      "text": "Apple had a third founder. He sold his 10% for $800",
      "photo": {
       "person": "Steve Jobs",
-      "with": "171731003",
+      "with": "42563554",
       "mood": "gold",
       "face": 0.3,
       "panels": [
@@ -33,7 +33,8 @@
       "people": [
        {
         "person": "Steve Jobs",
-        "with": "42563554"
+        "with": "42563554",
+        "same": true
        },
        {
         "person": "Steve Wozniak",
@@ -93,18 +94,18 @@
     {
      "text": "His one regret? Selling his contract for $500. It later sold for $2.5 million",
      "photo": {
-      "person": "Steve Wozniak",
-      "with": "63357892",
-      "mood": "violet",
-      "face": 0.27
+      "thing": "The Apple Museum Foundation - Apple I",
+      "backup": "Apple I at the Smithsonian",
+      "mood": "gold"
      }
     },
     {
      "text": "Follow line, filled in by the program",
      "photo": {
-      "thing": "IPhone 4s Close-up",
-      "backup": "IPhone 14 Pro",
-      "mood": "violet"
+      "thing": "Apple Store (Fifth Avenue)",
+      "with": "panoramio",
+      "backup": "Apple Store 5th Avenue",
+      "mood": "fire"
      }
     }
    ],
