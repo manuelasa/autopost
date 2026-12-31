@@ -52,14 +52,17 @@ def words(ref):
 
 # ---------- lettering ----------
 _foil = None
-def text(t, size, gold=False, width=1000):
+def text(t, size, gold=False, width=1000, edge=0):
     global _foil
     _foil = _foil or look.foil(1200, 700, A._rgb(A.CFG["accent"]), A._rgb(A.CFG["accent_dark"]))
     f = ImageFont.truetype(A.FONT, size)
     while max(f.getlength(x) for x in t.split("\n")) > width: size -= 4; f = ImageFont.truetype(A.FONT, size)
     ls = t.split("\n"); lh = int(size * .95); w = int(max(f.getlength(x) for x in ls)) + 90; h = lh * len(ls) + 90; m = Image.new("L", (w, h)); d = ImageDraw.Draw(m)
     for n, x in enumerate(ls): d.text((w / 2, 40 + n * lh), x, font=f, fill=255, anchor="ma")
-    a = np.asarray(m).astype(np.float32) / 255; sh = np.clip(cv2.GaussianBlur(a, (0, 0), 12) * 1.7, 0, .9)
+    a = np.asarray(m).astype(np.float32) / 255; rim = 0
+    if edge:  # black outline, so captions read on any background
+        rim = cv2.GaussianBlur(cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * edge + 1,) * 2)), (0, 0), 1)
+    sh = np.maximum(rim, np.clip(cv2.GaussianBlur(a, (0, 0), 12) * 1.7, 0, .9))
     c = look.f32(_foil.crop((0, 0, w, h))) if gold else np.ones((h, w, 3), np.float32)
     return np.dstack([c * a[..., None], a + sh * (1 - a)]).astype(np.float32)
 
@@ -74,7 +77,8 @@ def groups(ws):
     """Short caption lines that follow the voice."""
     out, cur = [], []
     for n, (s, e, t) in enumerate(ws):
-        if cur and (s - cur[-1][1] > .7 or len(" ".join(x[2] for x in cur) + t) > 21 or len(cur) >= 4 or cur[-1][2][-1] in ".,?!;:"): out.append(cur); cur = []
+        line = " ".join(x[2] for x in cur); last = line[-1:]
+        if cur and (s - cur[-1][1] > .7 or len(line + t) > 23 or len(cur) >= 5 or last in ".?!" or (last in ",;:" and len(cur) >= 3)): out.append(cur); cur = []
         cur.append((s, e, t))
     if cur: out.append(cur)
     g = [[c[0][0], c[-1][1], " ".join(x[2] for x in c)] for c in out]
@@ -103,7 +107,7 @@ def spoken(p, rows):
 def frames_of(p):
     """Still parts of the picture: with the logo, and with the follow line for the end."""
     base = np.zeros((H, W, 3), np.uint8); a, b = p["head"]
-    put(base, text(a.upper(), 150), W / 2, 285); put(base, text(b.upper(), 176, True), W / 2, 412)
+    put(base, text(a.upper(), 146), W / 2, 262); put(base, text(b.upper(), 172, True), W / 2, 392)
     base[Y0 - 4:Y0] = base[Y0 + CH:Y0 + CH + 4] = A._rgb(A.CFG["accent_dark"]); end = base.copy()
     lg = Image.open(A.ROOT / "logo.png").convert("RGBA"); lg = lg.resize((330, round(330 * lg.height / lg.width)), Image.LANCZOS); l = np.asarray(lg).astype(np.float32) / 255
     put(base, np.dstack([l[..., :3] * l[..., 3:], l[..., 3]]), W / 2, 1450)
@@ -117,7 +121,7 @@ def render(p, out):
     if sh < 480: raise A.Skip(f"clip is only {sw}x{sh}, needs 480 lines or more")
     rows = [w for r in words(p["clip"]) for w in r["w"]]; caps = groups(spoken(p, rows)); gold = {x.lower() for x in p.get("gold", [])}
     if len(caps) < 4: raise A.Skip("almost nobody speaks in these cuts")
-    art = [(a, b, text(t.upper(), 104, any(g in t.lower() for g in gold))) for a, b, t in caps]
+    art = [(a, b, text(t.upper(), 116, any(g in t.lower() for g in gold), 960, 6)) for a, b, t in caps]
     base, end = frames_of(p); total = sum(round((b - a) * FPS) for a, b in p["cut"]); cw0 = min(sw, sh * W / CH); done = 0; audio = []
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
                             "-maxrate", "12M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-g", "60", str(out / "silent.mp4")], stdin=subprocess.PIPE)
