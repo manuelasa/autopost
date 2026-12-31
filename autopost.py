@@ -216,6 +216,8 @@ def build(p, out, used):
     cap += "\n\n" + " ".join("#" + h.lstrip("#") for h in p.get("hashtags", []))
     if len(cap) > 2200: raise Skip(f"caption is {len(cap)} characters with credits; the limit is 2,200")
     (out / "caption.txt").write_text(cap)
+    pics = " ".join(f'<img src="{f.name}" width="260">' for f in files)
+    (out / "README.md").write_text(f"{pics}\n\n```\n{cap}\n```\n")
     return files, cap, ai
 
 
