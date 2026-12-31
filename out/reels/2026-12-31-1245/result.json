@@ -1,6 +1,6 @@
 {
  "ok": true,
- "seconds": 25.0,
+ "seconds": 20.8,
  "source": "1272x712",
  "captions": [
   "How's the car going?",
@@ -17,13 +17,12 @@
   "I'm going to have to",
   "test run.",
   "Absolutely.",
-  "far, it's been an",
-  "elusive dream in space",
-  "to create a truly",
-  "reusable rocket.",
+  "it's been an elusive",
+  "dream in space to create",
+  "a truly reusable rocket.",
   "That's what we're going",
-  "to try to do with that.",
-  "We've got a kind of a",
-  "boot tile"
- ]
+  "to try to do with that."
+ ],
+ "buffer_id": "6b36729a897ea29066210daf",
+ "due": "2026-12-31T12:45:00-05:00"
 }
