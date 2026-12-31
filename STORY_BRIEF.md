@@ -12,7 +12,8 @@ Morning run fills 09:30, 12:30 and 15:30. Afternoon run fills 18:30 and 21:30.
    Cover 4 to 12 words, other slides under 14 words.
 5. Choose a picture for each slide:
    - `{"person": "Full Name"}`: a real celebrity. The program finds a licensed photo and writes the credit.
-   - `{"thing": "Apple Park"}`: a real place or object, found the same way.
+   - `{"thing": "Apple Park"}`: a real place or object, found the same way. Add `"backup": "New York City"` with a second, easier place.
+     Prefer specific, striking subjects ("Cape Sounion", not "Greece").
    - `{"file": "images/DATE/x.jpg", "ai": true}`: scene made in Magnific. `ai` is false for Magnific stock photos.
    Movies: use the actors with `person`, plus Magnific scenes that suggest the story without showing the character.
    Never generate a real person, a studio character, a logo or a film still in Magnific.

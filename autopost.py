@@ -43,7 +43,15 @@ def _plain(meta, key):
     return re.sub(r"\s+", " ", v).strip()
 
 
-def _search(q, width=1200):
+def _search(q, width=1200, tries=3):
+    """The search sometimes answers with nothing by mistake, so an empty answer is asked again."""
+    for i in range(tries):
+        pages = [p for p in _search_once(q, width) if p.get("imageinfo")]
+        if pages or i == tries - 1: return pages
+        time.sleep(4 * (i + 1))
+
+
+def _search_once(q, width):
     j = _get("https://commons.wikimedia.org/w/api.php", format="json", action="query",
              generator="search", gsrnamespace=6, gsrlimit=50,
              gsrsearch=f"{q} filetype:bitmap filew:>{width}", prop="imageinfo", iiprop="size|url|extmetadata",
@@ -197,6 +205,7 @@ def check(p):
 
 def build(p, out, used):
     check(p); out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("*.*"): old.unlink()
     credits, taken, files, ai = [], set(), [], False
     for i, s in enumerate(p["slides"]):
         ph = s["photo"]; box, note = None, ""
@@ -204,7 +213,11 @@ def build(p, out, used):
             img = Image.open(ROOT / ph["file"]).convert("RGB"); ai |= bool(ph.get("ai"))
         else:
             person = "person" in ph
-            img, box, c = commons_photo(ph["person" if person else "thing"], person, used, taken)
+            try:
+                img, box, c = commons_photo(ph["person" if person else "thing"], person, used, taken)
+            except Skip:
+                if "backup" not in ph: raise
+                img, box, c = commons_photo(ph["backup"], False, used, taken)
             credits.append((i + 1, credit(c))); note = f"Photo: {c['artist'][:40]} / {c['licence']}"
         f = out / f"{i + 1:02d}.jpg"
         render(s["text"], img, box, i == 0, note).save(f, quality=93); files.append(f)
@@ -248,7 +261,8 @@ def main():
         used = json.loads(USED.read_text()) if USED.exists() else {}; res = []
         for n, p in enumerate(day["posts"], 1):
             try:
-                files, cap, ai = build(p, outdir / f"{n:02d}", used)
+                trial = dict(used)
+                files, cap, ai = build(p, outdir / f"{n:02d}", trial); used = trial
                 res.append(dict(n=n, slot=p["slot"], ok=True, ai=ai, files=[f.relative_to(ROOT).as_posix() for f in files]))
                 print(f"post {n}: ready, {len(files)} slides")
             except (Skip, requests.RequestException, OSError) as e:

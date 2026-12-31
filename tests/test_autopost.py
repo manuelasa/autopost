@@ -60,3 +60,10 @@ def test_buffer_request(monkeypatch):
     A.queue([A.ROOT / "out/d/01/01.jpg"], "cap", True, dt.datetime(2026, 12, 28, 9, 30, tzinfo=A.ZoneInfo("America/New_York")))
     assert got["dueAt"] == "2026-12-28T14:30:00.000Z" and got["metadata"]["instagram"]["isAiGenerated"]
     assert got["assets"][0]["image"]["url"] == "https://raw.githubusercontent.com/o/r/abc/out/d/01/01.jpg"
+
+
+def test_empty_search_is_retried(monkeypatch):
+    import autopost as a
+    answers = [[], [], [{"pageid": 1, "imageinfo": [{}]}]]
+    monkeypatch.setattr(a, "_search_once", lambda q, w: answers.pop(0)); monkeypatch.setattr(a.time, "sleep", lambda s: None)
+    assert len(a._search("x")) == 1
