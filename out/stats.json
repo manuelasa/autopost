@@ -1,9 +1,9 @@
 [
  {
   "what": "carousel 2026-12-31-1021",
-  "status": "sending",
-  "sent": null,
-  "link": null,
+  "status": "sent",
+  "sent": "2026-12-31T15:26:49.105Z",
+  "link": "https://www.instagram.com/p/Dhni4g8mzat/",
   "error": null,
   "metrics": {}
  },
