@@ -1,0 +1,82 @@
+{
+ "date": "2026-12-28",
+ "posts": [
+  {
+   "slot": "09:30",
+   "slides": [
+    {
+     "text": "How big the Sun looks from every planet",
+     "photo": {
+      "file": "images/sun/cover.png"
+     }
+    },
+    {
+     "text": "On Mercury, the Sun looks 2.6 times wider than on Earth",
+     "photo": {
+      "file": "images/sun/mercury.png"
+     }
+    },
+    {
+     "text": "From Venus it would be 1.4 times wider, if clouds didn't hide it",
+     "photo": {
+      "file": "images/sun/venus.png"
+     }
+    },
+    {
+     "text": "This is the Sun you know",
+     "photo": {
+      "file": "images/sun/earth.png"
+     }
+    },
+    {
+     "text": "On Mars it shrinks to two thirds the size",
+     "photo": {
+      "file": "images/sun/mars.png"
+     }
+    },
+    {
+     "text": "From Jupiter it is only a fifth as wide",
+     "photo": {
+      "file": "images/sun/jupiter.png"
+     }
+    },
+    {
+     "text": "From Saturn it is a tenth as wide",
+     "photo": {
+      "file": "images/sun/saturn.png"
+     }
+    },
+    {
+     "text": "From Uranus it is a tiny bright dot",
+     "photo": {
+      "file": "images/sun/uranus.png"
+     }
+    },
+    {
+     "text": "From Neptune it is 30 times smaller than ours",
+     "photo": {
+      "file": "images/sun/neptune.png"
+     }
+    },
+    {
+     "text": "Follow now for the facts everyone scrolls past",
+     "photo": {
+      "file": "images/sun/earth.png"
+     }
+    }
+   ],
+   "caption": "Same Sun, eight very different skies.\n\nWhich one would you want to wake up to?",
+   "hashtags": [
+    "Space",
+    "Sun",
+    "Planets",
+    "Astronomy",
+    "Science"
+   ],
+   "sources": [
+    "NASA planetary fact sheet: distance from Sun",
+    "Calculated: apparent width is inversely proportional to distance"
+   ]
+  }
+ ]
+}

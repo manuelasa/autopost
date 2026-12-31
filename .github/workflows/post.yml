@@ -1,0 +1,40 @@
+name: Make and queue posts
+on:
+  push:
+    paths: ["posts/*.json"]
+  workflow_dispatch:
+    inputs:
+      file: {description: "Story file, e.g. posts/2026-12-28-am.json", required: true}
+permissions: {contents: write}
+concurrency: autopost
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
+      INPUT_FILE: ${{ inputs.file }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Find the story files
+        run: |
+          if [ -n "$INPUT_FILE" ]; then printf '%s\n' "$INPUT_FILE" > /tmp/files
+          else git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- 'posts/*.json' > /tmp/files; fi
+          cat /tmp/files
+      - name: Fetch photos and make slides
+        run: while read -r f; do python autopost.py "$f"; done < /tmp/files
+      - name: Save the slides so Buffer can load them
+        run: |
+          git config user.name autopost; git config user.email autopost@users.noreply.github.com
+          git add out used_photos.json; git commit -m "Slides" || true
+          git pull --rebase; git push
+          echo "MEDIA_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Queue in Buffer
+        run: while read -r f; do python autopost.py "$f" --stage publish; done < /tmp/files
+      - name: Save the log
+        if: always()
+        run: git add out; git commit -m "Log" || true; git pull --rebase; git push
