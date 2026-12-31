@@ -9,16 +9,18 @@ That's what the movies made in theaters, not what she was paid.
 
 Which one was the best?
 
-Photos via Wikimedia Commons:
-1. PhilipRomano, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), commons.wikimedia.org/?curid=195791244, cropped and text added
-2. Colleen Sturtevant, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), commons.wikimedia.org/?curid=199235859, cropped and text added
-3. Ioannis karmaniolas, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), commons.wikimedia.org/?curid=95169241, cropped and text added
-4. PhilipRomano, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), commons.wikimedia.org/?curid=195791322, cropped and text added
-5. 83136374@N05, CC BY 4.0 (creativecommons.org/licenses/by/4.0), commons.wikimedia.org/?curid=196771034, cropped and text added
-6. PhilipRomano, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), commons.wikimedia.org/?curid=195791160, cropped and text added
-7. BarabaszO, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), commons.wikimedia.org/?curid=128953105, cropped and text added
-8. Morten Haan, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), commons.wikimedia.org/?curid=70914050, cropped and text added
-9. Mojnsen, CC BY 4.0 (creativecommons.org/licenses/by/4.0), commons.wikimedia.org/?curid=183143576, cropped and text added
+Photos via Wikimedia Commons, all edited (cropped, relit, combined, text added):
+1. PhilipRomano, CC BY-SA 4.0, commons.wikimedia.org/?curid=195791244
+1, 3, 6. Sharon Mollerus, CC BY 2.0, commons.wikimedia.org/?curid=70210882
+1, 5, 6. giggel, CC BY 3.0, commons.wikimedia.org/?curid=60313491
+1, 7. Berthold Werner, CC BY-SA 3.0, commons.wikimedia.org/?curid=8632484
+2. PhilipRomano, CC BY-SA 4.0, commons.wikimedia.org/?curid=195791180
+2. Harald Krichel, CC BY-SA 4.0, commons.wikimedia.org/?curid=173178168
+4. PhilipRomano, CC BY-SA 4.0, commons.wikimedia.org/?curid=195791322
+6. PhilipRomano, CC BY-SA 4.0, commons.wikimedia.org/?curid=195791160
+8. Chris English, CC BY-SA 3.0, commons.wikimedia.org/?curid=57637304
+9. Thomas Wolf , www.foto-tw.de, CC BY-SA 3.0, commons.wikimedia.org/?curid=43944121
+Licences: creativecommons.org/licenses/by-sa/3.0, creativecommons.org/licenses/by-sa/4.0, creativecommons.org/licenses/by/2.0, creativecommons.org/licenses/by/3.0
 Slides made from BY-SA photos are shared under the same licence.
 
 #Zendaya #Movies #SpiderMan #Dune #BoxOffice
