@@ -1,0 +1,130 @@
+{
+ "date": "2026-12-31",
+ "posts": [
+  {
+   "slot": "15:09",
+   "kind": "fact",
+   "block_end": "2026-12-31T14:24:00-05:00",
+   "slides": [
+    {
+     "text": "Apple had a third founder. He sold his 10% for $800",
+     "photo": {
+      "person": "Steve Jobs",
+      "with": "171731003",
+      "mood": "gold",
+      "face": 0.3,
+      "panels": [
+       {
+        "thing": "Apple Fifth Avenue at night",
+        "backup": "Apple Store 5th Avenue",
+        "mood": "ice"
+       },
+       {
+        "thing": "Apple Park aerial view, June 2024",
+        "backup": "Apple Park",
+        "mood": "fire"
+       }
+      ]
+     }
+    },
+    {
+     "text": "In 1976, Steve Jobs was 21 and Steve Wozniak was 25",
+     "photo": {
+      "people": [
+       {
+        "person": "Steve Jobs",
+        "with": "42563554"
+       },
+       {
+        "person": "Steve Wozniak",
+        "with": "88826683"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The third founder was Ronald Wayne, 41. He wrote the contract that started Apple",
+     "photo": {
+      "thing": "The Apple Museum Foundation - Apple I case - replica close up",
+      "backup": "Apple I",
+      "mood": "gold"
+     }
+    },
+    {
+     "text": "He also drew the first Apple logo. So why did he quit?",
+     "photo": {
+      "thing": "Apple II signed by Steve Wozniak in Computerspielemuseum",
+      "backup": "Apple II",
+      "mood": "violet"
+     }
+    },
+    {
+     "text": "Apple borrowed $15,000. If it failed, Wayne feared he could lose his house",
+     "photo": {
+      "person": "Steve Jobs",
+      "with": "89396929",
+      "mood": "red"
+     }
+    },
+    {
+     "text": "So after 12 days he walked away. Apple paid him $800",
+     "photo": {
+      "thing": "Apple Computer 1 (Apple I) from Smithsonian National Museum of American History",
+      "backup": "Apple I at the Smithsonian",
+      "mood": "teal"
+     }
+    },
+    {
+     "text": "Now guess: what is 10% of Apple worth today?",
+     "photo": {
+      "thing": "Apple Park aerial view, June 2024",
+      "backup": "Apple Park",
+      "mood": "fire"
+     }
+    },
+    {
+     "text": "Almost $500 billion",
+     "photo": {
+      "thing": "Apple Fifth Avenue at night",
+      "backup": "Apple Store 5th Avenue",
+      "mood": "ice"
+     }
+    },
+    {
+     "text": "His one regret? Selling his contract for $500. It later sold for $2.5 million",
+     "photo": {
+      "person": "Steve Wozniak",
+      "with": "63357892",
+      "mood": "violet",
+      "face": 0.27
+     }
+    },
+    {
+     "text": "Follow line, filled in by the program",
+     "photo": {
+      "thing": "IPhone 4s Close-up",
+      "backup": "IPhone 14 Pro",
+      "mood": "violet"
+     }
+    }
+   ],
+   "caption": "Ronald Wayne, Apple's third founder, sold his 10% of the company for $800 🍎\n\nIn April 1976 he started Apple with Steve Jobs and Steve Wozniak. He wrote the contract and drew the first logo. Twelve days later he left, because he feared he would have to pay Apple's debts. He later got $1,500 more to give up any claim.\n\nApple is now worth almost $5 trillion, so 10% is almost $500 billion. (His own slice would have shrunk over the years as Apple issued new shares.)\n\nWayne is 92 and says he doesn't regret leaving. In January 2026 the founding contract sold for $2.5 million.\n\n(Pictured: Steve Jobs and Steve Wozniak, not Wayne.)\n\nWould you have stayed or taken the $800?",
+   "hashtags": [
+    "Apple",
+    "SteveJobs",
+    "RonaldWayne",
+    "SteveWozniak",
+    "BusinessHistory"
+   ],
+   "why": "send and comment: almost everyone uses Apple, the $800 to $500 billion gap is hard to believe, and the closing question is easy to answer",
+   "sources": [
+    "https://fortune.com/article/apple-third-cofounder-ronald-wayne-missed-billionaire-opportunity-no-regrets-gen-z-advice-steve-jobs-steve-wozniak/",
+    "https://www.mensjournal.com/news/ronald-wayne-apple-10-percent-stake-800-dollars",
+    "https://en.wikipedia.org/wiki/Ronald_Wayne",
+    "https://news.artnet.com/art-world/apple-contract-constitution-christies-sale-2720751",
+    "https://www.macrumors.com/2025/11/26/apples-founding-papers-auction-4-million/",
+    "https://companiesmarketcap.com/apple/marketcap/"
+   ]
+  }
+ ]
+}
