@@ -93,3 +93,5 @@ picks ONE story that broke inside that block, and posts it about 45 minutes late
 ## Same name, wrong person
 Two famous people can share a name (Jon Favreau the film director and Jon Favreau the Obama speechwriter). The photo search only matches names.
 For every person, read the photo title and description and make sure it is the right one (job, event, place). If it is not certain, use a place or object instead.
+
+To store a previewed fact carousel in the reserve: `python safety.py store posts/NAME.json`, then commit and push.

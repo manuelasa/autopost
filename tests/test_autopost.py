@@ -116,3 +116,23 @@ def test_guide():
     for k, v in dict(hashtags=["viral", "a", "b"], caption="Short", slides=p["slides"][:5]).items():
         assert guide.problems(dict(copy.deepcopy(p), **{k: v}))
     assert any("bait" in x for x in guide.problems(dict(p, caption=p["caption"] + " Tag 3 friends below")))
+
+
+def test_reserve_posts_the_exact_slides(tmp_path, monkeypatch):
+    import datetime as dt, json, safety
+    from zoneinfo import ZoneInfo
+    monkeypatch.setattr(safety, "ROOT", tmp_path)
+    monkeypatch.setattr(safety, "CFG", dict(publish=True, timezone="America/New_York", slots=["10:21"], reel_slots=[]))
+    (tmp_path / "posts").mkdir(); (tmp_path / "out/x/01").mkdir(parents=True)
+    (tmp_path / "posts/x.json").write_text(json.dumps(dict(date="2027-01-05", posts=[dict(slot="10:21", kind="fact")])))
+    (tmp_path / "out/x/01/01.jpg").write_bytes(b"seen"); (tmp_path / "out/x/01/caption.txt").write_text("c")
+    (tmp_path / "out/x/result.json").write_text(json.dumps([dict(n=1, ok=True, ai=False)]))
+    safety.store("posts/x.json")
+    class Clock(dt.datetime):
+        @classmethod
+        def now(cls, tz=None): return cls(2027, 1, 2, 10, 50, tzinfo=tz)
+    monkeypatch.setattr(safety.dt, "datetime", Clock); safety.main()
+    out = tmp_path / "out/2027-01-02-1021-reserve"; r = json.loads((out / "result.json").read_text())[0]
+    assert (tmp_path / r["files"][0]).read_bytes() == b"seen" and (out / "01/caption.txt").exists()
+    d = json.loads((tmp_path / "posts/2027-01-02-1021-reserve.json").read_text())
+    assert d["date"] == "2027-01-02" and d["posts"][0]["ok"] and not list((tmp_path / "reserve/posts").iterdir())

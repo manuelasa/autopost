@@ -35,6 +35,7 @@ A Reel is a real clip of a real person speaking, with our own storyline on top. 
 ## The reserve
 `reserve/reels/` and `reserve/posts/` hold finished posts without `ok`. The safety net posts the oldest one if a slot is still empty 25 minutes after its time.
 Keep at least 3 of each. To add one: preview it in `reels/` or `posts/` (any future date and slot), then move the file into the reserve and delete its preview folder in `out/`.
+For a carousel, run `python safety.py store posts/NAME.json` instead: it keeps the exact slides you looked at, so the same ones are posted.
 Reserve carousels are always `"kind": "fact"`, so they never go out of date.
 
 ## 5. Clips already found (tick off by using them; add new finds here)

@@ -23,7 +23,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq ffmpeg > /dev/null; pip install -q -r requirements.txt faster-whisper
           f="${{ steps.plan.outputs.file }}"; case "$f" in
-            posts/*) python autopost.py "$f"; python autopost.py "$f" --stage publish;;
+            posts/*) [ -f "out/$(basename "$f" .json)/result.json" ] || python autopost.py "$f"; python autopost.py "$f" --stage publish;;
             reels/*) python reel_make.py "$f"; python reel_make.py "$f" --publish;; esac
       - if: always()
         run: |
