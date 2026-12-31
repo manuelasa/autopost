@@ -65,7 +65,14 @@ picks ONE story that broke inside that block, and posts it about 45 minutes late
    Movies: use the actors plus places or Magnific scenes that suggest the story. No film stills, posters, costumes,
    studio characters or logos. Never generate a real person or change someone's face or body.
    Use at most 6 people per post, so the credits fit in the caption.
-6. Caption under 900 characters: second hook, short story with exact numbers, a question. Up to 5 hashtags.
+6. Caption and reach (checked Dec 31, 2026 against what Instagram says; the main signals are watch time, sends and likes).
+   - Under 900 characters. The first line shows before "more": name the person or thing people would search for, plus the surprise.
+     Then the short story with exact numbers in natural words people type into search, then one real question that is easy to answer.
+   - Sends reach new people most: pick stories that make someone think "my friend has to see this". Keep them swiping: every slide earns the next.
+   - 3 to 5 hashtags, never more than 5, all specific to the story: the person, the title or team, the topic (#Zendaya #TheOdyssey #BoxOffice).
+     Hashtags help search, they do not add reach. Never #fyp, #viral, #explore, unrelated trends or a copied set used on every post.
+   - Everything original: our own words and design. Pages that mostly repost others lose recommendations, photos and carousels included.
+   - No "like and tag 3 friends to win" bait, no fake urgency, no misleading cover.
 7. Save `posts/YYYY-MM-DD-HHMM.json` (date and time of the slot) in the shape of `examples/zendaya.json`, which shows the agreed look,
    with one post plus `broke_at` and `block_end`. Set `"sponsored": true` on paid posts; the program then refuses celebrity photos.
    Before pushing it, choose photos: put names in `lookup.txt`, run `bash tools/send.sh "photo ideas" lookup`, view `out/lookup/`.
