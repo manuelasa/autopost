@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 import autopost as A, buf, guide, look
 
 W, H, FPS, Y0, CH, SR = 1080, 1920, 30, 480, 900, 48000
+PRESS = re.compile(r"\b(C-?SPAN|MSNBC|CNN|NBC|CBS|ABC News|Fox|AP|Associated Press|AFP|Reuters|BBC|Getty|ESPN|NBA|Universal)\b", re.I)  # their licence tags are often wrong
 NASA_OK = re.compile(r"^[A-Za-z0-9_.\- ]+$")
 
 
@@ -19,6 +20,7 @@ def source(ref):
         p = A._get("https://commons.wikimedia.org/w/api.php", action="query", format="json", pageids=i, prop="videoinfo", viprop="url|size|extmetadata").json()["query"]["pages"][i]
         v = p["videoinfo"][0]; m = v["extmetadata"]; lic = A._plain(m, "LicenseShortName")
         if not A.OK_LICENCE.match(lic): raise A.Skip(f"licence {lic or 'missing'} does not allow this")
+        if PRESS.search(A._plain(m, "Artist")): raise A.Skip("this belongs to a broadcaster or agency; look for the official recording of the same moment")
         return dict(url=v["url"], title=p["title"][5:], by=A._plain(m, "Artist")[:60] or "Unknown", licence=lic, page=f"commons.wikimedia.org/?curid={i}")
     if lib == "nasa" and NASA_OK.match(i):
         items = A._get(f"https://images-api.nasa.gov/asset/{i}").json()["collection"]["items"]
@@ -37,17 +39,18 @@ def fetch(ref):
 
 
 def words(ref):
-    """Transcript of a clip, made once and kept in out/speech/."""
-    d = A.ROOT / "out/speech"; d.mkdir(parents=True, exist_ok=True); f = d / (re.sub(r"\W", "_", ref) + ".json")
-    old = d / (ref.split(":")[1] + ".json")
-    if not f.exists() and old.exists(): f = old
-    if not f.exists():
+    """Transcript of a clip, made once and kept in out/speech/. `commons:ID@600-1800` transcribes only that part, in seconds."""
+    ref, _, part = ref.partition("@"); d = A.ROOT / "out/speech"; d.mkdir(parents=True, exist_ok=True); stem = re.sub(r"\W", "_", ref)
+    f = d / (stem + (f"@{part}" if part else "") + ".json")
+    parts = [f] if part or f.exists() else sorted(d.glob(stem + "@*.json"))
+    if not parts or not parts[0].exists():
         from faster_whisper import WhisperModel
-        s = fetch(ref); au = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", s["file"], "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], check=True, stdout=subprocess.PIPE).stdout
-        segs, _ = WhisperModel("small.en", compute_type="int8", cpu_threads=4).transcribe(np.frombuffer(au, np.float32), word_timestamps=True, vad_filter=True, beam_size=2)
-        rows = [dict(s=round(x.start, 2), e=round(x.end, 2), t=x.text.strip(), w=[[round(w.start, 2), round(w.end, 2), w.word.strip()] for w in x.words]) for x in segs]
-        f.write_text(json.dumps(dict(title=s["title"], licence=s["licence"], size=f"{s['w']}x{s['h']}", rows=rows), ensure_ascii=False))
-    return json.loads(f.read_text())["rows"]
+        s = fetch(ref); a, b = part.split("-") if part else ("0", "99999")
+        au = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", a, "-to", b, "-i", s["file"], "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], check=True, stdout=subprocess.PIPE).stdout
+        segs, _ = WhisperModel("small.en", compute_type="int8", cpu_threads=4).transcribe(np.frombuffer(au, np.float32), word_timestamps=True, vad_filter=True, beam_size=1); a = float(a)
+        rows = [dict(s=round(x.start + a, 2), e=round(x.end + a, 2), t=x.text.strip(), w=[[round(w.start + a, 2), round(w.end + a, 2), w.word.strip()] for w in x.words]) for x in segs]
+        f.write_text(json.dumps(dict(title=s["title"], licence=s["licence"], size=f"{s['w']}x{s['h']}", rows=rows), ensure_ascii=False)); parts = [f]
+    return sorted((r for q in parts for r in json.loads(q.read_text())["rows"]), key=lambda r: r["s"])
 
 
 # ---------- lettering ----------
