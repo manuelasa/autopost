@@ -57,15 +57,27 @@ def test_rules(bad):
     with pytest.raises(A.Skip): A.check(post(**bad))
 
 def test_buffer_request(monkeypatch):
-    for k, v in dict(GITHUB_REPOSITORY="o/r", MEDIA_SHA="abc", BUFFER_CHANNEL_ID="ch", BUFFER_API_KEY="k").items(): monkeypatch.setenv(k, v)
+    import buf
     got = {}
-    class P:
-        def raise_for_status(s): pass
-        def json(s): return {"data": {"createPost": {"post": {"id": "1", "dueAt": "x"}}}}
-    monkeypatch.setattr(A.requests, "post", lambda u, **k: got.update(k["json"]["variables"]["input"]) or P())
-    A.queue([A.ROOT / "out/d/01/01.jpg"], "cap", True, dt.datetime(2026, 12, 28, 9, 30, tzinfo=A.ZoneInfo("America/New_York")))
+    monkeypatch.setattr(buf, "upload", lambda f: "asset-" + pathlib.Path(f).stem)
+    monkeypatch.setattr(buf, "gql", lambda q, **v: got.update(v["input"]) or {"createPost": {"post": {"id": "1", "dueAt": "x"}}})
+    due = dt.datetime(2026, 12, 28, 9, 30, tzinfo=A.ZoneInfo("America/New_York"))
+    assert A.queue(["01.jpg", "02.jpg"], "cap", True, due)["id"] == "1"
     assert got["dueAt"] == "2026-12-28T14:30:00.000Z" and got["metadata"]["instagram"]["isAiGenerated"]
-    assert got["assets"][0]["image"]["url"] == "https://raw.githubusercontent.com/o/r/abc/out/d/01/01.jpg"
+    assert got["assets"] == [{"image": {"id": "asset-01"}}, {"image": {"id": "asset-02"}}]
+    buf.create("c", "reel", ["r.mp4"], "cap", due, cover_ms=900)
+    assert got["assets"] == [{"video": {"id": "asset-r", "metadata": {"thumbnailOffset": 900}}}] and got["metadata"]["instagram"]["type"] == "reel"
+
+
+def test_reel_words_and_rules():
+    import guide, reel_make as R
+    p = json.load(open(pathlib.Path(__file__).parent.parent / "reels/2026-12-31-0757.json"))
+    assert guide.reel_problems(p) == [] and guide.reel_problems(dict(p, cut=[[0, 5]])) and guide.reel_problems(dict(p, sources=["x"]))
+    rows = [[10.0, 10.4, "Hello"], [10.5, 10.9, "word."], [20.0, 20.5, "Later"], [30, 31, "never"]]
+    said = R.spoken(dict(cut=[[10, 12], [19.5, 21]], fix={"word": "world"}), rows)
+    assert [w for _, _, w in said] == ["Hello", "world.", "Later"] and abs(said[2][0] - 2.5) < .01
+    assert [g[2] for g in R.groups(said)] == ["Hello world.", "Later"]
+    assert R.clash(dict(p), "other.json") == "2026-12-31-0757.json"
 
 
 def test_empty_search_is_retried(monkeypatch):

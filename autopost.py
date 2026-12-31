@@ -6,7 +6,7 @@
 Celebrity photos come from Wikimedia Commons. Only licences that allow commercial
 use and editing are accepted, and the credit is written into the caption.
 """
-import argparse, datetime as dt, html, io, json, os, pathlib, re, sys, time
+import argparse, datetime as dt, hashlib, html, io, json, os, pathlib, re, sys, time
 from zoneinfo import ZoneInfo
 import cv2, numpy as np, requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -340,16 +340,21 @@ def main():
     date = dt.date.fromisoformat(day["date"]); log = outdir / "result.json"
     if a.stage == "render":
         used = json.loads(USED.read_text()) if USED.exists() else {}; res = []
+        old = {r["n"]: r for r in json.loads(log.read_text())} if log.exists() else {}
         for n, p in enumerate(day["posts"], 1):
             try:
                 # Every post ends with one of the page's two fixed lines, taking turns.
                 p["slides"][-1]["text"] = CFG["closers"][(date.toordinal() * len(CFG["slots"]) + (CFG["slots"].index(p["slot"]) if p["slot"] in CFG["slots"] else 0) + n) % len(CFG["closers"])]
+                mark = hashlib.md5(json.dumps({k: v for k, v in p.items() if k != "ok"}, sort_keys=True).encode()).hexdigest(); was = old.get(n, {})
+                if was.get("buffer_id") or (was.get("ok") and was.get("mark") == mark):  # already made: only the go-ahead changed
+                    res.append(was); print(f"post {n}: unchanged"); continue
+                for i in was.get("photos", []): used.pop(str(i), None)  # a new version may use the same photos
                 if "block_end" in p:
                     fresh(p)
                     if bad := guide.problems(p): raise Skip("guide: " + "; ".join(bad))
                 trial = dict(used)
-                files, cap, ai = build(p, outdir / f"{n:02d}", trial); used = trial
-                res.append(dict(n=n, slot=p["slot"], ok=True, ai=ai, files=[f.relative_to(ROOT).as_posix() for f in files]))
+                files, cap, ai = build(p, outdir / f"{n:02d}", trial); new = [i for i in trial if i not in used]; used = trial
+                res.append(dict(n=n, slot=p["slot"], ok=True, ai=ai, mark=mark, photos=new, files=[f.relative_to(ROOT).as_posix() for f in files]))
                 print(f"post {n}: ready, {len(files)} slides")
             except (Skip, requests.RequestException, OSError) as e:
                 res.append(dict(n=n, slot=p.get("slot"), ok=False, why=str(e))); print(f"post {n}: SKIPPED, {e}")
@@ -361,6 +366,7 @@ def main():
     res, failed = json.loads(log.read_text()), False
     for r in res:
         if not r["ok"] or r.get("buffer_id"): continue
+        if not day["posts"][r["n"] - 1].get("ok"): print(f"post {r['n']}: preview only, add \"ok\": true after looking at it"); continue
         hh, mm = map(int, r["slot"].split(":"))
         due = dt.datetime(date.year, date.month, date.day, hh, mm, tzinfo=ZoneInfo(CFG["timezone"]))
         soon = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=6)

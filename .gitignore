@@ -1,2 +1,3 @@
 __pycache__/
 .pytest_cache/
+out/reels/*/reel.mp4

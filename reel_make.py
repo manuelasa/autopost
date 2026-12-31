@@ -1,0 +1,190 @@
+"""Turn a real, reusable clip of someone speaking into a finished Reel.
+  python reel_make.py reels/FILE.json            render out/reels/FILE/ (reel.mp4 is not committed; preview.mp4, sheet.jpg and caption.txt are)
+  python reel_make.py reels/FILE.json --publish  queue it in Buffer (needs "ok": true in the file and publish on)"""
+import datetime as dt, hashlib, io, json, math, os, pathlib, re, subprocess, sys
+from zoneinfo import ZoneInfo
+import cv2, numpy as np
+from PIL import Image, ImageDraw, ImageFont
+import autopost as A, buf, guide, look
+
+W, H, FPS, Y0, CH, SR = 1080, 1920, 30, 480, 900, 48000
+NASA_OK = re.compile(r"^[A-Za-z0-9_.\- ]+$")
+
+
+# ---------- the source video ----------
+def source(ref):
+    """'commons:123' or 'nasa:ID' -> dict(url, title, by, licence, page). Refuses anything we may not edit and reuse."""
+    lib, _, i = ref.partition(":")
+    if lib == "commons":
+        p = A._get("https://commons.wikimedia.org/w/api.php", action="query", format="json", pageids=i, prop="videoinfo", viprop="url|size|extmetadata").json()["query"]["pages"][i]
+        v = p["videoinfo"][0]; m = v["extmetadata"]; lic = A._plain(m, "LicenseShortName")
+        if not A.OK_LICENCE.match(lic): raise A.Skip(f"licence {lic or 'missing'} does not allow this")
+        return dict(url=v["url"], title=p["title"][5:], by=A._plain(m, "Artist")[:60] or "Unknown", licence=lic, page=f"commons.wikimedia.org/?curid={i}")
+    if lib == "nasa" and NASA_OK.match(i):
+        items = A._get(f"https://images-api.nasa.gov/asset/{i}").json()["collection"]["items"]
+        mp4 = [x["href"] for x in items if x["href"].endswith(".mp4")]
+        pick = next((x for k in ("~large", "~orig", "~medium", "~mobile") for x in mp4 if k in x), None)
+        if not pick: raise A.Skip("NASA has no MP4 for this")
+        return dict(url=pick.replace("http://", "https://"), title=i, by="NASA", licence="Public domain", page=f"images.nasa.gov/details/{i}")
+    raise A.Skip("clip must be commons:ID or nasa:ID")
+
+
+def fetch(ref):
+    s = source(ref); f = pathlib.Path("/tmp") / (re.sub(r"\W", "_", ref) + pathlib.Path(s["url"].split("?")[0]).suffix)
+    if not f.exists(): f.write_bytes(A._get(s["url"]).content)
+    j = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "json", str(f)], check=True, capture_output=True).stdout)["streams"][0]
+    s.update(file=str(f), w=j["width"], h=j["height"]); return s
+
+
+def words(ref):
+    """Transcript of a clip, made once and kept in out/speech/."""
+    d = A.ROOT / "out/speech"; d.mkdir(parents=True, exist_ok=True); f = d / (re.sub(r"\W", "_", ref) + ".json")
+    old = d / (ref.split(":")[1] + ".json")
+    if not f.exists() and old.exists(): f = old
+    if not f.exists():
+        from faster_whisper import WhisperModel
+        s = fetch(ref); au = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", s["file"], "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], check=True, stdout=subprocess.PIPE).stdout
+        segs, _ = WhisperModel("small.en", compute_type="int8", cpu_threads=4).transcribe(np.frombuffer(au, np.float32), word_timestamps=True, vad_filter=True, beam_size=2)
+        rows = [dict(s=round(x.start, 2), e=round(x.end, 2), t=x.text.strip(), w=[[round(w.start, 2), round(w.end, 2), w.word.strip()] for w in x.words]) for x in segs]
+        f.write_text(json.dumps(dict(title=s["title"], licence=s["licence"], size=f"{s['w']}x{s['h']}", rows=rows), ensure_ascii=False))
+    return json.loads(f.read_text())["rows"]
+
+
+# ---------- lettering ----------
+_foil = None
+def text(t, size, gold=False, width=1000):
+    global _foil
+    _foil = _foil or look.foil(1200, 700, A._rgb(A.CFG["accent"]), A._rgb(A.CFG["accent_dark"]))
+    f = ImageFont.truetype(A.FONT, size)
+    while max(f.getlength(x) for x in t.split("\n")) > width: size -= 4; f = ImageFont.truetype(A.FONT, size)
+    ls = t.split("\n"); lh = int(size * .95); w = int(max(f.getlength(x) for x in ls)) + 90; h = lh * len(ls) + 90; m = Image.new("L", (w, h)); d = ImageDraw.Draw(m)
+    for n, x in enumerate(ls): d.text((w / 2, 40 + n * lh), x, font=f, fill=255, anchor="ma")
+    a = np.asarray(m).astype(np.float32) / 255; sh = np.clip(cv2.GaussianBlur(a, (0, 0), 12) * 1.7, 0, .9)
+    c = look.f32(_foil.crop((0, 0, w, h))) if gold else np.ones((h, w, 3), np.float32)
+    return np.dstack([c * a[..., None], a + sh * (1 - a)]).astype(np.float32)
+
+
+def put(im, la, cx, cy, k=1.):
+    h, w = la.shape[:2]; x, y = int(cx - w / 2), int(cy - h / 2); x0, y0 = max(0, x), max(0, y); x1, y1 = min(im.shape[1], x + w), min(im.shape[0], y + h)
+    q = la[y0 - y:y1 - y, x0 - x:x1 - x]; r = im[y0:y1, x0:x1].astype(np.float32)
+    im[y0:y1, x0:x1] = np.clip(r * (1 - q[..., 3:] * k) + q[..., :3] * 255 * k, 0, 255).astype(np.uint8)
+
+
+def groups(ws):
+    """Short caption lines that follow the voice."""
+    out, cur = [], []
+    for n, (s, e, t) in enumerate(ws):
+        if cur and (s - cur[-1][1] > .7 or len(" ".join(x[2] for x in cur) + t) > 21 or len(cur) >= 4 or cur[-1][2][-1] in ".,?!;:"): out.append(cur); cur = []
+        cur.append((s, e, t))
+    if cur: out.append(cur)
+    g = [[c[0][0], c[-1][1], " ".join(x[2] for x in c)] for c in out]
+    for a, b in zip(g, g[1:]): a[1] = min(b[0], a[1] + .6)
+    return g
+
+
+# ---------- the Reel ----------
+def check(p):
+    bad = guide.reel_problems(p)
+    if bad: raise A.Skip("guide: " + "; ".join(bad))
+
+
+def spoken(p, rows):
+    """The words inside the cuts, corrected and moved to the Reel's own clock."""
+    fix = {k.lower(): v for k, v in p.get("fix", {}).items()}; out, t0 = [], 0.
+    for a, b in p["cut"]:
+        for ws, we, t in rows:
+            if ws >= a - .08 and we <= b + .2:
+                core = t.strip(".,?!;:"); tail = t[len(t.rstrip(".,?!;:")):]; new = fix.get(core.lower(), core)
+                if new: out.append((t0 + max(0, ws - a), t0 + we - a, new + tail))
+        t0 += round((b - a) * FPS) / FPS
+    return out
+
+
+def frames_of(p):
+    """Still parts of the picture: with the logo, and with the follow line for the end."""
+    base = np.zeros((H, W, 3), np.uint8); a, b = p["head"]
+    put(base, text(a.upper(), 150), W / 2, 285); put(base, text(b.upper(), 176, True), W / 2, 412)
+    base[Y0 - 4:Y0] = base[Y0 + CH:Y0 + CH + 4] = A._rgb(A.CFG["accent_dark"]); end = base.copy()
+    lg = Image.open(A.ROOT / "logo.png").convert("RGBA"); lg = lg.resize((330, round(330 * lg.height / lg.width)), Image.LANCZOS); l = np.asarray(lg).astype(np.float32) / 255
+    put(base, np.dstack([l[..., :3] * l[..., 3:], l[..., 3]]), W / 2, 1450)
+    c = A.CFG["closers"]; line = c[int(hashlib.md5((p["date"] + p["slot"]).encode()).hexdigest(), 16) % len(c)].upper()
+    put(end, text("FOLLOW US NOW", 120, True), W / 2, 1448); put(end, text(line.replace("FOLLOW US NOW", "").strip(), 60), W / 2, 1535)
+    return base, end
+
+
+def render(p, out):
+    out.mkdir(parents=True, exist_ok=True); s = fetch(p["clip"]); sw, sh = s["w"], s["h"]
+    if sh < 480: raise A.Skip(f"clip is only {sw}x{sh}, needs 480 lines or more")
+    rows = [w for r in words(p["clip"]) for w in r["w"]]; caps = groups(spoken(p, rows)); gold = {x.lower() for x in p.get("gold", [])}
+    if len(caps) < 4: raise A.Skip("almost nobody speaks in these cuts")
+    art = [(a, b, text(t.upper(), 104, any(g in t.lower() for g in gold))) for a, b, t in caps]
+    base, end = frames_of(p); total = sum(round((b - a) * FPS) for a, b in p["cut"]); cw0 = min(sw, sh * W / CH); done = 0; audio = []
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
+                            "-maxrate", "12M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-g", "60", str(out / "silent.mp4")], stdin=subprocess.PIPE)
+    for n, (a, b) in enumerate(p["cut"]):
+        N = round((b - a) * FPS); fx = p.get("focus"); fx = fx[n] if isinstance(fx, list) else fx; prev = cx = im = None
+        raw = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(a), "-i", s["file"], "-an", "-vf", f"fps={FPS}", "-frames:v", str(N), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        for f in range(N):
+            raw_ = raw.stdout.read(sw * sh * 3)
+            if len(raw_) == sw * sh * 3: im = np.frombuffer(raw_, np.uint8).reshape(sh, sw, 3)
+            elif f < N - 15: raise A.Skip("the clip ends before this cut does")
+            tiny = cv2.resize(im, (64, 36)).astype(np.float32)
+            if prev is None or np.abs(tiny - prev).mean() > 28:  # a new camera shot: put the main face in the middle
+                box = A.face_box(Image.fromarray(im)) if fx is None else None
+                cx = fx if fx is not None else (box[0] + box[2] / 2) / sw if box is not None else .5
+            prev = tiny
+            z = (1.0 if n % 2 == 0 else 1.12) * (1 + .04 * f / N); w = cw0 / z; h = w * CH / W  # a small push-in; a closer view after each cut
+            x0 = min(max(0, cx * sw - w / 2), sw - w); y0 = min(max(0, (sh - h) * p.get("up", .3)), max(0, sh - h))
+            pic = cv2.warpAffine(im, np.float32([[W / w, 0, -x0 * W / w], [0, W / w, -y0 * W / w]]), (W, CH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            pic = cv2.addWeighted(pic, 1.25, cv2.GaussianBlur(pic, (0, 0), 1.6), -.25, 0)
+            if n and f < 4: pic = cv2.addWeighted(pic, .55 + f * .11, np.full_like(pic, 255), .45 - f * .11, 0)
+            t = done / FPS; fr = (end if done > total - 3.2 * FPS else base).copy(); fr[Y0:Y0 + CH] = pic
+            for ca, cb, la in art:
+                if ca <= t < cb: put(fr, la, W / 2, 1255, min(1, .55 + (t - ca) * 6))
+            enc.stdin.write(fr.tobytes()); done += 1
+        raw.stdout.close(); raw.wait()
+        au = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(a), "-i", s["file"], "-t", str(N / FPS + .1), "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], check=True, stdout=subprocess.PIPE).stdout, np.float32).reshape(-1, 2)
+        k = N * SR // FPS; au = np.pad(au[:k], ((0, max(0, k - len(au))), (0, 0))).copy(); m = int(.04 * SR); au[:m] *= np.linspace(0, 1, m)[:, None]; au[-m:] *= np.linspace(1, 0, m)[:, None]; audio.append(au)
+    enc.stdin.close()
+    if enc.wait(): raise RuntimeError("video encoder failed")
+    au = np.concatenate(audio); m = SR; au[-m:] *= np.linspace(1, 0, m)[:, None]
+    if np.sqrt((au ** 2).mean()) < 1e-3: raise A.Skip("the clip has no sound")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / "silent.mp4"), "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-af", "highpass=f=70,afftdn=nr=8:nf=-45,loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", str(SR), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out / "reel.mp4")], input=au.astype(np.float32).tobytes(), check=True)
+    (out / "silent.mp4").unlink()
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / "reel.mp4"), "-vf", "scale=540:-2", "-c:v", "libx264", "-crf", "26", "-preset", "fast", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(out / "preview.mp4")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / "reel.mp4"), "-vf", f"fps=20/{total / FPS},scale=300:-1,tile=10x2", "-frames:v", "1", str(out / "sheet.jpg")], check=True)
+    tags = " ".join("#" + h.lstrip("#") for h in p["hashtags"])
+    (out / "caption.txt").write_text(f"{p['caption'].strip()}\n\nVideo: {s['by']}, {s['licence']}, {s['page']} (cut and captioned)\n\n{tags}")
+    return dict(ok=True, seconds=round(total / FPS, 1), source=f"{sw}x{sh}", captions=[c[2] for c in caps])
+
+
+def clash(p, me):
+    """The same moment is never posted twice."""
+    for f in (A.ROOT / "reels").glob("*.json"):
+        if f.name == me: continue
+        q = json.loads(f.read_text())
+        if q.get("clip") == p["clip"] and any(a < d and c < b for a, b in p["cut"] for c, d in q.get("cut", [])): return f.name
+
+
+def main():
+    src = pathlib.Path(sys.argv[1]); p = json.loads(src.read_text()); out = A.ROOT / "out/reels" / src.stem; log = out / "result.json"
+    if "--publish" not in sys.argv:
+        try:
+            bad = guide.reel_problems(p); twin = clash(p, src.name)
+            if bad or twin: raise A.Skip("; ".join(bad) or f"already used in {twin}")
+            r = render(p, out)
+        except (A.Skip, A.requests.RequestException) as e: r = dict(ok=False, why=str(e))
+        out.mkdir(parents=True, exist_ok=True); log.write_text(json.dumps(r, indent=1, ensure_ascii=False)); print("REEL", src.stem, json.dumps(r, ensure_ascii=False)[:1500]); return
+    r = json.loads(log.read_text())
+    if not r["ok"] or r.get("buffer_id"): return print("REEL not queued:", r.get("why") or "already in Buffer")
+    if not p.get("ok") or not A.CFG["publish"]: return print("REEL preview only: add \"ok\": true after looking at it" if A.CFG["publish"] else "REEL publishing is off")
+    due = dt.datetime.fromisoformat(f"{p['date']}T{p['slot']}").replace(tzinfo=ZoneInfo(A.CFG["timezone"])); now = dt.datetime.now(dt.timezone.utc)
+    if now - due > dt.timedelta(hours=1, minutes=45): return print("REEL too late for this slot")
+    due = max(due, (now + dt.timedelta(minutes=6)).astimezone(due.tzinfo))
+    q = buf.create(os.environ.get("BUFFER_CHANNEL_ID") or A.CFG["buffer_channel_id"], "reel", [out / "reel.mp4"], (out / "caption.txt").read_text(), due, cover_ms=int(p.get("cover", 1.0) * 1000))
+    r.update(buffer_id=q["id"], due=due.isoformat()); log.write_text(json.dumps(r, indent=1, ensure_ascii=False)); print("REEL queued", q["id"], f"{due:%d %b %H:%M}")
+
+
+if __name__ == "__main__":
+    main()

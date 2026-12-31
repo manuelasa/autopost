@@ -24,6 +24,28 @@ def problems(p):
     return out
 
 
+GOALS = {"love", "watch", "share", "save", "engage", "repost", "follow"}
+
+
+def reel_problems(p):
+    out, cap, tags = [], p.get("caption", "").strip(), [t.lstrip("#").lower() for t in p.get("hashtags", [])]
+    for k in ("date", "slot", "clip", "head", "cut", "caption", "hashtags", "sources", "goals", "why"):
+        if not p.get(k): out.append(f"{k} is missing")
+    if out: return out
+    sec = sum(b - a for a, b in p["cut"])
+    if not 12 <= sec <= 75: out.append(f"{sec:.0f} seconds, needs 12 to 75")
+    if any(b - a < 1 for a, b in p["cut"]): out.append("every cut must last at least 1 second")
+    if len(p["head"]) != 2 or not 3 <= len(" ".join(p["head"]).split()) <= 11: out.append("headline needs two lines, 3 to 11 words in all")
+    if not 120 <= len(cap) <= 900: out.append(f"caption is {len(cap)} characters, needs 120 to 900")
+    if len(cap.split("\n")[0]) > 125: out.append("first caption line is over 125 characters")
+    if "?" not in cap: out.append("caption has no question")
+    if not 3 <= len(tags) <= 5 or len(set(tags)) < len(tags) or BANNED & set(tags): out.append("needs 3 to 5 specific hashtags")
+    if BAIT.search(cap + " " + " ".join(p["head"])): out.append("engagement bait, which Instagram demotes")
+    if len(set(p["sources"])) < 2: out.append("needs two sources for the facts")
+    if not set(p["goals"]) & GOALS: out.append("name at least one goal: " + ", ".join(sorted(GOALS)))
+    return out
+
+
 if __name__ == "__main__":
-    bad = [f"post {n}: {x}" for f in sys.argv[1:] for n, p in enumerate(json.load(open(f))["posts"], 1) for x in problems(p)]
+    bad = [f"{f}: {x}" for f in sys.argv[1:] for d in [json.load(open(f))] for p in d.get("posts", [d]) for x in (reel_problems(p) if "clip" in p else problems(p))]
     print("\n".join(bad) or "guide: all passed"); sys.exit(bool(bad))
