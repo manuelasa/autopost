@@ -15,12 +15,12 @@ Photos via Wikimedia Commons, all edited (cropped, relit, combined, text added):
 3. Thomas Wolf , www.foto-tw.de, CC BY-SA 3.0, commons.wikimedia.org/?curid=43944121
 4. PhilipRomano, CC BY-SA 4.0, commons.wikimedia.org/?curid=192676993
 5. jjduncan_80, CC BY 2.0, commons.wikimedia.org/?curid=55639934
-6. Gage Skidmore, CC BY-SA 2.0, commons.wikimedia.org/?curid=155255570
+6. Dietmar Rabich, CC BY-SA 4.0, commons.wikimedia.org/?curid=30026852
 7. PhilipRomano, CC BY-SA 4.0, commons.wikimedia.org/?curid=192676990
 8. Chris English, CC BY-SA 3.0, commons.wikimedia.org/?curid=57637304
 9. PhilipRomano, CC BY-SA 4.0, commons.wikimedia.org/?curid=192676985
-10. Carol M. Highsmith, Public domain, commons.wikimedia.org/?curid=51063557
-Licences: creativecommons.org/licenses/by-sa/2.0, creativecommons.org/licenses/by-sa/3.0, creativecommons.org/licenses/by-sa/4.0, creativecommons.org/licenses/by/2.0
+10. Thomas Wolf , www.foto-tw.de, CC BY-SA 3.0, commons.wikimedia.org/?curid=43944546
+Licences: creativecommons.org/licenses/by-sa/3.0, creativecommons.org/licenses/by-sa/4.0, creativecommons.org/licenses/by/2.0
 Slides made from BY-SA photos are shared under the same licence.
 
 #RobertDowneyJr #IronMan #Avengers #Marvel
