@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-31",
+ "posts": [
+  {
+   "slot": "12:30",
+   "slides": [
+    {"text": "Zendaya's 2026 movies have made almost $4.9 billion", "photo": {"person": "Zendaya"}},
+    {"text": "April: The Drama, with Robert Pattinson, passed $130 million", "photo": {"person": "Robert Pattinson"}},
+    {"text": "July: she played Athena in The Odyssey. It made $1.8 billion", "photo": {"thing": "Parthenon"}},
+    {"text": "It is now Christopher Nolan's highest-grossing movie ever", "photo": {"person": "Christopher Nolan"}},
+    {"text": "Two weeks later came Spider-Man: Brand New Day. $2.5 billion", "photo": {"thing": "Times Square"}},
+    {"text": "Tom Holland was in both of those movies too", "photo": {"person": "Tom Holland"}},
+    {"text": "December: Dune: Part Three made $400 million in 13 days", "photo": {"thing": "Wadi Rum"}},
+    {"text": "Four movies. Nine months. And Dune is still playing", "photo": {"thing": "TCL Chinese Theatre"}},
+    {"text": "Follow for the stories behind money and fame", "photo": {"thing": "Hollywood Sign"}}
+   ],
+   "caption": "Most stars hope for one hit a year. Zendaya had two of the year's biggest, two weeks apart.\n\nThe Odyssey: about $1.8 billion. Spider-Man: Brand New Day: about $2.5 billion. Add The Drama and Dune: Part Three, and her 2026 movies have made almost $4.9 billion worldwide.\n\nThat's what the movies made in theaters, not what she was paid.\n\nWhich one was the best?",
+   "hashtags": ["Zendaya", "Movies", "SpiderMan", "Dune", "BoxOffice"],
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026_in_film",
+    "https://deadline.com/2026/12/box-office-doomsday-dune-3-global-milestone-1237260145/",
+    "https://www.thewrap.com/creative-content/movies/dune-part-three-worldwide-box-office-beat-dune-part-two/",
+    "https://www.motionpictures.org/2026/11/from-olympus-to-arrakis-2026-is-the-year-of-zendaya/",
+    "https://flicksnpop.com/2026-highest-grossing-actors-zendaya-box-office/"
+   ]
+  }
+ ]
+}
