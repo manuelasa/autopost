@@ -22,6 +22,10 @@ Morning run fills 09:30, 12:30 and 15:30. Afternoon run fills 18:30 and 21:30.
 5. Choose dramatic pictures. The program relights them, adds glow, smoke, film grain and gold foil, and rejects soft photos.
    - `{"person": "Full Name", "mood": "red"}`: large portrait. Moods: fire, ice, gold, red, teal, violet.
    - Cover: `{"person": "...", "panels": [place, place, place]}` puts the person in front of 2 to 3 worlds from the story.
+   - Best cover: three looks of one star. `{"person": "A", "with": "PHOTO_ID", "panels": [{"person": "A", "with": "ID2"}, {"person": "A", "with": "ID3"}]}`.
+     Put names in `lookup.txt` and push; the "Look up photos" run lists every licensed photo with its ID, date and title.
+     Pick premieres and fan events of the movie in the story, where stars dress for the part.
+   - Every picture should give awe or thrill: big faces, eyes to camera, night, fire, storms, huge places. No dull snapshots.
    - `{"people": ["A", "B"]}`: 2 to 4 faces side by side. `"insets": [..]` adds one or two round pictures to a portrait.
    - `{"person": "A", "hidden": true}` is a silhouette; the next slide uses `{"person": "A", "same": true}` to reveal them.
    - `{"thing": "Wadi Rum", "with": "sunset", "backup": "Sahara", "mood": "fire"}`: a real place. Always give a backup.

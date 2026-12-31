@@ -8,24 +8,18 @@
      "text": "Zendaya disappeared into 4 movies. $4.9 billion appeared",
      "photo": {
       "person": "Zendaya",
+      "with": "195791244",
       "mood": "gold",
       "panels": [
        {
-        "thing": "Sounion",
-        "with": "sunset",
-        "backup": "Temple of Poseidon Sounion",
-        "mood": "ice"
-       },
-       {
-        "thing": "Manhattan",
-        "with": "skyline night",
-        "backup": "New York City",
-        "mood": "violet"
-       },
-       {
-        "thing": "Wadi Rum",
-        "backup": "Sahara",
+        "person": "Zendaya",
+        "with": "204549663",
         "mood": "fire"
+       },
+       {
+        "person": "Zendaya",
+        "with": "195791219",
+        "mood": "ice"
        }
       ]
      }
@@ -42,10 +36,17 @@
     {
      "text": "Then she became a goddess, and the money got mythical",
      "photo": {
-      "thing": "Sounion",
-      "with": "sunset",
-      "backup": "Temple of Poseidon Sounion",
-      "mood": "ice"
+      "person": "Zendaya",
+      "with": "195791245",
+      "mood": "ice",
+      "insets": [
+       {
+        "thing": "Sounion",
+        "with": "sunset",
+        "backup": "Temple of Poseidon Sounion",
+        "mood": "ice"
+       }
+      ]
      }
     },
     {
@@ -68,6 +69,7 @@
      "text": "But she wasn't alone. Someone else was hiding in both movies",
      "photo": {
       "person": "Tom Holland",
+      "with": "195791160",
       "mood": "red",
       "hidden": true
      }
@@ -97,9 +99,16 @@
     {
      "text": "Then she walked into the desert. Dune made $400 million in 13 days",
      "photo": {
-      "thing": "Wadi Rum",
-      "backup": "Sahara",
-      "mood": "fire"
+      "person": "Zendaya",
+      "with": "204549669",
+      "mood": "fire",
+      "insets": [
+       {
+        "thing": "Wadi Rum",
+        "backup": "Sahara",
+        "mood": "fire"
+       }
+      ]
      }
     },
     {

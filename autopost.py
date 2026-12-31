@@ -190,10 +190,10 @@ def zoom(img, box, w, h, face, cy=.45):
     x, y = int(min(max(x, 0), t.width - w)), int(min(max(y, 0), t.height - h)); return t.crop((x, y, x + w, y + h))
 
 
-def hero(img, box, h):
+def hero(img, box, h, share):
     """Person placed large on an empty canvas, reaching below the headline fade. Returns picture and mask."""
     fy = box[1] + box[3] / 2; cy = .49 * h
-    k = min(max(.40 * h / box[3], (h - 120 - cy) / (img.height - fy)), 1.1)
+    k = min(max(share * h / box[3], (h - 120 - cy) / (img.height - fy)), 1.1)
     t = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
     x, y = int(W / 2 - (box[0] + box[2] / 2) * k), int(cy - fy * k)
     m = look.cutout(t); can = Image.new("RGB", (W, h)); can.paste(t, (x, y))
@@ -246,7 +246,7 @@ def picture(ph, h, n, find, seed):
         return look.strips([zoom(*find(x, True), w, h, .30) for x in ph["people"]], h)
     if "person" not in ph:
         return look.scene(zoom(*find(ph["thing"], False, ph), W, h, 0), ph.get("mood"))
-    img, box = find(ph["person"], True, ph)
+    img, box = find(ph["person"], True, ph); share = .29 if any("person" in p for p in ph.get("panels", [])) else .40
     if ph.get("panels"):
         ims, moods, wide = [], [], int(W / len(ph["panels"]) + 150)
         for i, p in enumerate(ph["panels"]):
@@ -255,7 +255,7 @@ def picture(ph, h, n, find, seed):
                 c = zoom(im, b, wide, h, .30, .33); im = look.portrait(c, look.cutout(c), p.get("mood") or look.ORDER[i], seed + i)
             ims.append(im); moods.append(None if who else p.get("mood") or look.ORDER[i])
         back = look.worlds(ims, moods, h)
-        pic = look.hero(back, *hero(img, box, h), mood)
+        pic = look.hero(back, *hero(img, box, h, share), mood)
     else:
         crop = zoom(img, box, W, h, .36); pic = look.portrait(crop, look.cutout(crop), mood, seed, bool(ph.get("hidden")))
     for i, p in enumerate(ph.get("insets", [])[:2]):
