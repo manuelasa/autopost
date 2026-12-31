@@ -4,7 +4,7 @@
   python autopost.py posts/2026-12-28.json --dry    render only
 
 Celebrity photos come from Wikimedia Commons. Only licences that allow commercial
-use and editing are accepted, and the credit is written into the caption and slide.
+use and editing are accepted, and the credit is written into the caption.
 """
 import argparse, datetime as dt, html, io, json, os, pathlib, re, sys, time
 from zoneinfo import ZoneInfo
@@ -154,7 +154,7 @@ def wrap(text, size, width):
     return best and best[1]
 
 
-def render(text, img, box, cover=False, note=""):
+def render(text, img, box, cover=False):
     text = text.upper(); top_max, max_lines = (208, 3) if cover else (125, 3)
     size = top_max
     while size > 70:
@@ -187,9 +187,6 @@ def render(text, img, box, cover=False, note=""):
             d.text((W / 2, y), CFG["page_name"], font=b, fill="white", anchor="mm")
         d.line((86, y, W / 2 - half, y), fill=_rgb(CFG["accent"]), width=3)
         d.line((W / 2 + half, y, W - 86, y), fill=_rgb(CFG["accent"]), width=3)
-    if note:
-        d.text((W - 24, 22), note, font=ImageFont.truetype(FONT, 22), fill="white", anchor="ra",
-               stroke_width=2, stroke_fill="black")
     return slide
 
 
@@ -208,7 +205,7 @@ def build(p, out, used):
     for old in out.glob("*.*"): old.unlink()
     credits, taken, files, ai = [], set(), [], False
     for i, s in enumerate(p["slides"]):
-        ph = s["photo"]; box, note = None, ""
+        ph = s["photo"]; box = None
         if "file" in ph:
             img = Image.open(ROOT / ph["file"]).convert("RGB"); ai |= bool(ph.get("ai"))
         else:
@@ -218,9 +215,9 @@ def build(p, out, used):
             except Skip:
                 if "backup" not in ph: raise
                 img, box, c = commons_photo(ph["backup"], False, used, taken)
-            credits.append((i + 1, credit(c))); note = f"Photo: {c['artist'][:40]} / {c['licence']}"
+            credits.append((i + 1, credit(c)))
         f = out / f"{i + 1:02d}.jpg"
-        render(s["text"], img, box, i == 0, note).save(f, quality=93); files.append(f)
+        render(s["text"], img, box, i == 0).save(f, quality=93); files.append(f)
     cap = p["caption"].strip()
     if credits:
         cap += "\n\nPhotos via Wikimedia Commons:\n" + "\n".join(f"{n}. {c}" for n, c in credits)
@@ -261,6 +258,8 @@ def main():
         used = json.loads(USED.read_text()) if USED.exists() else {}; res = []
         for n, p in enumerate(day["posts"], 1):
             try:
+                # Every post ends with one of the page's two fixed lines, taking turns.
+                p["slides"][-1]["text"] = CFG["closers"][(date.toordinal() * len(CFG["slots"]) + n) % len(CFG["closers"])]
                 trial = dict(used)
                 files, cap, ai = build(p, outdir / f"{n:02d}", trial); used = trial
                 res.append(dict(n=n, slot=p["slot"], ok=True, ai=ai, files=[f.relative_to(ROOT).as_posix() for f in files]))

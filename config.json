@@ -13,5 +13,9 @@
   ],
   "contact": "richdom.media@gmail.com",
   "photo_repeat_days": 45,
-  "buffer_channel_id": "6b35dc78ff36e1dda2518ed7"
+  "buffer_channel_id": "6b35dc78ff36e1dda2518ed7",
+  "closers": [
+    "Follow us now for the stories nobody else tells you",
+    "Follow us now or you may never see our posts again"
+  ]
 }

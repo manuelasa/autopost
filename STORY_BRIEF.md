@@ -8,7 +8,8 @@ Morning run fills 09:30, 12:30 and 15:30. Afternoon run fills 18:30 and 21:30.
    Take ideas from the news, never slides, captions or images from another page.
 3. Confirm each number, name and date with two independent sources. If they disagree, drop the story.
    No rumours, health claims, deaths under dispute, or claims about someone's private life.
-4. Write 7 to 10 slides. Slide 1 is the hook, one fact per slide, last slide asks for the follow.
+4. Write 7 to 10 slides. Slide 1 is the hook, one fact per slide, last slide is the follow line.
+   The program fills in the last line itself from `closers` in `config.json`, so only choose its picture.
    Cover 4 to 12 words, other slides under 14 words.
 5. Choose a picture for each slide:
    - `{"person": "Full Name"}`: a real celebrity. The program finds a licensed photo and writes the credit.

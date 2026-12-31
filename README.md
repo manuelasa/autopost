@@ -11,7 +11,7 @@ Claude writes the stories. This program finds licensed photos, adds credits, mak
 ## Photo rules built in
 - Only CC BY, CC BY-SA, CC0 and public domain. Non-commercial and no-editing licences are rejected.
 - The file name must name the person, and a face must be found.
-- Credit, licence link, source link and "cropped and text added" go in the caption, with a short credit on the slide.
+- Credit, licence link, source link and "cropped and text added" go in the caption.
 - Sponsored posts can't use celebrity photos.
 - If no suitable photo exists, the post is skipped instead of guessed.
 
