@@ -48,7 +48,11 @@ Reserve carousels are always `"kind": "fact"`, so they never go out of date.
 - commons:44049510 White House astronomy night, commons:54359212 Obama and astronaut Scott Kelly
 - commons:81667466 President Kennedy, Rice University 1962 (transcript ready; the Moon promise at 542 to 561, 933 to 944 and 1016 to 1033 is in the reserve; still open: 50,000 years of history squeezed into 50, at 124 to 214)
 - commons:198093447 Lin-Manuel Miranda freestyles in the Rose Garden, 1080p
-- commons:154970015 Rebecca Ferguson on Mission: Impossible, commons:149704615 Sam Altman at Davos, commons:154051698 Jensen Huang on India
+- commons:154970015 Rebecca Ferguson on Mission: Impossible (pregnant fights and the 2 month break, 104 to 113 and 191 to 214, are used)
+- commons:149704615 Sam Altman, 55 seconds: AI beat chess in the 90s, everyone said chess was over, now it is bigger than ever (3 to 34; transcript ready)
+- commons:154051698 Jensen Huang on India (transcript ready; dry, only if nothing better)
+- nasa:James_Doohan_at_GSFC_1992 transcript ready: how he picked Scotty's accent (1302 to 1380), fans who became engineers because of him (2365)
+- commons:204258996 Nvidia CEO in the Senate, December 2026: avoid the personal affair questions, that is private life
 - commons:188897587 and commons:189379671 Fidias (creator who hugged celebrities; his own channel, free licence)
 - commons:54439646 James Earl Jones performs Shakespeare at the White House
 - NASA: Apollo 11 and Apollo 13 crews and mission control, James Doohan (Scotty) at NASA 1992, Eddie Vedder calls the space station
