@@ -44,9 +44,8 @@
     {
      "text": "The director fought for him. His name is Jon Favreau",
      "photo": {
-      "thing": "Movie camera",
-      "with": "film",
-      "backup": "Hollywood Boulevard",
+      "thing": "Dolby Theatre",
+      "backup": "Los Angeles Theatre",
       "mood": "fire"
      }
     },
@@ -76,8 +75,8 @@
      "text": "x",
      "photo": {
       "thing": "Los Angeles",
-      "with": "night skyline",
-      "backup": "Hollywood Sign",
+      "with": "Dusk",
+      "backup": "Griffith Observatory",
       "mood": "violet"
      }
     }
