@@ -101,7 +101,7 @@ def smoke(h, w, seed):
     a = (a - a.min()) / (a.max() - a.min()); return np.clip((a - .38) * 1.9, 0, 1)[..., None]
 
 
-def portrait(crop, m, mood, seed):
+def portrait(crop, m, mood, seed, hidden=False):
     """One person on a dark, glowing backdrop."""
     h, w = m.shape; tint, light = MOODS[mood]
     ys, xs = np.nonzero(m > .5); cx, top = (xs.mean(), ys.min()) if len(xs) else (w / 2, h * .2)
@@ -110,7 +110,28 @@ def portrait(crop, m, mood, seed):
     other = MOODS["ice" if mood in ("fire", "red", "gold") else "fire"][1]
     bg = screen(bg, glow(h, w, w * 1.02, h * .2, w * .42, other, .34) * smoke(h, w, seed + 1))
     bg = screen(vignette(bg, .95), embers(h, w, light, seed))
-    return pil(bg * (1 - m[..., None]) + lit(crop, m, mood) * m[..., None])
+    who = lit(crop, m, mood)
+    if hidden:  # a mystery slide: only the outline shows, and the next slide reveals the person
+        rim = np.clip(m - cv2.GaussianBlur(m, (0, 0), 5), 0, 1) * (m > .6)
+        who = np.ones_like(who) * col(tint) * .10 + (rim * 1.7)[..., None] * col(light)
+        bg = screen(bg, glow(h, w, cx, top + h * .3, w * .46, light, .55))
+    return pil(bg * (1 - m[..., None]) + who * m[..., None])
+
+
+def grain(im, seed, k=.020):
+    """Fine film grain, a little stronger in the midtones."""
+    a = f32(im); n = np.random.default_rng(seed).normal(0, k, a.shape[:2]).astype(np.float32)
+    y = a.mean(2); return pil(a + (n * (.35 + 2.6 * y * (1 - y)))[..., None])
+
+
+def foil(w, h, bright, deep, seed=5):
+    """Brushed gold leaf for the headlines."""
+    rng = np.random.default_rng(seed); s = int(np.hypot(w, h)) + 8; a = np.zeros((s, s), np.float32)
+    for sx, sy, k in ((90, 1.1, 1.0), (34, .8, .8), (160, 7, 1.3), (60, 60, 1.1)):
+        n = cv2.GaussianBlur(rng.normal(0, 1, (s, s)).astype(np.float32), (0, 0), sigmaX=sx, sigmaY=sy); a += k * n / n.std()
+    a = cv2.warpAffine(a, cv2.getRotationMatrix2D((s / 2, s / 2), 24, 1), (s, s), borderMode=cv2.BORDER_REFLECT)
+    y, x = (s - h) // 2, (s - w) // 2; a = a[y:y + h, x:x + w]; t = np.clip(.62 + .20 * a / a.std(), 0, 1)[..., None]
+    c = col(deep) * (1 - t) + col(bright) * t; return pil(c + np.clip(t - .88, 0, 1) * col((255, 244, 170)) * 1.4)
 
 
 def worlds(panels, moods, h):

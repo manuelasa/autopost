@@ -164,16 +164,16 @@ def wrap(text, size, width):
     return best and best[1]
 
 
-def layout(text, cover):
-    text = text.upper(); top_max, max_lines = (208, 3) if cover else (125, 3)
+def layout(text, cover, by=None):
+    text = f"\u201c{text}\u201d".upper() if by else text.upper(); top_max, max_lines = (208, 4) if cover else (170, 4) if by else (125, 3)
     size = top_max
     while size > 70:
         lines = wrap(text, size, W - 56)
-        if lines and len(lines) <= max_lines: break
+        if lines and (len(lines) <= 3 or (len(lines) <= max_lines and size <= 150)): break
         size -= 4
     else:
         raise Skip(f"headline too long: {text}")
-    step = int(size * .82); block = step * len(lines); y0 = H - 82 - block
+    step = int(size * .82); block = step * len(lines); y0 = H - 82 - block - (74 if by else 0)
     return size, lines, step, y0, min(H, y0 + 150)
 
 
@@ -197,19 +197,18 @@ def hero(img, box, h):
     mm = Image.new("F", (W, h)); mm.paste(Image.fromarray(m, "F"), (x, y)); return can, np.asarray(mm).copy()
 
 
-def render(text, pic, cover=False):
-    size, lines, step, y0, photo_h = layout(text, cover)
+def render(text, pic, cover=False, by=None, seed=0):
+    size, lines, step, y0, photo_h = layout(text, cover, by)
     slide = Image.new("RGB", (W, H), "black"); slide.paste(pic, (0, 0))
     a = np.asarray(slide).astype(np.float32); start, end = y0 - 230, y0 + 10
     ramp = 1 - np.clip((np.arange(H) - start) / (end - start), 0, 1) ** 1.3
     slide = Image.fromarray((a * ramp[:, None, None]).astype(np.uint8))
-    c1, c2 = np.array(_rgb(CFG["accent"])), np.array(_rgb(CFG["accent_dark"]))
-    t = (np.sin(np.add.outer(np.arange(H) * .021, np.arange(W) * .009)) + 1)[..., None] / 2
-    fill = Image.fromarray((c1 * t + c2 * (1 - t)).astype(np.uint8))
+    slide = look.grain(slide, seed); fill = look.foil(W, H, _rgb(CFG["accent"]), _rgb(CFG["accent_dark"]), seed)
     mask = Image.new("L", (W, H)); d = ImageDraw.Draw(mask); f = ImageFont.truetype(FONT, size)
     for i, l in enumerate(lines):
-        d.text((W / 2, y0 + i * step + step), l, font=f, fill=255, anchor="ms")
+        d.text((34 if by else W / 2, y0 + i * step + step), l, font=f, fill=255, anchor="ls" if by else "ms")
     slide.paste(fill, (0, 0), mask); d = ImageDraw.Draw(slide)
+    if by: d.text((36, H - 78), by.upper(), font=ImageFont.truetype(FONT, 66), fill=(214, 214, 214), anchor="ls")
     if cover:
         y = y0 - 34; logo = ROOT / "logo.png"
         if logo.exists():
@@ -244,13 +243,13 @@ def picture(ph, h, n, find, seed):
         return look.strips([zoom(*find(x, True), w, h, .30) for x in ph["people"]], h)
     if "person" not in ph:
         return look.scene(zoom(*find(ph["thing"], False, ph), W, h, 0), ph.get("mood"))
-    img, box = find(ph["person"], True)
+    img, box = find(ph["person"], True, ph)
     if ph.get("panels"):
         back = look.worlds([find(p["thing"], False, p)[0] for p in ph["panels"]],
                            [p.get("mood") or look.ORDER[i] for i, p in enumerate(ph["panels"])], h)
         pic = look.hero(back, *hero(img, box, h), mood)
     else:
-        crop = zoom(img, box, W, h, .36); pic = look.portrait(crop, look.cutout(crop), mood, seed)
+        crop = zoom(img, box, W, h, .36); pic = look.portrait(crop, look.cutout(crop), mood, seed, bool(ph.get("hidden")))
     for i, p in enumerate(ph.get("insets", [])[:2]):
         person = "person" in p; im, b = find(p["person" if person else "thing"], person, p)
         c = zoom(im, b, 640, 640, .42); c = look.pil(look.natural(look.f32(c))) if person else look.scene(c, p.get("mood"))
@@ -261,25 +260,28 @@ def picture(ph, h, n, find, seed):
 def build(p, out, used):
     check(p); out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.*"): old.unlink()
-    rows, places, taken, files, ai, now = [], {}, set(), [], False, 0
+    rows, places, faces, taken, files, ai, now = [], {}, {}, set(), [], False, 0
 
     def find(name, person, ph={}):
         key = (name, ph.get("with", ""))
         if not person and key in places:  # the same place may appear on the cover and again later
             img, row = places[key]; row[0].append(now); return img, None
+        if person and ph.get("same") and name in faces:  # the reveal after a mystery slide uses the same photo
+            img, box, row = faces[name]; row[0].append(now); return img, box
         try:
-            img, box, c = commons_photo(name, person, used, taken, ph.get("with", ""))
+            img, box, c = commons_photo(name, person, used, taken, ph.get("with", "") if not person else "")
         except Skip:
             if person or "backup" not in ph: raise
             img, box, c = commons_photo(ph["backup"], False, used, taken)
         row = ([now], c); rows.append(row)
         if not person: places[key] = (img, row)
+        else: faces[name] = (img, box, row)
         return img, box
 
     for i, s in enumerate(p["slides"]):
         now = i + 1; ph = s["photo"]; ai |= bool(ph.get("ai"))
-        pic = picture(ph, layout(s["text"], i == 0)[-1], i, find, seed=len(files) * 7 + len(p["caption"]))
-        f = out / f"{i + 1:02d}.jpg"; render(s["text"], pic, i == 0).save(f, quality=96, subsampling=0); files.append(f)
+        pic = picture(ph, layout(s["text"], i == 0, s.get("by"))[-1], i, find, seed=len(files) * 7 + len(p["caption"]))
+        f = out / f"{i + 1:02d}.jpg"; render(s["text"], pic, i == 0, s.get("by"), seed=i + len(p["caption"])).save(f, quality=96, subsampling=0); files.append(f)
     cap = p["caption"].strip() + ("\n\n" + credits_text(rows) if rows else "")
     cap += "\n\n" + " ".join("#" + h.lstrip("#") for h in p.get("hashtags", []))
     if len(cap) > 2200: raise Skip(f"caption is {len(cap)} characters with credits; the limit is 2,200")

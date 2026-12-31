@@ -5,21 +5,22 @@
    "slot": "12:30",
    "slides": [
     {
-     "text": "Zendaya's 2026 movies have made almost $4.9 billion",
+     "text": "Zendaya disappeared into 4 movies. Then $4.9 billion appeared",
      "photo": {
       "person": "Zendaya",
       "mood": "gold",
       "panels": [
        {
-        "thing": "Temple of Poseidon Sounion",
-        "backup": "Cape Sounion",
-        "mood": "ice"
+        "thing": "Sounion",
+        "with": "sunset",
+        "backup": "Temple of Poseidon Sounion",
+        "mood": "gold"
        },
        {
-        "thing": "Times Square",
-        "with": "night",
-        "backup": "Empire State Building",
-        "mood": "red"
+        "thing": "Manhattan",
+        "with": "skyline night",
+        "backup": "New York City",
+        "mood": "ice"
        },
        {
         "thing": "Wadi Rum",
@@ -30,7 +31,7 @@
      }
     },
     {
-     "text": "April: The Drama, with Robert Pattinson, passed $130 million",
+     "text": "It started small. The Drama made just over $130 million",
      "photo": {
       "people": [
        "Zendaya",
@@ -39,51 +40,62 @@
      }
     },
     {
-     "text": "July: she played Athena in The Odyssey. It made $1.8 billion",
+     "text": "Then she became a goddess, and the money got biblical",
      "photo": {
-      "thing": "Temple of Poseidon Sounion",
-      "backup": "Cape Sounion",
-      "mood": "ice"
+      "thing": "Sounion",
+      "with": "sunset",
+      "backup": "Temple of Poseidon Sounion",
+      "mood": "gold"
      }
     },
     {
-     "text": "It is now Christopher Nolan's highest-grossing movie ever",
+     "text": "The Odyssey: $1.8 billion. Christopher Nolan has never had a bigger movie",
      "photo": {
       "person": "Christopher Nolan",
       "mood": "ice"
      }
     },
     {
-     "text": "Two weeks later came Spider-Man: Brand New Day. $2.5 billion",
+     "text": "14 days later, she did it again. Spider-Man: $2.5 billion",
      "photo": {
-      "thing": "Times Square",
-      "with": "night",
-      "backup": "Empire State Building",
-      "mood": "red"
+      "thing": "Manhattan",
+      "with": "skyline night",
+      "backup": "New York City",
+      "mood": "ice"
      }
     },
     {
-     "text": "Tom Holland was in both of those movies too",
+     "text": "But she wasn't alone. Someone else was hiding in both movies",
      "photo": {
       "person": "Tom Holland",
       "mood": "red",
+      "hidden": true
+     }
+    },
+    {
+     "text": "Tom Holland. Same two movies. Same summer. Same money",
+     "photo": {
+      "person": "Tom Holland",
+      "mood": "red",
+      "same": true,
       "insets": [
        {
-        "thing": "Temple of Poseidon Sounion",
-        "backup": "Cape Sounion",
-        "mood": "ice"
+        "thing": "Sounion",
+        "with": "sunset",
+        "backup": "Temple of Poseidon Sounion",
+        "mood": "gold"
        },
        {
-        "thing": "Times Square",
-        "with": "night",
-        "backup": "Empire State Building",
-        "mood": "red"
+        "thing": "Manhattan",
+        "with": "skyline night",
+        "backup": "New York City",
+        "mood": "ice"
        }
       ]
      }
     },
     {
-     "text": "December: Dune: Part Three made $400 million in 13 days",
+     "text": "Then she walked into the desert. Dune made $400 million in 13 days",
      "photo": {
       "thing": "Wadi Rum",
       "backup": "Sahara",
@@ -91,7 +103,7 @@
      }
     },
     {
-     "text": "Four movies. Nine months. And Dune is still playing",
+     "text": "And that number is still moving. Dune is still in theaters",
      "photo": {
       "thing": "Chinese Theatre",
       "with": "night",
@@ -107,7 +119,7 @@
      }
     }
    ],
-   "caption": "Most stars hope for one hit a year. Zendaya had two of the year's biggest, two weeks apart.\n\nThe Odyssey: about $1.8 billion. Spider-Man: Brand New Day: about $2.5 billion. Add The Drama and Dune: Part Three, and her 2026 movies have made almost $4.9 billion worldwide.\n\nThat's what the movies made in theaters, not what she was paid.\n\nWhich one was the best?",
+   "caption": "Nobody disappears like Zendaya. 👀\n\nFour movies in nine months: The Drama, The Odyssey, Spider-Man: Brand New Day and Dune: Part Three. Together they've made almost $4.9 billion worldwide.\n\n(That's ticket sales, not her paycheck.)\n\nWhich one did she disappear into best?",
    "hashtags": [
     "Zendaya",
     "Movies",
