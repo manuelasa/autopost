@@ -8,12 +8,8 @@
  ],
  "cut": [
   [
-   90.94,
-   94.6
-  ],
-  [
-   104.78,
-   113.25
+   104.98,
+   113.2
   ],
   [
    191.1,
@@ -22,28 +18,28 @@
  ],
  "story": [
   {
-   "t": 5.0,
+   "t": 3.3,
    "text": [
     "2018: she plays Ilsa",
     "beside Tom Cruise"
    ]
   },
   {
-   "t": 12.3,
+   "t": 8.8,
    "text": [
     "Cruise broke his ankle",
     "jumping between buildings"
    ]
   },
   {
-   "t": 18.4,
+   "t": 15.6,
    "text": [
     "He got up and",
     "finished the take"
    ]
   },
   {
-   "t": 25.0,
+   "t": 24.9,
    "text": [
     "Her stunts after that?",
     "“As much as I can with a bump”"
@@ -74,5 +70,9 @@
  "sources": [
   "https://www.pressandjournal.co.uk/entertainment/1401113/tom-cruise-my-ankle-is-still-broken-but-i-have-to-keep-going/",
   "https://www.scmp.com/culture/film-tv/article/2144130/my-big-break-tom-cruise-snapped-ankle-halted-mi6-filming-and-top-gun"
+ ],
+ "shift": [
+  0.02,
+  0.1
  ]
 }
