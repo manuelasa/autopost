@@ -84,3 +84,14 @@ def test_cover_panels_share_credit(monkeypatch, tmp_path):
     monkeypatch.setattr(A, "_get", fake([page(1, "Alex Star.jpg"), page(2, "Star car.jpg")])); monkeypatch.setattr(A, "face_box", lambda i: [500, 500, 450, 450])
     p = post(); p["slides"][0]["photo"]["panels"] = [{"thing": "Star car"}]
     _, cap, _ = A.build(p, tmp_path, {}); assert "1, 2. Jane Doe" in cap
+
+
+def test_fresh_block_rule():
+    import datetime as dt
+    now = dt.datetime.fromisoformat("2026-12-31T19:20:00-05:00")
+    p = dict(sources=["a", "b"], block_end="2026-12-31T19:12:00-05:00")
+    A.fresh(dict(p, broke_at="2026-12-31T18:40:00-05:00"), now)
+    for bad in (dict(p, broke_at="2026-12-31T14:00:00-05:00"), p, dict(p, broke_at="2026-12-31T18:40:00"),
+                dict(p, broke_at="2026-12-31T18:40:00-05:00", sources=["a"])):
+        with pytest.raises(A.Skip): A.fresh(bad, now)
+    with pytest.raises(A.Skip): A.fresh(dict(p, broke_at="2026-12-31T18:40:00-05:00"), now + dt.timedelta(hours=4))

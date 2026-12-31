@@ -2,14 +2,14 @@
   "page_name": "CAVIAR NEXUS",
   "accent": "#F6E014",
   "accent_dark": "#E9B00B",
-  "publish": false,
+  "publish": true,
   "timezone": "America/New_York",
   "slots": [
-    "09:30",
-    "12:30",
-    "15:30",
-    "18:30",
-    "21:30"
+    "05:33",
+    "10:21",
+    "15:09",
+    "19:57",
+    "00:45"
   ],
   "contact": "richdom.media@gmail.com",
   "photo_repeat_days": 45,
@@ -20,5 +20,6 @@
   ],
   "min_face": 300,
   "min_sharp_face": 25,
-  "min_sharp_place": 60
+  "min_sharp_place": 60,
+  "posts_per_day": 5
 }

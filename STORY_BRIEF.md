@@ -1,13 +1,31 @@
 # Brief for each scheduled run
 
-Morning run fills 09:30, 12:30 and 15:30. Afternoon run fills 18:30 and 21:30.
+The day is split into 5 equal blocks of 4 hours 48 minutes, New York time. One run starts as each block ends,
+picks ONE story that broke inside that block, and posts it about 45 minutes later.
 
-1. Search the last 24 hours of entertainment, business and tech news, plus what is trending.
-   List about 20 stories. Aim for roughly half entertainment, a quarter business, a quarter tech and culture.
-2. Keep the stories most people would send to a friend. Drop anything used in the last 60 days (see `posts/`).
-   Take ideas from the news, never slides, captions or images from another page.
-3. Confirm each number, name and date with two independent sources. If they disagree, drop the story.
-   No rumours, health claims, deaths under dispute, or claims about someone's private life.
+| Block | Run starts (`block_end`) | `slot` |
+|---|---|---|
+| 00:00 to 04:48 | 04:48 | 05:33 |
+| 04:48 to 09:36 | 09:36 | 10:21 |
+| 09:36 to 14:24 | 14:24 | 15:09 |
+| 14:24 to 19:12 | 19:12 | 19:57 |
+| 19:12 to 00:00 | 00:00 | 00:45 (dated the new day) |
+
+1. Search widely for what broke in this block: entertainment, celebrities, sport, business, tech, science, culture, records,
+   strange but true. Overnight, look at Asia, Europe, Australia and Africa too. At most 25 web calls a run.
+   Never open Instagram, @wealth or similar pages.
+   Style of story: famous names, huge or odd numbers, first-ever events, luxury, comebacks, "wait, what?" facts.
+2. Check the time, not just the date. Find when the news was FIRST reported (publish time on the article, wire time stamp or official post),
+   convert it to New York time and open at least two reports. An article published now about older news is old: use the earliest report.
+   Search pages can be stored copies, so check the retrieval date. If the time cannot be confirmed, drop the story.
+   A new development counts only if the development itself happened in the block and is the headline of the post.
+   Put it in the file: `"broke_at": "2026-12-31T18:40:00-05:00"`, `"block_end": "2026-12-31T19:12:00-05:00"` and two or more `sources`.
+   The program refuses anything outside the block. Never change a time to get past it.
+   If nothing good qualifies, post nothing for this block and say so. Never use an older story as filler.
+3. Vary the stories: read today's and yesterday's files in `posts/`. Not the same person, company or event within 7 days, and not the same
+   category twice in a row. Pick what most people would send to a friend.
+   Confirm each number, name and date with two independent sources. If they disagree, drop the story.
+   No rumours, unproven accusations, health claims or private-life claims about anyone, and no tragedy used as a thrill.
 4. Write 8 to 10 slides that make people need the next one.
    - Plain English first. A 12-year-old should understand every slide on the first read, without the caption.
      Name the person, the thing and the number. No riddles, metaphors or vague lines
@@ -22,7 +40,6 @@ Morning run fills 09:30, 12:30 and 15:30. Afternoon run fills 18:30 and 21:30.
    - Use at most one real quote slide: `"by": "Name"` on the slide. Copy the words exactly, under 15 words, from a
      published interview, and put its link in `sources`. Never invent or tidy up a quote.
    - The last slide is the follow line. The program fills in the words from `closers`, so only choose its picture.
-   - Do not repeat a story @wealth or another big page ran in the last week unless the angle is clearly different.
 5. Choose dramatic pictures. The program relights them, adds glow, smoke, film grain and gold foil, and rejects soft photos.
    - `{"person": "Full Name", "mood": "red"}`: large portrait. Moods: fire, ice, gold, red, teal, violet.
    - Cover: `{"person": "...", "panels": [place, place, place]}` puts the person in front of 2 to 3 worlds from the story.
@@ -42,6 +59,10 @@ Morning run fills 09:30, 12:30 and 15:30. Afternoon run fills 18:30 and 21:30.
    studio characters or logos. Never generate a real person or change someone's face or body.
    Use at most 6 people per post, so the credits fit in the caption.
 6. Caption under 900 characters: second hook, short story with exact numbers, a question. Up to 5 hashtags.
-7. Save `posts/YYYY-MM-DD-am.json` or `-pm.json` in the shape of `examples/sample.json`, then push.
-   Set `"sponsored": true` on paid posts. The program will then refuse celebrity photos.
-8. Next run, read `out/*/result.json`. Report skipped posts and replace them if the slot is still open.
+7. Save `posts/YYYY-MM-DD-HHMM.json` (date and time of the slot) in the shape of `examples/zendaya.json`, which shows the agreed look,
+   with one post plus `broke_at` and `block_end`. Set `"sponsored": true` on paid posts; the program then refuses celebrity photos.
+   Before pushing it, choose photos: put names in `lookup.txt`, run `bash tools/send.sh "photo ideas" lookup`, view `out/lookup/`.
+   Then `bash tools/send.sh "story" post`. It pushes, waits, and prints the photo log and the result.
+8. Pushing the story file also queues it in Buffer, so check every word, number and photo choice first. Then view the slides in `out/`.
+   If a photo is wrong or unflattering, or a fact is wrong, and the post has not gone out, tell Emmanuel at once with the slide number.
+   `out/*/result.json` shows `buffer_id` when it was queued. Fix a skipped post once; do not queue a story twice.

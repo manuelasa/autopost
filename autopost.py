@@ -27,6 +27,19 @@ class Skip(Exception):
     """This post can't be made safely; skip it and carry on with the others."""
 
 
+def fresh(p, now=None):
+    """Refuse a story that did not break inside its own block (24 hours / posts per day)."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    try: broke, end = (dt.datetime.fromisoformat(p[k]) for k in ("broke_at", "block_end"))
+    except (KeyError, ValueError): raise Skip("broke_at and block_end are needed, as full times with an offset")
+    if not (broke.tzinfo and end.tzinfo): raise Skip("broke_at and block_end need a time offset")
+    if len(set(p.get("sources", []))) < 2: raise Skip("two sources are needed")
+    start = end - dt.timedelta(hours=24 / CFG["posts_per_day"])
+    if not start <= broke <= end: raise Skip(f"story broke at {broke:%d %b %H:%M}, outside its block")
+    if end > now + dt.timedelta(minutes=5): raise Skip("the block has not ended yet")
+    if now - end > dt.timedelta(hours=2, minutes=30): raise Skip("too late to post this block's story")
+
+
 # ---------- photos ----------
 def _get(url, **params):
     ua = {"User-Agent": f"CarouselBot/1.0 ({CFG['contact']})"}
@@ -344,7 +357,8 @@ def main():
         for n, p in enumerate(day["posts"], 1):
             try:
                 # Every post ends with one of the page's two fixed lines, taking turns.
-                p["slides"][-1]["text"] = CFG["closers"][(date.toordinal() * len(CFG["slots"]) + n) % len(CFG["closers"])]
+                p["slides"][-1]["text"] = CFG["closers"][(date.toordinal() * len(CFG["slots"]) + (CFG["slots"].index(p["slot"]) if p["slot"] in CFG["slots"] else 0) + n) % len(CFG["closers"])]
+                if "block_end" in p: fresh(p)
                 trial = dict(used)
                 files, cap, ai = build(p, outdir / f"{n:02d}", trial); used = trial
                 res.append(dict(n=n, slot=p["slot"], ok=True, ai=ai, files=[f.relative_to(ROOT).as_posix() for f in files]))
@@ -361,11 +375,14 @@ def main():
         if not r["ok"] or r.get("buffer_id"): continue
         hh, mm = map(int, r["slot"].split(":"))
         due = dt.datetime(date.year, date.month, date.day, hh, mm, tzinfo=ZoneInfo(CFG["timezone"]))
-        if due < dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
-            print(f"post {r['n']}: slot already passed"); continue
+        soon = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=6)
         try:
+            fresh(day["posts"][r["n"] - 1])
+            due = max(due, soon.astimezone(due.tzinfo))  # a slow run posts a little late, never stale
             q = queue([ROOT / f for f in r["files"]], (outdir / f"{r['n']:02d}" / "caption.txt").read_text(), r["ai"], due)
             r["buffer_id"] = q["id"]; print(f"post {r['n']}: queued for {due:%H:%M}")
+        except Skip as e:
+            r.update(ok=False, why=str(e)); print(f"post {r['n']}: SKIPPED, {e}")
         except (RuntimeError, requests.RequestException) as e:
             failed = True; print(f"post {r['n']}: {e}")
         log.write_text(json.dumps(res, indent=1))
