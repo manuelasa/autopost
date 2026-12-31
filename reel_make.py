@@ -38,6 +38,20 @@ def fetch(ref):
     s.update(file=str(f), w=j["width"], h=j["height"]); return s
 
 
+def content_box(f, w, h, cuts):
+    """Many old tapes carry black bars inside the picture. Find the real picture: x, y, width, height."""
+    top = np.zeros((h, w), np.uint8)
+    for a, b in cuts:
+        for t in np.linspace(a + .2, b - .3, 4):
+            raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", f, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"], stdout=subprocess.PIPE).stdout
+            if len(raw) == w * h: top = np.maximum(top, np.frombuffer(raw, np.uint8).reshape(h, w))
+    ys = np.nonzero((top > 34).mean(1) > .08)[0]; xs = np.nonzero((top > 34).mean(0) > .08)[0]
+    if len(ys) < h * .4 or len(xs) < w * .4: return 0, 0, w, h
+    x, y, x2, y2 = xs[0], ys[0], xs[-1] + 1, ys[-1] + 1
+    if (x2 - x) > w * .985 and (y2 - y) > h * .985: return 0, 0, w, h
+    return int(x) + 4, int(y) + 4, int(x2 - x) - 8, int(y2 - y) - 8
+
+
 def words(ref):
     """Transcript of a clip, made once and kept in out/speech/. `commons:ID@600-1800` transcribes only that part, in seconds."""
     ref, _, part = ref.partition("@"); d = A.ROOT / "out/speech"; d.mkdir(parents=True, exist_ok=True); stem = re.sub(r"\W", "_", ref)
@@ -81,7 +95,7 @@ def groups(ws):
     out, cur = [], []
     for n, (s, e, t) in enumerate(ws):
         line = " ".join(x[2] for x in cur); last = line[-1:]
-        if cur and (s - cur[-1][1] > .7 or len(line + t) > 23 or len(cur) >= 5 or last in ".?!" or (last in ",;:" and len(cur) >= 3)): out.append(cur); cur = []
+        if cur and (s - cur[-1][1] > .7 or len(line + t) > (30 if t[-1:] in ".?!" and len(t) <= 8 else 23) or len(cur) >= 6 or last in ".?!" or (last in ",;:" and len(cur) >= 3)): out.append(cur); cur = []
         cur.append((s, e, t))
     if cur: out.append(cur)
     g = [[c[0][0], c[-1][1], " ".join(x[2] for x in c)] for c in out]
@@ -104,7 +118,11 @@ def spoken(p, rows):
                 core = t.strip(".,?!;:"); tail = t[len(t.rstrip(".,?!;:")):]; new = fix.get(core.lower(), core)
                 if new: out.append((t0 + max(0, ws - a), t0 + we - a, new + tail))
         t0 += round((b - a) * FPS) / FPS
-    return out
+    joined = []
+    for w in out:  # "50 -50" is one word
+        if joined and w[2].startswith("-"): joined[-1] = (joined[-1][0], w[1], joined[-1][2] + w[2])
+        else: joined.append(w)
+    return joined
 
 
 def lines(a, b):
@@ -126,7 +144,8 @@ def foot(p):
 
 def render(p, out):
     out.mkdir(parents=True, exist_ok=True); s = fetch(p["clip"]); sw, sh = s["w"], s["h"]
-    if sh < 480: raise A.Skip(f"clip is only {sw}x{sh}, needs 480 lines or more")
+    bx, by, cw_, ch_ = content_box(s["file"], sw, sh, p["cut"]); full = sw, sh; sw, sh = cw_, ch_
+    if sh < 460: raise A.Skip(f"clip is only {sw}x{sh}, needs 480 lines or more")
     rows = [w for r in words(p["clip"]) for w in r["w"]]; caps = groups(spoken(p, rows)); gold = {x.lower() for x in p.get("gold", [])}
     if len(caps) < 4: raise A.Skip("almost nobody speaks in these cuts")
     art = [(a, b, text(t.upper(), 116, any(g in t.lower() for g in gold), 960, 6)) for a, b, t in caps]
@@ -141,8 +160,8 @@ def render(p, out):
         N = round((b - a) * FPS); fx = p.get("focus"); fx = fx[n] if isinstance(fx, list) else fx; prev = cx = im = None
         raw = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(a), "-i", s["file"], "-an", "-vf", f"fps={FPS}", "-frames:v", str(N), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         for f in range(N):
-            raw_ = raw.stdout.read(sw * sh * 3)
-            if len(raw_) == sw * sh * 3: im = np.frombuffer(raw_, np.uint8).reshape(sh, sw, 3)
+            raw_ = raw.stdout.read(full[0] * full[1] * 3)
+            if len(raw_) == full[0] * full[1] * 3: im = np.ascontiguousarray(np.frombuffer(raw_, np.uint8).reshape(full[1], full[0], 3)[by:by + sh, bx:bx + sw])
             elif f < N - 15: raise A.Skip("the clip ends before this cut does")
             tiny = cv2.resize(im, (64, 36)).astype(np.float32)
             if prev is None or np.abs(tiny - prev).mean() > 28:  # a new camera shot: put the main face in the middle
