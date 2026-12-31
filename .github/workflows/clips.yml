@@ -1,0 +1,17 @@
+name: Fetch clips
+on:
+  push:
+    paths: ["clips.txt"]
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q "opencv-python-headless<5" numpy pillow requests tzdata
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null; python video_fetch.py
+      - run: |
+          git config user.name autopost; git config user.email autopost@users.noreply.github.com
+          git add out/clips; git commit -m "Clips" || true; git pull --rebase; git push
