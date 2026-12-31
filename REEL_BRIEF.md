@@ -46,7 +46,7 @@ Reserve carousels are always `"kind": "fact"`, so they never go out of date.
 - commons:178708298 Obama and Musk at SpaceX 2010 (car and reusable rocket are used; still open: escape system, "land on a truck")
 - commons:204531764 Obama at the 2015 White House Correspondents dinner: jokes, and the anger translator with Keegan-Michael Key (choose light jokes, not attacks on one party)
 - commons:44049510 White House astronomy night, commons:54359212 Obama and astronaut Scott Kelly
-- commons:81667466 President Kennedy, Rice University 1962: "We choose to go to the Moon" (pair it with what happened in 1969)
+- commons:81667466 President Kennedy, Rice University 1962 (transcript ready; the Moon promise at 542 to 561, 933 to 944 and 1016 to 1033 is in the reserve; still open: 50,000 years of history squeezed into 50, at 124 to 214)
 - commons:198093447 Lin-Manuel Miranda freestyles in the Rose Garden, 1080p
 - commons:154970015 Rebecca Ferguson on Mission: Impossible, commons:149704615 Sam Altman at Davos, commons:154051698 Jensen Huang on India
 - commons:188897587 and commons:189379671 Fidias (creator who hugged celebrities; his own channel, free licence)
