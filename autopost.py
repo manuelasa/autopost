@@ -10,7 +10,7 @@ import argparse, datetime as dt, html, io, json, os, pathlib, re, sys, time
 from zoneinfo import ZoneInfo
 import cv2, numpy as np, requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-import guide, look
+import buf, guide, look
 
 ROOT = pathlib.Path(__file__).parent
 CFG = json.loads((ROOT / "config.json").read_text())
@@ -315,22 +315,8 @@ def build(p, out, used):
     return files, cap, ai
 
 
-MUTATION = """mutation($input: CreatePostInput!) { createPost(input: $input) {
-  ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }"""
-
-
 def queue(files, cap, ai, due):
-    base = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ['MEDIA_SHA']}/"
-    meta = {"type": "post", "shouldShareToFeed": True, "isAiGenerated": ai}
-    body = {"channelId": (os.environ.get("BUFFER_CHANNEL_ID") or CFG["buffer_channel_id"]), "text": cap, "schedulingType": "automatic",
-            "mode": "customScheduled", "dueAt": due.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
-            "assets": [{"image": {"url": base + f.relative_to(ROOT).as_posix()}} for f in files],
-            "metadata": {"instagram": meta}}
-    r = requests.post("https://api.buffer.com", json={"query": MUTATION, "variables": {"input": body}},
-                      headers={"Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}"}, timeout=90)
-    r.raise_for_status(); j = r.json(); res = (j.get("data") or {}).get("createPost") or {}
-    if "post" not in res: raise RuntimeError(f"Buffer refused the post: {res.get('message') or j.get('errors')}")
-    return res["post"]
+    return buf.create(os.environ.get("BUFFER_CHANNEL_ID") or CFG["buffer_channel_id"], "post", files, cap, due, ai)
 
 
 def lookup(line):
