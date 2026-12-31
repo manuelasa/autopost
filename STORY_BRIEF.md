@@ -89,3 +89,7 @@ picks ONE story that broke inside that block, and posts it about 45 minutes late
    `out/*/result.json` shows `buffer_id` when it was queued. If a post is refused, fix it and push again. Do not queue a story twice.
 9. Focus: business, celebrity, tech. Each post must make people do at least one of these: love it, swipe to the end, send it to family or friends,
    save it, comment, repost, or follow. Write in `"why"` which one and why. Read `LESSONS.md` before choosing.
+
+## Same name, wrong person
+Two famous people can share a name (Jon Favreau the film director and Jon Favreau the Obama speechwriter). The photo search only matches names.
+For every person, read the photo title and description and make sure it is the right one (job, event, place). If it is not certain, use a place or object instead.

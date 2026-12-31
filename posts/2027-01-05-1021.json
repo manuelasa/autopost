@@ -44,7 +44,9 @@
     {
      "text": "The director fought for him. His name is Jon Favreau",
      "photo": {
-      "person": "Jon Favreau",
+      "thing": "Movie camera",
+      "with": "film",
+      "backup": "Hollywood Boulevard",
       "mood": "fire"
      }
     },
