@@ -9,8 +9,12 @@ Morning run fills 09:30, 12:30 and 15:30. Afternoon run fills 18:30 and 21:30.
 3. Confirm each number, name and date with two independent sources. If they disagree, drop the story.
    No rumours, health claims, deaths under dispute, or claims about someone's private life.
 4. Write 8 to 10 slides that make people need the next one.
-   - Slide 1 is the hook, 4 to 12 words. Use a curiosity gap, a surprising number or wordplay that is still true
-     ("Zendaya disappeared into 4 movies. Then $4.9 billion appeared").
+   - Plain English first. A 12-year-old should understand every slide on the first read, without the caption.
+     Name the person, the thing and the number. No riddles, metaphors or vague lines
+     (bad: "Zendaya disappeared into 4 movies"; good: "Zendaya was in 4 movies this year. They made $4.9 billion").
+   - Slide 1 is the hook, 4 to 12 words: a clear, surprising fact that makes people want the details.
+     Wordplay only when the meaning is still obvious.
+   - Create curiosity with a direct question, then answer it on the next slide ("Another star was in both movies. Can you guess who?").
    - One idea per slide, under 14 words. End about every second slide on an open question or a turn ("But she wasn't alone").
    - In about one post in three, add a mystery: hide a person or answer on one slide and reveal it on the next.
    - The tease must be true and answered inside the post. Never hint at a death, illness, breakup, crime or scandal

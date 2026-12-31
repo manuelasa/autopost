@@ -5,7 +5,7 @@
    "slot": "12:30",
    "slides": [
     {
-     "text": "Zendaya disappeared into 4 movies. $4.9 billion appeared",
+     "text": "Zendaya was in 4 movies this year. They made $4.9 billion",
      "photo": {
       "person": "Zendaya",
       "with": "195791245",
@@ -28,7 +28,7 @@
      }
     },
     {
-     "text": "It started small. The Drama made just over $130 million",
+     "text": "April: The Drama, with Robert Pattinson. It made $130 million",
      "photo": {
       "people": [
        {
@@ -40,7 +40,7 @@
      }
     },
     {
-     "text": "Then she became a goddess, and the money got mythical",
+     "text": "July: she played the goddess Athena in The Odyssey. It made $1.8 billion",
      "photo": {
       "person": "Zendaya",
       "with": "195791191",
@@ -49,14 +49,14 @@
      }
     },
     {
-     "text": "The Odyssey: $1.8 billion. Christopher Nolan has never had a bigger movie",
+     "text": "That's the most money a Christopher Nolan movie has ever made",
      "photo": {
       "person": "Christopher Nolan",
       "mood": "ice"
      }
     },
     {
-     "text": "14 days later, she did it again. Spider-Man: $2.5 billion",
+     "text": "Two weeks later: the new Spider-Man. It made $2.5 billion",
      "photo": {
       "person": "Zendaya",
       "with": "81401494",
@@ -72,7 +72,7 @@
      }
     },
     {
-     "text": "But she wasn't alone. Someone else was hiding in both movies",
+     "text": "Another star was in both of those movies. Can you guess who?",
      "photo": {
       "person": "Tom Holland",
       "with": "195791160",
@@ -81,7 +81,7 @@
      }
     },
     {
-     "text": "Tom Holland. Same two movies. Two weeks apart",
+     "text": "Tom Holland. He was Spider-Man, and he was in The Odyssey too",
      "photo": {
       "person": "Tom Holland",
       "mood": "red",
@@ -103,7 +103,7 @@
      }
     },
     {
-     "text": "Then she walked into the desert. Dune made $400 million in 13 days",
+     "text": "December: Dune: Part Three made $400 million in just 13 days",
      "photo": {
       "thing": "Wadi Rum",
       "backup": "Sahara",
@@ -111,7 +111,7 @@
      }
     },
     {
-     "text": "And that number is still moving. Dune is still in theaters",
+     "text": "And it's still in theaters, so her total keeps growing",
      "photo": {
       "thing": "Chinese Theatre",
       "with": "night",
@@ -127,7 +127,7 @@
      }
     }
    ],
-   "caption": "Nobody disappears like Zendaya. 👀\n\nFour movies in nine months: The Drama, The Odyssey, Spider-Man: Brand New Day and Dune: Part Three. Together they've made almost $4.9 billion worldwide.\n\n(That's ticket sales, not her paycheck.)\n\nWhich one did she disappear into best?",
+   "caption": "Four movies. One year. Almost $4.9 billion in ticket sales. 🎬💰\n\nZendaya was in The Drama, The Odyssey, Spider-Man: Brand New Day and Dune: Part Three, all in 2026.\n\n(That's what the movies made, not what she was paid.)\n\nWhich one was your favorite?",
    "hashtags": [
     "Zendaya",
     "Movies",
@@ -144,5 +144,5 @@
    ]
   }
  ],
- "run": 1798696114
+ "run": 1798696481
 }
