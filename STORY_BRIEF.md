@@ -26,6 +26,13 @@ picks ONE story that broke inside that block, and posts it about 45 minutes late
    category twice in a row. Pick what most people would send to a friend.
    Confirm each number, name and date with two independent sources. If they disagree, drop the story.
    No rumours, unproven accusations, health claims or private-life claims about anyone, and no tragedy used as a thrill.
+   **The excitement test (Emmanuel's rule).** Line up at least 5 candidates that pass the time check and ask of each:
+   "Is this exciting enough, and is it the type of story @wealth would post?" Judge from the style notes here, without opening the page.
+   It needs at least 3 of these 5: a name or thing almost everyone knows; a shocking number or a first ever; a strong feeling
+   (awe, thrill, disbelief, envy); a reason to send it to a friend; striking pictures we can legally use.
+   Pick the highest scorer. If none reaches 3, skip the block. Routine news (earnings, minor scores, policy, product updates) fails.
+   **Last check before pushing.** Reread every slide as a stranger: true, clear, exciting, fair to the people named, inside the time block,
+   and every picture sharp and flattering. If any answer is no, fix it or skip. When unsure, skip: a missed post is better than a bad one.
 4. Write 8 to 10 slides that make people need the next one.
    - Plain English first. A 12-year-old should understand every slide on the first read, without the caption.
      Name the person, the thing and the number. No riddles, metaphors or vague lines
