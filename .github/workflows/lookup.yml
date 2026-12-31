@@ -1,0 +1,13 @@
+name: Look up photos
+on:
+  push:
+    paths: ["lookup.txt"]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q opencv-python-headless numpy pillow requests tzdata
+      - run: mapfile -t names < lookup.txt; python autopost.py lookup "${names[@]}"

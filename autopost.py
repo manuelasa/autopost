@@ -90,7 +90,7 @@ def candidates(name, person, extra=""):
         prize = 60 if "featured" in best or "potd" in best else 40 if "quality" in best else 20 if "valued" in best else 0
         score = (yr if person else 2000 + prize) + (4 if info["height"] >= info["width"] else 0) - (3 if re.search(r" (and|&|with) ", title) else 0)
         out.append((score, dict(id=p["pageid"], title=title, url=info.get("thumburl") or info["url"],
-                                artist=artist[:60] or "Unknown", licence=lic, licence_url=_plain(m, "LicenseUrl"),
+                                artist=artist[:60] or "Unknown", licence=lic, size=f"{info['width']}x{info['height']}", date=_plain(m, "DateTimeOriginal")[:10], licence_url=_plain(m, "LicenseUrl"),
                                 page=f"commons.wikimedia.org/?curid={p['pageid']}")))
     return [c for _, c in sorted(out, key=lambda x: -x[0])]
 
@@ -114,7 +114,10 @@ def sharp(img, box=None):
 
 def commons_photo(name, person, used, taken, extra=""):
     today = dt.date.today()
-    for c in candidates(name, person, extra)[:14]:
+    found = candidates(name, person, "" if person else extra)
+    if person and extra:
+        found = [c for c in found if extra == str(c["id"]) or extra.lower() in c["title"].lower()]
+    for c in found[:14]:
         last = used.get(str(c["id"]))
         if c["id"] in taken or (last and (today - dt.date.fromisoformat(last)).days < CFG["photo_repeat_days"]):
             continue
@@ -245,8 +248,13 @@ def picture(ph, h, n, find, seed):
         return look.scene(zoom(*find(ph["thing"], False, ph), W, h, 0), ph.get("mood"))
     img, box = find(ph["person"], True, ph)
     if ph.get("panels"):
-        back = look.worlds([find(p["thing"], False, p)[0] for p in ph["panels"]],
-                           [p.get("mood") or look.ORDER[i] for i, p in enumerate(ph["panels"])], h)
+        ims, moods, wide = [], [], int(W / len(ph["panels"]) + 150)
+        for i, p in enumerate(ph["panels"]):
+            who = "person" in p; im, b = find(p["person" if who else "thing"], who, p)
+            if who:  # another look of someone: a full portrait of its own, inside its own panel
+                c = zoom(im, b, wide, h, .30, .33); im = look.portrait(c, look.cutout(c), p.get("mood") or look.ORDER[i], seed + i)
+            ims.append(im); moods.append(None if who else p.get("mood") or look.ORDER[i])
+        back = look.worlds(ims, moods, h)
         pic = look.hero(back, *hero(img, box, h), mood)
     else:
         crop = zoom(img, box, W, h, .36); pic = look.portrait(crop, look.cutout(crop), mood, seed, bool(ph.get("hidden")))
@@ -269,7 +277,7 @@ def build(p, out, used):
         if person and ph.get("same") and name in faces:  # the reveal after a mystery slide uses the same photo
             img, box, row = faces[name]; row[0].append(now); return img, box
         try:
-            img, box, c = commons_photo(name, person, used, taken, ph.get("with", "") if not person else "")
+            img, box, c = commons_photo(name, person, used, taken, ph.get("with", ""))
         except Skip:
             if person or "backup" not in ph: raise
             img, box, c = commons_photo(ph["backup"], False, used, taken)
@@ -309,7 +317,14 @@ def queue(files, cap, ai, due):
     return res["post"]
 
 
+def lookup(name):
+    """Print the licensed photos available for a person or place, so a story can pick a specific look."""
+    for c in candidates(name, True) or candidates(name, False):
+        print("PHOTO", c["id"], c["size"], c["date"], c["licence"], "|", c["title"][:110])
+
+
 def main():
+    if sys.argv[1:2] == ["lookup"]: return [print("==", n) or lookup(n) for n in sys.argv[2:]]
     a = argparse.ArgumentParser(); a.add_argument("file"); a.add_argument("--dry", action="store_true")
     a.add_argument("--stage", choices=["render", "publish"], default="render"); a = a.parse_args()
     src = pathlib.Path(a.file); day = json.loads(src.read_text()); outdir = ROOT / "out" / src.stem

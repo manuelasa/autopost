@@ -143,7 +143,7 @@ def worlds(panels, moods, h):
                 (x1 - lean if i < n - 1 else W * s, h * s), (x0 - lean if i else 0, h * s)]
         l = int(min(q[0] for q in quad)); r = int(max(q[0] for q in quad))
         k = max((r - l) / im.width, h * s / im.height); t = im.resize((round(im.width * k) + 1, round(im.height * k) + 1), Image.LANCZOS)
-        ox, oy = (t.width - (r - l)) // 2, int((t.height - h * s) * .4); t = scene(t.crop((ox, oy, ox + r - l, oy + h * s)), mood)
+        ox, oy = (t.width - (r - l)) // 2, int((t.height - h * s) * .4); t = t.crop((ox, oy, ox + r - l, oy + h * s)); t = scene(t, mood) if mood else t
         mk = Image.new("L", (r - l, h * s)); ImageDraw.Draw(mk).polygon([(x - l, y) for x, y in quad], fill=255)
         big.paste(t, (l, 0), mk)
         if i: lines.append((quad[0], quad[3]))
