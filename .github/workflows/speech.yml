@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q "opencv-python-headless<5" numpy pillow requests tzdata faster-whisper
-      - run: python transcribe.py
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null; python transcribe.py
       - run: |
           git config user.name autopost; git config user.email autopost@users.noreply.github.com
           git add out/speech; git commit -m "Transcript" || true; git pull --rebase; git push
