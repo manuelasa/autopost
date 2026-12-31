@@ -12,8 +12,8 @@
    663.3
   ],
   [
-   415.0,
-   425.6
+   415.45,
+   421.8
   ]
  ],
  "story": [
@@ -25,7 +25,7 @@
    ]
   },
   {
-   "t": 10.2,
+   "t": 9.4,
    "text": [
     "The Model S arrived",
     "2 years later: June 2012"
@@ -39,7 +39,7 @@
    ]
   },
   {
-   "t": 19.6,
+   "t": 17.8,
    "text": [
     "Falcon 9 had never flown",
     "First landing: Dec 2015"
@@ -70,5 +70,10 @@
   "https://spaceflightnow.com/falcon9/001/100416wdrobama",
   "https://ir.tesla.com/press-release/tesla-motors-delivers-worlds-first-premium-electric-sedan",
   "https://fortune.com/2015/12/21/spacex-rocket-launch-landing/"
- ]
+ ],
+ "shift": [
+  0.2,
+  0
+ ],
+ "ok": true
 }

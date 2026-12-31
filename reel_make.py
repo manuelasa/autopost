@@ -152,7 +152,7 @@ def render(p, out):
     logo, fol, fol2 = foot(p); total = sum(round((b - a) * FPS) for a, b in p["cut"]); cw0 = min(sw, sh * W / CH); done = 0; audio = []
     story = [(0., lines(*p["head"]))] + [(float(x["t"]), lines(*(x["text"] + [""])[:2])) for x in p["story"]]
     g = np.ones(CH, np.float32); g[:130] = np.linspace(0, 1, 130) ** 1.5; g[-200:] = np.linspace(1, 0, 200) ** 1.3; g = g[:, None, None]
-    yy = np.arange(H, dtype=np.float32); dark = (.30 + .30 * np.clip((yy - 330) / 200, 0, 1) - .22 * np.clip((yy - 1450) / 250, 0, 1))[:, None, None]
+    yy = np.arange(H, dtype=np.float32); dark = (.17 + .43 * np.clip((yy - 330) / 200, 0, 1) - .22 * np.clip((yy - 1450) / 250, 0, 1))[:, None, None]
     low = 1 - .45 * np.clip((np.arange(CH, dtype=np.float32) - 780) / 300, 0, 1)[:, None, None]
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
                             "-maxrate", "12M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-g", "60", str(out / "silent.mp4")], stdin=subprocess.PIPE)
@@ -167,6 +167,7 @@ def render(p, out):
             if prev is None or np.abs(tiny - prev).mean() > 28:  # a new camera shot: put the main face in the middle
                 box = A.face_box(Image.fromarray(im)) if fx is None else None
                 cx = fx if fx is not None else (box[0] + box[2] / 2) / sw if box is not None else .5
+                sf = p.get("shift", 0); cx += (sf[n] if isinstance(sf, list) else sf) * cw0 / sw
             prev = tiny
             z = (1.0 if n % 2 == 0 else 1.12) * (1 + .04 * f / N); w = cw0 / z; h = w * CH / W  # a small push-in; a closer view after each cut
             x0 = min(max(0, cx * sw - w / 2), sw - w); y0 = min(max(0, (sh - h) * p.get("up", .3)), max(0, sh - h))
