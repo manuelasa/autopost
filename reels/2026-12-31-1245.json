@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-31",
+ "slot": "12:45",
+ "clip": "commons:178708298",
+ "head": [
+  "Obama asked Elon Musk",
+  "about his car in 2010"
+ ],
+ "cut": [
+  [
+   648.85,
+   663.3
+  ],
+  [
+   413.75,
+   421.3
+  ],
+  [
+   474.6,
+   484.6
+  ]
+ ],
+ "story": [
+  {
+   "t": 5.5,
+   "text": [
+    "He meant a car nobody",
+    "had seen on the road"
+   ]
+  },
+  {
+   "t": 10.5,
+   "text": [
+    "The Tesla Model S arrived",
+    "2 years later: June 2012"
+   ]
+  },
+  {
+   "t": 15.5,
+   "text": [
+    "Then he showed Obama",
+    "a rocket that lands itself"
+   ]
+  },
+  {
+   "t": 23.0,
+   "text": [
+    "Falcon 9 had never flown",
+    "It landed in December 2015"
+   ]
+  }
+ ],
+ "gold": [
+  "best car",
+  "reusable rocket"
+ ],
+ "fix": {},
+ "caption": "Obama asked Elon Musk how the car was going. This was April 15, 2010, and almost nobody knew what was coming. 🚀\n\nMusk told him the sedan would be on the road in two years. The Tesla Model S reached its first customers in June 2012.\n\nHe also promised a rocket that could fly back and land. At that point Falcon 9 had never flown. The first one landed in December 2015.\n\nThis White House tape was released years later through a public records request.\n\nWhich promise would you have believed in 2010, the car or the rocket?",
+ "hashtags": [
+  "ElonMusk",
+  "BarackObama",
+  "Tesla",
+  "SpaceX"
+ ],
+ "why": "Rare tape of two of the most famous people alive, with a prediction that came true almost on schedule. People will send it to a friend who loves Tesla, or save it as motivation.",
+ "goals": [
+  "share",
+  "save",
+  "watch"
+ ],
+ "sources": [
+  "https://www.obamalibrary.gov/print/pdf/node/375",
+  "https://spaceflightnow.com/falcon9/001/100416wdrobama",
+  "https://en.wikipedia.org/wiki/Tesla_Model_S",
+  "https://en.wikipedia.org/wiki/Falcon_9_flight_20"
+ ]
+}

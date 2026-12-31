@@ -71,13 +71,13 @@ def test_buffer_request(monkeypatch):
 
 def test_reel_words_and_rules():
     import guide, reel_make as R
-    p = json.load(open(pathlib.Path(__file__).parent.parent / "reels/2026-12-31-0757.json"))
+    p = json.load(open(pathlib.Path(__file__).parent.parent / "reels/2026-12-31-1245.json"))
     assert guide.reel_problems(p) == [] and guide.reel_problems(dict(p, cut=[[0, 5]])) and guide.reel_problems(dict(p, sources=["x"]))
     rows = [[10.0, 10.4, "Hello"], [10.5, 10.9, "word."], [20.0, 20.5, "Later"], [30, 31, "never"]]
     said = R.spoken(dict(cut=[[10, 12], [19.5, 21]], fix={"word": "world"}), rows)
     assert [w for _, _, w in said] == ["Hello", "world.", "Later"] and abs(said[2][0] - 2.5) < .01
     assert [g[2] for g in R.groups(said)] == ["Hello world.", "Later"]
-    assert R.clash(dict(p), "other.json") == "2026-12-31-0757.json"
+    assert R.clash(dict(p), "other.json") == "2026-12-31-1245.json"
 
 
 def test_empty_search_is_retried(monkeypatch):

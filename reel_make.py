@@ -7,7 +7,7 @@ import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import autopost as A, buf, guide, look
 
-W, H, FPS, Y0, CH, SR = 1080, 1920, 30, 480, 900, 48000
+W, H, FPS, Y0, CH, SR = 1080, 1920, 30, 375, 1230, 48000  # the clip melts into its own blurred light above and below: no bars
 PRESS = re.compile(r"\b(C-?SPAN|MSNBC|CNN|NBC|CBS|ABC News|Fox|AP|Associated Press|AFP|Reuters|BBC|Getty|ESPN|NBA|Universal)\b", re.I)  # their licence tags are often wrong
 NASA_OK = re.compile(r"^[A-Za-z0-9_.\- ]+$")
 
@@ -107,16 +107,21 @@ def spoken(p, rows):
     return out
 
 
-def frames_of(p):
-    """Still parts of the picture: with the logo, and with the follow line for the end."""
-    base = np.zeros((H, W, 3), np.uint8); a, b = p["head"]
-    put(base, text(a.upper(), 146), W / 2, 262); put(base, text(b.upper(), 172, True), W / 2, 392)
-    base[Y0 - 4:Y0] = base[Y0 + CH:Y0 + CH + 4] = A._rgb(A.CFG["accent_dark"]); end = base.copy()
-    lg = Image.open(A.ROOT / "logo.png").convert("RGBA"); lg = lg.resize((330, round(330 * lg.height / lg.width)), Image.LANCZOS); l = np.asarray(lg).astype(np.float32) / 255
-    put(base, np.dstack([l[..., :3] * l[..., 3:], l[..., 3]]), W / 2, 1450)
+def lines(a, b):
+    """Two lettering lines for the top of the picture, as one layer the size of that area."""
+    im = np.zeros((330, W, 4), np.float32)
+    for t, size, gold, cy in ((a, 138, False, 88), (b, 158, True, 214)):
+        if not t: continue
+        la = text(t.upper(), size, gold, 980, 5); h, w = la.shape[:2]; y, x = int(cy - h / 2), (W - w) // 2; y0 = max(0, y); y1 = min(330, y + h)
+        q = la[y0 - y:y1 - y]; z = im[y0:y1, x:x + w]; im[y0:y1, x:x + w] = q + z * (1 - q[..., 3:])
+    return im
+
+
+def foot(p):
+    """The logo, and the follow line that replaces it at the end."""
+    lg = Image.open(A.ROOT / "logo.png").convert("RGBA"); lg = lg.resize((320, round(320 * lg.height / lg.width)), Image.LANCZOS); l = np.asarray(lg).astype(np.float32) / 255
     c = A.CFG["closers"]; line = c[int(hashlib.md5((p["date"] + p["slot"]).encode()).hexdigest(), 16) % len(c)].upper()
-    put(end, text("FOLLOW US NOW", 120, True), W / 2, 1448); put(end, text(line.replace("FOLLOW US NOW", "").strip(), 60), W / 2, 1535)
-    return base, end
+    return np.dstack([l[..., :3] * l[..., 3:], l[..., 3]]), text("FOLLOW US NOW", 124, True, edge=5), text(line.replace("FOLLOW US NOW", "").strip(), 62, edge=3)
 
 
 def render(p, out):
@@ -125,7 +130,11 @@ def render(p, out):
     rows = [w for r in words(p["clip"]) for w in r["w"]]; caps = groups(spoken(p, rows)); gold = {x.lower() for x in p.get("gold", [])}
     if len(caps) < 4: raise A.Skip("almost nobody speaks in these cuts")
     art = [(a, b, text(t.upper(), 116, any(g in t.lower() for g in gold), 960, 6)) for a, b, t in caps]
-    base, end = frames_of(p); total = sum(round((b - a) * FPS) for a, b in p["cut"]); cw0 = min(sw, sh * W / CH); done = 0; audio = []
+    logo, fol, fol2 = foot(p); total = sum(round((b - a) * FPS) for a, b in p["cut"]); cw0 = min(sw, sh * W / CH); done = 0; audio = []
+    story = [(0., lines(*p["head"]))] + [(float(x["t"]), lines(*(x["text"] + [""])[:2])) for x in p["story"]]
+    g = np.ones(CH, np.float32); g[:130] = np.linspace(0, 1, 130) ** 1.5; g[-200:] = np.linspace(1, 0, 200) ** 1.3; g = g[:, None, None]
+    yy = np.arange(H, dtype=np.float32); dark = (.30 + .30 * np.clip((yy - 330) / 200, 0, 1) - .22 * np.clip((yy - 1450) / 250, 0, 1))[:, None, None]
+    low = 1 - .45 * np.clip((np.arange(CH, dtype=np.float32) - 780) / 300, 0, 1)[:, None, None]
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
                             "-maxrate", "12M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-g", "60", str(out / "silent.mp4")], stdin=subprocess.PIPE)
     for n, (a, b) in enumerate(p["cut"]):
@@ -145,9 +154,13 @@ def render(p, out):
             pic = cv2.warpAffine(im, np.float32([[W / w, 0, -x0 * W / w], [0, W / w, -y0 * W / w]]), (W, CH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
             pic = cv2.addWeighted(pic, 1.25, cv2.GaussianBlur(pic, (0, 0), 1.6), -.25, 0)
             if n and f < 4: pic = cv2.addWeighted(pic, .55 + f * .11, np.full_like(pic, 255), .45 - f * .11, 0)
-            t = done / FPS; fr = (end if done > total - 3.2 * FPS else base).copy(); fr[Y0:Y0 + CH] = pic
+            t = done / FPS; fr = cv2.resize(cv2.GaussianBlur(cv2.resize(pic, (54, 96), interpolation=cv2.INTER_AREA), (0, 0), 5), (W, H), interpolation=cv2.INTER_CUBIC) * dark
+            fr[Y0:Y0 + CH] = fr[Y0:Y0 + CH] * (1 - g) + pic * low * g; fr = np.clip(fr, 0, 255).astype(np.uint8)
+            k = max(i for i, x in enumerate(story) if x[0] <= t); put(fr, story[k][1], W / 2, 175 + 165, min(1, .4 + (t - story[k][0]) * 5) if k else 1)
+            if done > total - 3.2 * FPS: put(fr, fol, W / 2, 1490); put(fr, fol2, W / 2, 1585)
+            else: put(fr, logo, W / 2, 1530)
             for ca, cb, la in art:
-                if ca <= t < cb: put(fr, la, W / 2, 1255, min(1, .55 + (t - ca) * 6))
+                if ca <= t < cb: put(fr, la, W / 2, 1335, min(1, .55 + (t - ca) * 6))
             enc.stdin.write(fr.tobytes()); done += 1
         raw.stdout.close(); raw.wait()
         au = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(a), "-i", s["file"], "-t", str(N / FPS + .1), "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], check=True, stdout=subprocess.PIPE).stdout, np.float32).reshape(-1, 2)

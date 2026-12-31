@@ -29,7 +29,7 @@ GOALS = {"love", "watch", "share", "save", "engage", "repost", "follow"}
 
 def reel_problems(p):
     out, cap, tags = [], p.get("caption", "").strip(), [t.lstrip("#").lower() for t in p.get("hashtags", [])]
-    for k in ("date", "slot", "clip", "head", "cut", "caption", "hashtags", "sources", "goals", "why"):
+    for k in ("date", "slot", "clip", "head", "cut", "caption", "hashtags", "sources", "goals", "why", "story"):
         if not p.get(k): out.append(f"{k} is missing")
     if out: return out
     sec = sum(b - a for a, b in p["cut"])
@@ -42,6 +42,9 @@ def reel_problems(p):
     if not 3 <= len(tags) <= 5 or len(set(tags)) < len(tags) or BANNED & set(tags): out.append("needs 3 to 5 specific hashtags")
     if BAIT.search(cap + " " + " ".join(p["head"])): out.append("engagement bait, which Instagram demotes")
     if len(set(p["sources"])) < 2: out.append("needs two sources for the facts")
+    st = p["story"]; ts = [0] + [x["t"] for x in st] + [sec]
+    if len(st) < 3 or any(b - a > 18 or b - a < 2 for a, b in zip(ts, ts[1:])): out.append("needs 3 or more story lines of our own, one every 2 to 18 seconds; without them Instagram treats the Reel as a repost")
+    if any(not 1 <= len(x["text"]) <= 2 or len(" ".join(x["text"]).split()) > 12 for x in st): out.append("a story line has one or two lines and at most 12 words")
     if not set(p["goals"]) & GOALS: out.append("name at least one goal: " + ", ".join(sorted(GOALS)))
     return out
 
