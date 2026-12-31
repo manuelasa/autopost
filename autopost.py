@@ -181,13 +181,13 @@ def layout(text, cover, by=None):
     return size, lines, step, y0, min(H, y0 + 150)
 
 
-def zoom(img, box, w, h, face, cy=.45):
+def zoom(img, box, w, h, face, cy=.45, cx=.5):
     """Crop to w x h with the face at a set share of the height. Never enlarges a photo by more than a tenth."""
     k = max(w / img.width, h / img.height)
     if box: k = max(k, min(face * h / box[3], 1.1))
     t = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
     x, y = (t.width - w) / 2, (t.height - h) * .42
-    if box: x, y = (box[0] + box[2] / 2) * k - w / 2, (box[1] + box[3] / 2) * k - h * cy
+    if box: x, y = (box[0] + box[2] / 2) * k - w * cx, (box[1] + box[3] / 2) * k - h * cy
     x, y = int(min(max(x, 0), t.width - w)), int(min(max(y, 0), t.height - h)); return t.crop((x, y, x + w, y + h))
 
 
@@ -197,7 +197,9 @@ def hero(img, box, h, share):
     k = min(max(share * h / box[3], (h - 120 - cy) / (img.height - fy)), 1.1)
     t = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
     x, y = int(W / 2 - (box[0] + box[2] / 2) * k), int(cy - fy * k)
-    m = look.cutout(t); can = Image.new("RGB", (W, h)); can.paste(t, (x, y))
+    m = look.cutout(t); ramp = np.clip(np.minimum(np.arange(t.width), np.arange(t.width)[::-1]) / 70, 0, 1).astype(np.float32)
+    m = m * ramp ** 1.5  # where the photo itself ends, fade out instead of showing a hard edge
+    can = Image.new("RGB", (W, h)); can.paste(t, (x, y))
     mm = Image.new("F", (W, h)); mm.paste(Image.fromarray(m, "F"), (x, y)); return can, np.asarray(mm).copy()
 
 
@@ -253,7 +255,7 @@ def picture(ph, h, n, find, seed):
         for i, p in enumerate(ph["panels"]):
             who = "person" in p; im, b = find(p["person" if who else "thing"], who, p)
             if who:  # another look of someone: a full portrait of its own, inside its own panel
-                c = zoom(im, b, wide, h, .30, .33); im = look.portrait(c, look.cutout(c), p.get("mood") or look.ORDER[i], seed + i)
+                c = zoom(im, b, wide, h, .27, .27, (.40 if i == 0 else .60) if len(ph["panels"]) == 2 else .5); im = look.portrait(c, look.cutout(c), p.get("mood") or look.ORDER[i], seed + i)
             ims.append(im); moods.append(None if who else p.get("mood") or look.ORDER[i])
         back = look.worlds(ims, moods, h)
         pic = look.hero(back, *hero(img, box, h, share), mood)
@@ -318,10 +320,17 @@ def queue(files, cap, ai, due):
     return res["post"]
 
 
-def lookup(name):
-    """Print the licensed photos available for a person or place, so a story can pick a specific look."""
-    for c in candidates(name, True) or candidates(name, False):
+def lookup(line):
+    """List the licensed photos of a person or place and save a numbered contact sheet to choose from by eye.
+    `Zendaya | Paris` keeps only titles containing Paris."""
+    name, _, words = (x.strip() for x in line.partition("|"))
+    found = [c for c in candidates(name, True) or candidates(name, False) if words.lower() in c["title"].lower()][:20]
+    sheet = Image.new("RGB", (5 * 300, ((len(found) + 4) // 5) * 420 or 1), "black"); d = ImageDraw.Draw(sheet)
+    for n, c in enumerate(found):
         print("PHOTO", c["id"], c["size"], c["date"], c["licence"], "|", c["title"][:110])
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(_get(c["url"].replace("/3840px-", "/960px-")).content))).convert("RGB"); im.thumbnail((292, 380))
+        x, y = n % 5 * 300, n // 5 * 420; sheet.paste(im, (x + 4, y + 36)); d.text((x + 6, y + 2), str(c["id"]), font=ImageFont.truetype(FONT, 32), fill="yellow")
+    (ROOT / "out/lookup").mkdir(parents=True, exist_ok=True); sheet.save(ROOT / "out/lookup" / f"{re.sub('[^a-z0-9]+', '-', line.lower())}.jpg", quality=85)
 
 
 def main():
