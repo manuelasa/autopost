@@ -95,7 +95,7 @@ def groups(ws):
     out, cur = [], []
     for n, (s, e, t) in enumerate(ws):
         line = " ".join(x[2] for x in cur); last = line[-1:]
-        if cur and (s - cur[-1][1] > .7 or len(line + t) > (30 if t[-1:] in ".?!" and len(t) <= 8 else 23) or len(cur) >= 6 or last in ".?!" or (last in ",;:" and len(cur) >= 3)): out.append(cur); cur = []
+        if cur and (s - cur[-1][1] > .7 or len(line + t) > (30 if t[-1:] in ".?!" and len(t) <= 8 else 23) or len(cur) >= (7 if t[-1:] in ".?!" and len(t) <= 8 else 6) or last in ".?!" or (last in ",;:" and len(cur) >= 3)): out.append(cur); cur = []
         cur.append((s, e, t))
     if cur: out.append(cur)
     g = [[c[0][0], c[-1][1], " ".join(x[2] for x in c)] for c in out]
@@ -115,14 +115,11 @@ def spoken(p, rows):
     for a, b in p["cut"]:
         for ws, we, t in rows:
             if ws >= a - .08 and we <= b + .2:
+                if len(t) > 1 and t[0] in ",-" and out: out[-1] = (out[-1][0], t0 + we - a, out[-1][2] + t); continue  # "9" ",000" and "50" "-50"
                 core = t.strip(".,?!;:"); tail = t[len(t.rstrip(".,?!;:")):]; new = fix.get(core.lower(), core)
                 if new: out.append((t0 + max(0, ws - a), t0 + we - a, new + tail))
         t0 += round((b - a) * FPS) / FPS
-    joined = []
-    for w in out:  # "50 -50" is one word
-        if joined and w[2].startswith("-"): joined[-1] = (joined[-1][0], w[1], joined[-1][2] + w[2])
-        else: joined.append(w)
-    return joined
+    return out
 
 
 def lines(a, b):

@@ -32,10 +32,15 @@ A Reel is a real clip of a real person speaking, with our own storyline on top. 
 - Fix until it is great. Then add `"ok": true` and send again. `result.json` must show a `buffer_id`.
 - A Reel goes out in every slot, always. If a clip fails, take the next one on the list below, or a file from `reserve/reels/`.
 
+## The reserve
+`reserve/reels/` and `reserve/posts/` hold finished posts without `ok`. The safety net posts the oldest one if a slot is still empty 25 minutes after its time.
+Keep at least 3 of each. To add one: preview it in `reels/` or `posts/` (any future date and slot), then move the file into the reserve and delete its preview folder in `out/`.
+Reserve carousels are always `"kind": "fact"`, so they never go out of date.
+
 ## 5. Clips already found (tick off by using them; add new finds here)
 - commons:53867594 White House 2016 Medal of Freedom: Obama on Bill Gates, Tom Hanks, Ellen DeGeneres, Robert De Niro, Diana Ross, Bruce Springsteen, Robert Redford (Jordan is used)
 - commons:55139027 Obama behind the scenes with Team USA basketball 2012, 1080p (some swearing early on: avoid it)
-- commons:188895168 Elon Musk at Davos, January 2026 (aliens and Mars are used; still open: AI smarter than any human, robots outnumbering people, optimism at the end)
+- commons:188895168 Elon Musk at Davos, January 2026 (aliens and Mars are in the reserve; still open: AI smarter than any human, robots outnumbering people, optimism at the end)
 - commons:189379059 Elon Musk on optimism, 28 seconds, vertical 1080p
 - commons:178708298 Obama and Musk at SpaceX 2010 (car and reusable rocket are used; still open: escape system, "land on a truck")
 - commons:204531764 Obama at the 2015 White House Correspondents dinner: jokes, and the anger translator with Keegan-Michael Key (choose light jokes, not attacks on one party)
