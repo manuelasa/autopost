@@ -4,7 +4,7 @@
  "clip": "commons:81667466",
  "head": [
   "Kennedy promised the Moon",
-  "before anyone knew how"
+  "before the rocket existed"
  ],
  "cut": [
   [
@@ -21,7 +21,7 @@
   ],
   [
    1016.4,
-   1019.62
+   1019.45
   ],
   [
    1029.1,
@@ -58,7 +58,7 @@
    ]
   },
   {
-   "t": 30.2,
+   "t": 29.8,
    "text": [
     "July 20, 1969:",
     "Apollo 11 landed"
@@ -87,6 +87,14 @@
  "sources": [
   "https://www.nasa.gov/feature/60-years-ago-president-kennedy-reaffirms-moon-landing-goal-in-rice-university-speech",
   "https://www.nasa.gov/missions/project-mercury/mercury-crewed-flights-summary",
-  "https://en.wikipedia.org/wiki/We_choose_to_go_to_the_Moon"
+  "https://en.wikipedia.org/wiki/We_choose_to_go_to_the_Moon",
+  "https://www.airandspace.si.edu/stories/editorial/looking-closer-saturn-v"
+ ],
+ "shift": [
+  0,
+  0,
+  0,
+  0,
+  0.22
  ]
 }
