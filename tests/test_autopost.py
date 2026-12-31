@@ -2,6 +2,12 @@ import io, sys, pathlib, json, datetime as dt, pytest
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1]))
 import autopost as A
 from PIL import Image
+import numpy as np
+import look
+
+@pytest.fixture(autouse=True)
+def _no_model(monkeypatch):
+    monkeypatch.setattr(look, "cutout", lambda im: np.pad(np.ones((im.height - 40, im.width - 40), np.float32), 20))
 
 def page(i, title, lic="CC BY-SA 2.0", artist="<a href='x'>Jane Doe</a>", year="2024", url="https://creativecommons.org/licenses/by-sa/2.0"):
     return dict(pageid=i, title="File:" + title, imageinfo=[dict(width=2000, height=3000, url="u", thumburl="t",
@@ -12,7 +18,7 @@ class R:
     def json(s): return s.j
 
 def fake(pages):
-    b = io.BytesIO(); Image.new("RGB", (900, 1300), "gray").save(b, "JPEG")
+    b = io.BytesIO(); Image.effect_noise((1500, 2100), 90).convert("RGB").save(b, "JPEG")
     def get(url, **k):
         if "wikidata" in url: return R({"search": [{"id": "Q1"}]})
         if "api.php" in url: return R({"query": {"pages": {str(p["pageid"]): p for p in pages}}})
@@ -36,10 +42,10 @@ def post(**k):
 
 def test_credit_in_caption_and_no_repeat(monkeypatch, tmp_path):
     monkeypatch.setattr(A, "_get", fake([page(1, "Alex Star.jpg"), page(2, "Star car.jpg")]))
-    monkeypatch.setattr(A, "face_box", lambda i: [300, 200, 200, 200])
+    monkeypatch.setattr(A, "face_box", lambda i: [500, 500, 450, 450])
     used = {}; files, cap, ai = A.build(post(), tmp_path, used)
     assert Image.open(files[0]).size == (1080, 1440) and not ai and len(used) == 2
-    for s in ("Jane Doe", "CC BY-SA 2.0", "creativecommons.org/licenses/by-sa/2.0", "curid=1", "cropped and text added", "same licence"): assert s in cap
+    for s in ("Jane Doe", "CC BY-SA 2.0", "creativecommons.org/licenses/by-sa/2.0", "curid=1", "all edited", "same licence"): assert s in cap
     with pytest.raises(A.Skip): A.build(post(), tmp_path, used)
 
 def test_no_face_is_rejected(monkeypatch, tmp_path):
@@ -67,3 +73,14 @@ def test_empty_search_is_retried(monkeypatch):
     answers = [[], [], [{"pageid": 1, "imageinfo": [{}]}]]
     monkeypatch.setattr(a, "_search_once", lambda q, w: answers.pop(0)); monkeypatch.setattr(a.time, "sleep", lambda s: None)
     assert len(a._search("x")) == 1
+
+
+def test_blurry_photo_is_rejected(monkeypatch, tmp_path):
+    monkeypatch.setattr(A, "_get", fake([page(1, "Alex Star.jpg")])); monkeypatch.setattr(A, "face_box", lambda i: [500, 500, 450, 450])
+    monkeypatch.setattr(A, "sharp", lambda *a: 1.0)
+    with pytest.raises(A.Skip): A.build(post(), tmp_path, {})
+
+def test_cover_panels_share_credit(monkeypatch, tmp_path):
+    monkeypatch.setattr(A, "_get", fake([page(1, "Alex Star.jpg"), page(2, "Star car.jpg")])); monkeypatch.setattr(A, "face_box", lambda i: [500, 500, 450, 450])
+    p = post(); p["slides"][0]["photo"]["panels"] = [{"thing": "Star car"}]
+    _, cap, _ = A.build(p, tmp_path, {}); assert "1, 2. Jane Doe" in cap

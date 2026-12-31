@@ -10,6 +10,7 @@ import argparse, datetime as dt, html, io, json, os, pathlib, re, sys, time
 from zoneinfo import ZoneInfo
 import cv2, numpy as np, requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
+import look
 
 ROOT = pathlib.Path(__file__).parent
 CFG = json.loads((ROOT / "config.json").read_text())
@@ -43,7 +44,7 @@ def _plain(meta, key):
     return re.sub(r"\s+", " ", v).strip()
 
 
-def _search(q, width=1200, tries=3):
+def _search(q, width=2000, tries=3):
     """The search sometimes answers with nothing by mistake, so an empty answer is asked again."""
     for i in range(tries):
         pages = [p for p in _search_once(q, width) if p.get("imageinfo")]
@@ -55,13 +56,15 @@ def _search_once(q, width):
     j = _get("https://commons.wikimedia.org/w/api.php", format="json", action="query",
              generator="search", gsrnamespace=6, gsrlimit=50,
              gsrsearch=f"{q} filetype:bitmap filew:>{width}", prop="imageinfo", iiprop="size|url|extmetadata",
-             iiurlwidth=1920).json()
+             iiurlwidth=3840).json()
     return list(j.get("query", {}).get("pages", {}).values())
 
 
-def candidates(name, person):
+def candidates(name, person, extra=""):
     """Photos whose title names the subject and whose licence allows this use, best first."""
-    pages = _search(f'intitle:"{name}"')
+    pages = _search(f'intitle:"{name}" {extra}'.strip())
+    if not person:  # photos the Commons community voted best come first
+        pages += [p for p in _search(f'intitle:"{name}" {extra} haswbstatement:P6731'.replace("  ", " "), tries=1)]
     if person:
         hit = _get("https://www.wikidata.org/w/api.php", format="json", action="wbsearchentities",
                    language="en", limit=1, search=name).json().get("search")
@@ -83,7 +86,9 @@ def candidates(name, person):
             continue
         yr = re.search(r"(19|20)\d\d", _plain(m, "DateTimeOriginal"))
         yr = int(yr.group()) if yr else 2000
-        score = yr + (4 if info["height"] >= info["width"] else 0) - (3 if re.search(r" (and|&|with) ", title) else 0)
+        best = _plain(m, "Assessments").lower()
+        prize = 60 if "featured" in best or "potd" in best else 40 if "quality" in best else 20 if "valued" in best else 0
+        score = (yr if person else 2000 + prize) + (4 if info["height"] >= info["width"] else 0) - (3 if re.search(r" (and|&|with) ", title) else 0)
         out.append((score, dict(id=p["pageid"], title=title, url=info.get("thumburl") or info["url"],
                                 artist=artist[:60] or "Unknown", licence=lic, licence_url=_plain(m, "LicenseUrl"),
                                 page=f"commons.wikimedia.org/?curid={p['pageid']}")))
@@ -100,40 +105,45 @@ def face_box(img):
     return [int(v / k) for v in max(f, key=lambda b: b[2] * b[3])] if len(f) else None
 
 
-def commons_photo(name, person, used, taken):
+def sharp(img, box=None):
+    """How crisp the subject is once it is at slide size. Soft or blurry photos score low."""
+    a = np.asarray((img.crop((box[0], box[1], box[0] + box[2], box[1] + box[3])) if box else img).convert("L"))
+    k = (320 / a.shape[0]) if box else (1400 / max(a.shape)); a = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+    return float(cv2.Laplacian(a, cv2.CV_64F).var())
+
+
+def commons_photo(name, person, used, taken, extra=""):
     today = dt.date.today()
-    for c in candidates(name, person)[:12]:
+    for c in candidates(name, person, extra)[:14]:
         last = used.get(str(c["id"]))
         if c["id"] in taken or (last and (today - dt.date.fromisoformat(last)).days < CFG["photo_repeat_days"]):
             continue
         img = ImageOps.exif_transpose(Image.open(io.BytesIO(_get(c["url"]).content))).convert("RGB")
         box = face_box(img) if person else None
-        if person and not box:
+        if person and (not box or box[3] < CFG["min_face"]):
+            continue
+        s = sharp(img, box)
+        print(f"  {name}: {c['title'][:60]!r} {img.width}x{img.height} face {box and box[3]} sharp {s:.0f}")
+        if s < CFG["min_sharp_face" if person else "min_sharp_place"]:
             continue
         taken.add(c["id"]); used[str(c["id"])] = today.isoformat()
         return img, box, c
-    raise Skip(f"no suitable licensed photo of {name}")
+    raise Skip(f"no crisp licensed photo of {name}")
 
 
-def credit(c):
-    lic = c["licence"]
-    if re.match(r"CC0|Public domain", lic, re.I):
-        return f"{c['artist']}, {lic}, {c['page']}"
-    return f"{c['artist']}, {lic} ({re.sub('^https?://', '', c['licence_url']).rstrip('/')}), {c['page']}, cropped and text added"
+def credits_text(rows):
+    """rows: list of (slide numbers, photo). Licence links are listed once, underneath."""
+    out = [f"{', '.join(map(str, sorted(set(n))))}. {c['artist']}, {c['licence']}, {c['page']}" for n, c in rows]
+    links = sorted({re.sub("^https?://", "", c["licence_url"]).rstrip("/") for _, c in rows if c["licence_url"]
+                    and not re.match(r"CC0|Public domain", c["licence"], re.I)})
+    text = "Photos via Wikimedia Commons, all edited (cropped, relit, combined, text added):\n" + "\n".join(out)
+    if links: text += "\nLicences: " + ", ".join(links)
+    if any("BY-SA" in c["licence"] for _, c in rows): text += "\nSlides made from BY-SA photos are shared under the same licence."
+    return text
 
 
 # ---------- slides ----------
 def _rgb(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
-
-
-def fit(img, box, w, h):
-    k = max(w / img.width, h / img.height)
-    img = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
-    cx, cy = img.width / 2, img.height * .42
-    if box:
-        cx, cy = (box[0] + box[2] / 2) * k, (box[1] + box[3] / 2) * k + h * .08
-    x = min(max(cx - w / 2, 0), img.width - w); y = min(max(cy - h / 2, 0), img.height - h)
-    return img.crop((int(x), int(y), int(x) + w, int(y) + h))
 
 
 def wrap(text, size, width):
@@ -154,7 +164,7 @@ def wrap(text, size, width):
     return best and best[1]
 
 
-def render(text, img, box, cover=False):
+def layout(text, cover):
     text = text.upper(); top_max, max_lines = (208, 3) if cover else (125, 3)
     size = top_max
     while size > 70:
@@ -164,8 +174,32 @@ def render(text, img, box, cover=False):
     else:
         raise Skip(f"headline too long: {text}")
     step = int(size * .82); block = step * len(lines); y0 = H - 82 - block
-    slide = Image.new("RGB", (W, H), "black"); photo_h = min(H, y0 + 150)
-    slide.paste(fit(img, box, W, photo_h), (0, 0))
+    return size, lines, step, y0, min(H, y0 + 150)
+
+
+def zoom(img, box, w, h, face, cy=.45):
+    """Crop to w x h with the face at a set share of the height. Never enlarges a photo by more than a tenth."""
+    k = max(w / img.width, h / img.height)
+    if box: k = max(k, min(face * h / box[3], 1.1))
+    t = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
+    x, y = (t.width - w) / 2, (t.height - h) * .42
+    if box: x, y = (box[0] + box[2] / 2) * k - w / 2, (box[1] + box[3] / 2) * k - h * cy
+    x, y = int(min(max(x, 0), t.width - w)), int(min(max(y, 0), t.height - h)); return t.crop((x, y, x + w, y + h))
+
+
+def hero(img, box, h):
+    """Person placed large on an empty canvas, reaching below the headline fade. Returns picture and mask."""
+    fy = box[1] + box[3] / 2; cy = .50 * h
+    k = min(max(.31 * h / box[3], (h - 120 - cy) / (img.height - fy)), 1.1)
+    t = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
+    x, y = int(W / 2 - (box[0] + box[2] / 2) * k), int(cy - fy * k)
+    m = look.cutout(t); can = Image.new("RGB", (W, h)); can.paste(t, (x, y))
+    mm = Image.new("F", (W, h)); mm.paste(Image.fromarray(m, "F"), (x, y)); return can, np.asarray(mm).copy()
+
+
+def render(text, pic, cover=False):
+    size, lines, step, y0, photo_h = layout(text, cover)
+    slide = Image.new("RGB", (W, H), "black"); slide.paste(pic, (0, 0))
     a = np.asarray(slide).astype(np.float32); start, end = y0 - 230, y0 + 10
     ramp = 1 - np.clip((np.arange(H) - start) / (end - start), 0, 1) ** 1.3
     slide = Image.fromarray((a * ramp[:, None, None]).astype(np.uint8))
@@ -196,33 +230,57 @@ def check(p):
     if not 2 <= len(s) <= 10: raise Skip("needs 2 to 10 slides")
     if len(p.get("sources", [])) < 2: raise Skip("needs two sources")
     if len(p.get("hashtags", [])) > 5: raise Skip("more than five hashtags")
-    if p.get("sponsored") and any("person" in x["photo"] for x in s):
+    if p.get("sponsored") and any({"person", "people"} & set(x["photo"]) for x in s):
         raise Skip("sponsored posts can't show celebrity photos")
+
+
+def picture(ph, h, n, find, seed):
+    """Make one slide's picture, W wide and h tall, from its description in the story file."""
+    mood = ph.get("mood") or look.ORDER[n % len(look.ORDER)]
+    if "file" in ph:
+        return look.scene(zoom(Image.open(ROOT / ph["file"]).convert("RGB"), None, W, h, 0), ph.get("mood"))
+    if "people" in ph:
+        k = len(ph["people"]); w = (W - 6 * (k - 1)) // k + 1
+        return look.strips([zoom(*find(x, True), w, h, .30) for x in ph["people"]], h)
+    if "person" not in ph:
+        return look.scene(zoom(*find(ph["thing"], False, ph), W, h, 0), ph.get("mood"))
+    img, box = find(ph["person"], True)
+    if ph.get("panels"):
+        back = look.worlds([find(p["thing"], False, p)[0] for p in ph["panels"]],
+                           [p.get("mood") or look.ORDER[i] for i, p in enumerate(ph["panels"])], h)
+        pic = look.hero(back, *hero(img, box, h), mood)
+    else:
+        crop = zoom(img, box, W, h, .36); pic = look.portrait(crop, look.cutout(crop), mood, seed)
+    for i, p in enumerate(ph.get("insets", [])[:2]):
+        person = "person" in p; im, b = find(p["person" if person else "thing"], person, p)
+        c = zoom(im, b, 640, 640, .42); c = look.pil(look.natural(look.f32(c))) if person else look.scene(c, p.get("mood"))
+        look.circle(pic, c, 205 if i == 0 else W - 205, h - 330, 175)
+    return pic
 
 
 def build(p, out, used):
     check(p); out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.*"): old.unlink()
-    credits, taken, files, ai = [], set(), [], False
+    rows, places, taken, files, ai, now = [], {}, set(), [], False, 0
+
+    def find(name, person, ph={}):
+        key = (name, ph.get("with", ""))
+        if not person and key in places:  # the same place may appear on the cover and again later
+            img, row = places[key]; row[0].append(now); return img, None
+        try:
+            img, box, c = commons_photo(name, person, used, taken, ph.get("with", ""))
+        except Skip:
+            if person or "backup" not in ph: raise
+            img, box, c = commons_photo(ph["backup"], False, used, taken)
+        row = ([now], c); rows.append(row)
+        if not person: places[key] = (img, row)
+        return img, box
+
     for i, s in enumerate(p["slides"]):
-        ph = s["photo"]; box = None
-        if "file" in ph:
-            img = Image.open(ROOT / ph["file"]).convert("RGB"); ai |= bool(ph.get("ai"))
-        else:
-            person = "person" in ph
-            try:
-                img, box, c = commons_photo(ph["person" if person else "thing"], person, used, taken)
-            except Skip:
-                if "backup" not in ph: raise
-                img, box, c = commons_photo(ph["backup"], False, used, taken)
-            credits.append((i + 1, credit(c)))
-        f = out / f"{i + 1:02d}.jpg"
-        render(s["text"], img, box, i == 0).save(f, quality=93); files.append(f)
-    cap = p["caption"].strip()
-    if credits:
-        cap += "\n\nPhotos via Wikimedia Commons:\n" + "\n".join(f"{n}. {c}" for n, c in credits)
-        if any("BY-SA" in c for _, c in credits):
-            cap += "\nSlides made from BY-SA photos are shared under the same licence."
+        now = i + 1; ph = s["photo"]; ai |= bool(ph.get("ai"))
+        pic = picture(ph, layout(s["text"], i == 0)[-1], i, find, seed=len(files) * 7 + len(p["caption"]))
+        f = out / f"{i + 1:02d}.jpg"; render(s["text"], pic, i == 0).save(f, quality=96, subsampling=0); files.append(f)
+    cap = p["caption"].strip() + ("\n\n" + credits_text(rows) if rows else "")
     cap += "\n\n" + " ".join("#" + h.lstrip("#") for h in p.get("hashtags", []))
     if len(cap) > 2200: raise Skip(f"caption is {len(cap)} characters with credits; the limit is 2,200")
     (out / "caption.txt").write_text(cap)

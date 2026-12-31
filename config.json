@@ -17,5 +17,8 @@
   "closers": [
     "Follow us now for the stories nobody else tells you",
     "Follow us now or you may never see our posts again"
-  ]
+  ],
+  "min_face": 300,
+  "min_sharp_face": 25,
+  "min_sharp_place": 60
 }
