@@ -1,0 +1,99 @@
+{
+ "date": "2027-01-05",
+ "posts": [
+  {
+   "slot": "10:21",
+   "kind": "fact",
+   "slides": [
+    {
+     "text": "Robert Downey Jr. made $75 million from one movie",
+     "photo": {
+      "person": "Robert Downey Jr.",
+      "mood": "gold"
+     }
+    },
+    {
+     "text": "But 11 years earlier, Marvel was scared to hire him",
+     "photo": {
+      "person": "Robert Downey Jr.",
+      "mood": "red"
+     }
+    },
+    {
+     "text": "He had to audition to play Iron Man. Guess what it paid?",
+     "photo": {
+      "thing": "Hollywood Sign",
+      "backup": "Los Angeles skyline",
+      "mood": "violet"
+     }
+    },
+    {
+     "text": "Reports say between $500,000 and $2.5 million",
+     "photo": {
+      "person": "Robert Downey Jr.",
+      "mood": "ice"
+     }
+    },
+    {
+     "text": "One of his co-stars was paid more: Terrence Howard",
+     "photo": {
+      "person": "Terrence Howard",
+      "mood": "teal"
+     }
+    },
+    {
+     "text": "The director fought for him. His name is Jon Favreau",
+     "photo": {
+      "person": "Jon Favreau",
+      "mood": "fire"
+     }
+    },
+    {
+     "text": "By Avengers: Endgame, he got $20 million just to show up",
+     "photo": {
+      "person": "Robert Downey Jr.",
+      "mood": "fire"
+     }
+    },
+    {
+     "text": "Then came the smart part: 8% of the movie's profits",
+     "photo": {
+      "thing": "TCL Chinese Theatre",
+      "backup": "Hollywood Boulevard",
+      "mood": "gold"
+     }
+    },
+    {
+     "text": "That small slice was worth another $55 million",
+     "photo": {
+      "person": "Robert Downey Jr.",
+      "mood": "gold"
+     }
+    },
+    {
+     "text": "x",
+     "photo": {
+      "thing": "Los Angeles",
+      "with": "night skyline",
+      "backup": "Hollywood Sign",
+      "mood": "violet"
+     }
+    }
+   ],
+   "caption": "Robert Downey Jr. made about $75 million from Avengers: Endgame, and most of it was not his salary. 💰\n\nForbes reported $20 million up front plus 8% of the movie's profits, worth about $55 million more.\n\nIn 2008 Marvel was nervous about hiring him at all. Director Jon Favreau pushed for him, he auditioned, and reports put his first Iron Man pay between $500,000 and $2.5 million.\n\nWould you take the big salary, or a small slice of the profits?",
+   "hashtags": [
+    "RobertDowneyJr",
+    "IronMan",
+    "Avengers",
+    "Marvel"
+   ],
+   "why": "Huge star, huge number and a money lesson worth saving: own a piece.",
+   "sources": [
+    "https://www.yahoo.com/entertainment/robert-downey-jr-made-75-144708460.html",
+    "https://www.aol.com/articles/robert-downey-jr-net-worth-200200503.html",
+    "https://cinemablend.com/news/2474473/why-robert-downey-jr-wasnt-the-highest-paid-actor-in-iron-man",
+    "https://www.cheatsheet.com/news/mcu-robert-downey-jr-s-iron-man-salary-compared-to-avengers-endgame-is-quite-a-jump.html"
+   ]
+  }
+ ]
+}
