@@ -10,7 +10,7 @@ import argparse, datetime as dt, html, io, json, os, pathlib, re, sys, time
 from zoneinfo import ZoneInfo
 import cv2, numpy as np, requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-import look
+import guide, look
 
 ROOT = pathlib.Path(__file__).parent
 CFG = json.loads((ROOT / "config.json").read_text())
@@ -358,7 +358,9 @@ def main():
             try:
                 # Every post ends with one of the page's two fixed lines, taking turns.
                 p["slides"][-1]["text"] = CFG["closers"][(date.toordinal() * len(CFG["slots"]) + (CFG["slots"].index(p["slot"]) if p["slot"] in CFG["slots"] else 0) + n) % len(CFG["closers"])]
-                if "block_end" in p: fresh(p)
+                if "block_end" in p:
+                    fresh(p)
+                    if bad := guide.problems(p): raise Skip("guide: " + "; ".join(bad))
                 trial = dict(used)
                 files, cap, ai = build(p, outdir / f"{n:02d}", trial); used = trial
                 res.append(dict(n=n, slot=p["slot"], ok=True, ai=ai, files=[f.relative_to(ROOT).as_posix() for f in files]))

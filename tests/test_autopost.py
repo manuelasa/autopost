@@ -95,3 +95,12 @@ def test_fresh_block_rule():
                 dict(p, broke_at="2026-12-31T18:40:00-05:00", sources=["a"])):
         with pytest.raises(A.Skip): A.fresh(bad, now)
     with pytest.raises(A.Skip): A.fresh(dict(p, broke_at="2026-12-31T18:40:00-05:00"), now + dt.timedelta(hours=4))
+
+
+def test_guide():
+    import copy, guide
+    p = json.load(open(pathlib.Path(__file__).parent.parent / "examples/zendaya.json"))["posts"][0]
+    assert guide.problems(p) == []
+    for k, v in dict(hashtags=["viral", "a", "b"], caption="Short", slides=p["slides"][:5]).items():
+        assert guide.problems(dict(copy.deepcopy(p), **{k: v}))
+    assert any("bait" in x for x in guide.problems(dict(p, caption=p["caption"] + " Tag 3 friends below")))

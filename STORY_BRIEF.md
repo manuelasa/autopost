@@ -73,6 +73,8 @@ picks ONE story that broke inside that block, and posts it about 45 minutes late
      Hashtags help search, they do not add reach. Never #fyp, #viral, #explore, unrelated trends or a copied set used on every post.
    - Everything original: our own words and design. Pages that mostly repost others lose recommendations, photos and carousels included.
    - No "like and tag 3 friends to win" bait, no fake urgency, no misleading cover.
+   - `python3 guide.py posts/FILE.json` checks length, hashtags, questions and bait. `tools/send.sh` and the program refuse a post that fails.
+     Passing it is the minimum. You still judge the hook, the pictures and whether people would send it.
 7. Save `posts/YYYY-MM-DD-HHMM.json` (date and time of the slot) in the shape of `examples/zendaya.json`, which shows the agreed look,
    with one post plus `broke_at` and `block_end`. Set `"sponsored": true` on paid posts; the program then refuses celebrity photos.
    Before pushing it, choose photos: put names in `lookup.txt`, run `bash tools/send.sh "photo ideas" lookup`, view `out/lookup/`.
