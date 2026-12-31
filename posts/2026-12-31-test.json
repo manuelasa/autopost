@@ -5,7 +5,7 @@
    "slot": "12:30",
    "slides": [
     {
-     "text": "Zendaya disappeared into 4 movies. Then $4.9 billion appeared",
+     "text": "Zendaya disappeared into 4 movies. $4.9 billion appeared",
      "photo": {
       "person": "Zendaya",
       "mood": "gold",
@@ -14,13 +14,13 @@
         "thing": "Sounion",
         "with": "sunset",
         "backup": "Temple of Poseidon Sounion",
-        "mood": "gold"
+        "mood": "ice"
        },
        {
         "thing": "Manhattan",
         "with": "skyline night",
         "backup": "New York City",
-        "mood": "ice"
+        "mood": "violet"
        },
        {
         "thing": "Wadi Rum",
@@ -40,12 +40,12 @@
      }
     },
     {
-     "text": "Then she became a goddess, and the money got biblical",
+     "text": "Then she became a goddess, and the money got mythical",
      "photo": {
       "thing": "Sounion",
       "with": "sunset",
       "backup": "Temple of Poseidon Sounion",
-      "mood": "gold"
+      "mood": "ice"
      }
     },
     {
@@ -61,7 +61,7 @@
       "thing": "Manhattan",
       "with": "skyline night",
       "backup": "New York City",
-      "mood": "ice"
+      "mood": "violet"
      }
     },
     {
@@ -73,7 +73,7 @@
      }
     },
     {
-     "text": "Tom Holland. Same two movies. Same summer. Same money",
+     "text": "Tom Holland. Same two movies. Two weeks apart",
      "photo": {
       "person": "Tom Holland",
       "mood": "red",
@@ -83,13 +83,13 @@
         "thing": "Sounion",
         "with": "sunset",
         "backup": "Temple of Poseidon Sounion",
-        "mood": "gold"
+        "mood": "ice"
        },
        {
         "thing": "Manhattan",
         "with": "skyline night",
         "backup": "New York City",
-        "mood": "ice"
+        "mood": "violet"
        }
       ]
      }

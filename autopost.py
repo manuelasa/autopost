@@ -189,8 +189,8 @@ def zoom(img, box, w, h, face, cy=.45):
 
 def hero(img, box, h):
     """Person placed large on an empty canvas, reaching below the headline fade. Returns picture and mask."""
-    fy = box[1] + box[3] / 2; cy = .50 * h
-    k = min(max(.31 * h / box[3], (h - 120 - cy) / (img.height - fy)), 1.1)
+    fy = box[1] + box[3] / 2; cy = .49 * h
+    k = min(max(.40 * h / box[3], (h - 120 - cy) / (img.height - fy)), 1.1)
     t = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
     x, y = int(W / 2 - (box[0] + box[2] / 2) * k), int(cy - fy * k)
     m = look.cutout(t); can = Image.new("RGB", (W, h)); can.paste(t, (x, y))
