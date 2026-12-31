@@ -2,19 +2,7 @@
  {
   "n": 1,
   "slot": "12:30",
-  "ok": true,
-  "ai": false,
-  "files": [
-   "out/2026-12-31-test/01/01.jpg",
-   "out/2026-12-31-test/01/02.jpg",
-   "out/2026-12-31-test/01/03.jpg",
-   "out/2026-12-31-test/01/04.jpg",
-   "out/2026-12-31-test/01/05.jpg",
-   "out/2026-12-31-test/01/06.jpg",
-   "out/2026-12-31-test/01/07.jpg",
-   "out/2026-12-31-test/01/08.jpg",
-   "out/2026-12-31-test/01/09.jpg",
-   "out/2026-12-31-test/01/10.jpg"
-  ]
+  "ok": false,
+  "why": "no crisp licensed photo of Zendaya"
  }
 ]
