@@ -74,6 +74,8 @@ def scene(img, mood=None):
     if tint is not None:
         lum = (a @ np.array([.299, .587, .114], np.float32))[..., None]
         a = a * (.42 + .62 * col(light)) + col(tint) * (1 - lum) * .22
+    o = f32(img); y = (o @ np.array([.299, .587, .114], np.float32))[..., None]; keep = np.clip((cv2.GaussianBlur(y, (0, 0), 3)[..., None] - .55) / .3, 0, 1)
+    a = a * (1 - keep) + np.clip(o * .9, 0, 1) * keep  # fireworks, snow and bright skies keep their detail
     return pil(vignette(a, .6))
 
 

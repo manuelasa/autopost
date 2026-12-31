@@ -21,18 +21,23 @@ picks ONE story that broke inside that block, and posts it about 45 minutes late
    A new development counts only if the development itself happened in the block and is the headline of the post.
    Put it in the file: `"broke_at": "2026-12-31T18:40:00-05:00"`, `"block_end": "2026-12-31T19:12:00-05:00"` and two or more `sources`.
    The program refuses anything outside the block. Never change a time to get past it.
-   If nothing good qualifies, post nothing for this block and say so. Never use an older story as filler.
+   **A post goes out in every block, always (Emmanuel, Dec 31).** If no news passes, do one of these instead, never old news dressed up as new:
+   - `"kind": "fact"`: an amazing true fact in business, celebrity or tech (science and history work if people would gasp). No `broke_at`.
+     Examples: how one $20 decision built a company, what a star was paid for a tiny role, an animal or machine that seems impossible.
+     Two strong sources that support the headline exactly. Doubtful "scientists found" headlines fail: check the study, and do not overstate it.
+   - `"kind": "roundup"`: "What just happened in the last 24 hours": 6 to 8 real stories, one slide each, from the last 24 hours. Four or more sources, plus `block_end`.
+     Good for quiet nights. Put 3 famous faces from the stories on the cover. At most one roundup a day.
 3. Vary the stories: read today's and yesterday's files in `posts/`. Not the same person, company or event within 7 days, and not the same
    category twice in a row. Pick what most people would send to a friend.
-   Confirm each number, name and date with two independent sources. If they disagree, drop the story.
+   Confirm each number, name and date with two independent sources. If they disagree, drop the story and take the next one.
    No rumours, unproven accusations, health claims or private-life claims about anyone, and no tragedy used as a thrill.
    **The excitement test (Emmanuel's rule).** Line up at least 5 candidates that pass the time check and ask of each:
    "Is this exciting enough, and is it the type of story @wealth would post?" Judge from the style notes here, without opening the page.
    It needs at least 3 of these 5: a name or thing almost everyone knows; a shocking number or a first ever; a strong feeling
    (awe, thrill, disbelief, envy); a reason to send it to a friend; striking pictures we can legally use.
-   Pick the highest scorer. If none reaches 3, skip the block. Routine news (earnings, minor scores, policy, product updates) fails.
+   Pick the highest scorer. If none reaches 3, use a fact or a roundup. Routine news (earnings, minor scores, policy, product updates) fails.
    **Last check before pushing.** Reread every slide as a stranger: true, clear, exciting, fair to the people named, inside the time block,
-   and every picture sharp and flattering. If any answer is no, fix it or skip. When unsure, skip: a missed post is better than a bad one.
+   and every picture sharp and flattering. If any answer is no, fix it or change to a safer fact. Never send a doubtful claim, and never leave the block empty.
 4. Write 8 to 10 slides that make people need the next one.
    - Plain English first. A 12-year-old should understand every slide on the first read, without the caption.
      Name the person, the thing and the number. No riddles, metaphors or vague lines
@@ -79,6 +84,8 @@ picks ONE story that broke inside that block, and posts it about 45 minutes late
    with one post plus `broke_at` and `block_end`. Set `"sponsored": true` on paid posts; the program then refuses celebrity photos.
    Before pushing it, choose photos: put names in `lookup.txt`, run `bash tools/send.sh "photo ideas" lookup`, view `out/lookup/`.
    Then `bash tools/send.sh "story" post`. It pushes, waits, and prints the photo log and the result.
-8. Pushing the story file also queues it in Buffer, so check every word, number and photo choice first. Then view the slides in `out/`.
-   If a photo is wrong or unflattering, or a fact is wrong, and the post has not gone out, tell Emmanuel at once with the slide number.
-   `out/*/result.json` shows `buffer_id` when it was queued. Fix a skipped post once; do not queue a story twice.
+8. Look before you post. The first push makes a preview only. View every slide in `out/`: sharp, bright faces, nothing blown out, blurry, cropped or unflattering.
+   Fix and push again until it is great. Then add `"ok": true` next to `slot` and push once more: that queues it in Buffer.
+   `out/*/result.json` shows `buffer_id` when it was queued. If a post is refused, fix it and push again. Do not queue a story twice.
+9. Focus: business, celebrity, tech. Each post must make people do at least one of these: love it, swipe to the end, send it to family or friends,
+   save it, comment, repost, or follow. Write in `"why"` which one and why. Read `LESSONS.md` before choosing.

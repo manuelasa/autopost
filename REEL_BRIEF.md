@@ -1,0 +1,48 @@
+# Brief for Reel runs
+
+Five Reels a day, each halfway between two carousels: 03:09, 07:57, 12:45, 17:33, 22:21 New York time.
+A Reel is a real clip of a real person speaking, with our own storyline on top. It can be from any year. Focus: business, celebrity, tech.
+
+## 1. Pick the moment
+- Read `LESSONS.md`, `out/stats.json` and the last 15 files in `reels/`. Not the same person twice in a row, not the same clip moment ever, and at most 2 Reels a day from one event.
+- Easy rule from Emmanuel: if it went viral 10 years ago, it can go viral again. Look for a funny reply, a goosebump line, a prediction that came true, a famous person before they were famous, a legend remembered, an unbelievable admission.
+- Test: would you send this to a friend, or save it? Does it hook in the first 2 seconds? Is there a payoff at the end? Two yes and a payoff, or choose another.
+- Fresh official clips of popular news are welcome (White House, Senate, NASA). Politics stays neutral: no campaigning, no mocking a side, no more than one political figure Reel a day unless the moment is about business, celebrity or tech.
+- Never: tragedy as thrill, private-life or unproven accusations, health claims, cruelty, slurs or strong swearing, minors, anything sexual or violent.
+
+## 2. Where clips come from (the program refuses the rest)
+- `commons:PAGE_ID` with a licence that allows reuse and editing, and `nasa:NASA_ID`. Never film, TV, music video, sports broadcast, concert or news agency footage, even if someone tagged it free. Avoid clips where music is playing, or copyrighted songs or film scenes are shown.
+- Judge the uploader too: official government, NASA, World Economic Forum, Voice of America (own footage) or the creator's own channel are fine. A random account with a famous show is not.
+- Search: put one query per line in `videos.txt` (`deepcat:"Videos of Bill Gates"` lists a person's videos), then `bash tools/send.sh "search" videos`, read `out/lookup/videos.json`.
+- Words: put `commons:ID` in `speech.txt` (or `commons:ID@600-2400` for part of a long one), `bash tools/send.sh "listen" speech`, read `out/speech/`. Transcripts already made are listed there: use them first, it saves time.
+- Best quality first: 1080p, then 720p. The program refuses under 460 lines. Old tapes are fine if the face is clear.
+
+## 3. Write the file `reels/YYYY-MM-DD-HHMM.json` (copy the shape of `reels/2026-12-31-1245.json`)
+- `cut`: 1 to 6 parts, `[start, end]` in the clip's seconds, 15 to 60 seconds in all. Start exactly on the first word of the hook, end just after the payoff and leave about 2 seconds of reaction. Never cut so that a person seems to say something they did not mean, and never join a question to a different answer.
+- `head`: two short lines, 3 to 11 words, names the person and the surprise. `story`: 3 or more lines of our own, one every 2 to 18 seconds of the Reel, each adding context, a fact or a payoff that the clip does not say (what year it is, what happened next, who is watching). Never just describe the picture or repeat the speech.
+  This storyline is what makes it original for Instagram. A Reel with only subtitles counts as a repost and stops being recommended.
+- `fix`: correct misheard words (listen for names, numbers). Captions must match what is said. `gold`: up to 3 phrases to light up.
+- `focus` (0 to 1) or `shift` moves the view sideways when a second person matters.
+- `caption`: 120 to 900 characters. First line names the person and the surprise. Then the story with exact facts, year and place, then one real question. 3 to 5 specific hashtags.
+- `sources`: two or more pages that support every fact in the story lines and caption. `goals`: love, watch, share, save, engage, repost or follow. `why`: one honest sentence.
+- No black bars, no borders, no other page's watermark. The program fills the screen by itself.
+
+## 4. Look, then post
+- `bash tools/send.sh "preview" reel` makes a preview only. View `out/reels/NAME/sheet.jpg` and a few full frames of `preview.mp4` (ffmpeg). Check: face in view, headline readable, captions correct, nothing important covered, no title cards or black frames, strong last second.
+- Fix until it is great. Then add `"ok": true` and send again. `result.json` must show a `buffer_id`.
+- A Reel goes out in every slot, always. If a clip fails, take the next one on the list below, or a file from `reserve/reels/`.
+
+## 5. Clips already found (tick off by using them; add new finds here)
+- commons:53867594 White House 2016 Medal of Freedom: Obama on Bill Gates, Tom Hanks, Ellen DeGeneres, Robert De Niro, Diana Ross, Bruce Springsteen, Robert Redford (Jordan is used)
+- commons:55139027 Obama behind the scenes with Team USA basketball 2012, 1080p (some swearing early on: avoid it)
+- commons:188895168 Elon Musk at Davos, January 2026 (aliens and Mars are used; still open: AI smarter than any human, robots outnumbering people, optimism at the end)
+- commons:189379059 Elon Musk on optimism, 28 seconds, vertical 1080p
+- commons:178708298 Obama and Musk at SpaceX 2010 (car and reusable rocket are used; still open: escape system, "land on a truck")
+- commons:204531764 Obama at the 2015 White House Correspondents dinner: jokes, and the anger translator with Keegan-Michael Key (choose light jokes, not attacks on one party)
+- commons:44049510 White House astronomy night, commons:54359212 Obama and astronaut Scott Kelly
+- commons:81667466 President Kennedy, Rice University 1962: "We choose to go to the Moon" (pair it with what happened in 1969)
+- commons:198093447 Lin-Manuel Miranda freestyles in the Rose Garden, 1080p
+- commons:154970015 Rebecca Ferguson on Mission: Impossible, commons:149704615 Sam Altman at Davos, commons:154051698 Jensen Huang on India
+- commons:188897587 and commons:189379671 Fidias (creator who hugged celebrities; his own channel, free licence)
+- commons:54439646 James Earl Jones performs Shakespeare at the White House
+- NASA: Apollo 11 and Apollo 13 crews and mission control, James Doohan (Scotty) at NASA 1992, Eddie Vedder calls the space station

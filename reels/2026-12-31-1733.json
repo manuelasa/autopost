@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-31",
+ "slot": "17:33",
+ "clip": "commons:188895168",
+ "head": [
+  "They asked Elon Musk",
+  "if aliens are real"
+ ],
+ "cut": [
+  [
+   484.0,
+   494.9
+  ],
+  [
+   496.05,
+   502.9
+  ],
+  [
+   504.3,
+   512.3
+  ],
+  [
+   2034.7,
+   2047.4
+  ]
+ ],
+ "story": [
+  {
+   "t": 6.2,
+   "text": [
+    "This is Davos 2026",
+    "beside BlackRock's CEO"
+   ]
+  },
+  {
+   "t": 11.2,
+   "text": [
+    "If anyone would know,",
+    "it's the SpaceX boss"
+   ]
+  },
+  {
+   "t": 18.2,
+   "text": [
+    "9,000 satellites up there",
+    "and zero alien traffic"
+   ]
+  },
+  {
+   "t": 26.0,
+   "text": [
+    "Then came the question",
+    "about dying on Mars"
+   ]
+  }
+ ],
+ "gold": [
+  "i am one",
+  "spaceship",
+  "not on impact"
+ ],
+ "fix": {
+  "wanna": "want to"
+ },
+ "caption": "Elon Musk told a room full of world leaders that he is an alien. Nobody believed him. 👽\n\nThis was the World Economic Forum in Davos in January 2026, on stage with BlackRock CEO Larry Fink. Musk said SpaceX has about 9,000 satellites in orbit, and not one has ever had to steer around an alien spaceship.\n\nThen came the old question: does he want to die on Mars? Wait for the answer.\n\nWould you take a one-way ticket to Mars?",
+ "hashtags": [
+  "ElonMusk",
+  "SpaceX",
+  "Mars",
+  "Davos2026"
+ ],
+ "why": "Two of his most quoted jokes back to back, with a punchline at the very end that rewards watching all the way. Easy to send to a friend.",
+ "goals": [
+  "watch",
+  "share",
+  "engage"
+ ],
+ "ok": false,
+ "sources": [
+  "https://fortune.com/2026/01/22/elon-musk-davos-tech-empire-built-on-idea-humans-only-intelligent-lifeforms-aliens/",
+  "https://qz.com/elon-musk-davos-2026-robots-tesla-fsd-ai"
+ ]
+}
