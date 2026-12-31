@@ -27,6 +27,7 @@ Morning run fills 09:30, 12:30 and 15:30. Afternoon run fills 18:30 and 21:30.
      and saves contact sheets in `out/lookup/`. Look at them and pick flattering, powerful shots: no odd expressions.
      A line like `Zendaya | Paris` narrows the search.
      Pick premieres and fan events of the movie in the story, where stars dress for the part.
+   - `"face": 0.17` on a photo pulls back to show the whole outfit (default 0.36 is a close-up).
    - Every picture should give awe or thrill: big faces, eyes to camera, night, fire, storms, huge places. No dull snapshots.
    - `{"people": ["A", "B"]}`: 2 to 4 faces side by side. `"insets": [..]` adds one or two round pictures to a portrait.
    - `{"person": "A", "hidden": true}` is a silhouette; the next slide uses `{"person": "A", "same": true}` to reveal them.

@@ -8,18 +8,21 @@
      "text": "Zendaya disappeared into 4 movies. $4.9 billion appeared",
      "photo": {
       "person": "Zendaya",
-      "with": "195791244",
+      "with": "195791245",
       "mood": "gold",
+      "face": 0.27,
       "panels": [
        {
         "person": "Zendaya",
-        "with": "204549663",
-        "mood": "fire"
+        "with": "81480161",
+        "mood": "red",
+        "face": 0.25
        },
        {
         "person": "Zendaya",
-        "with": "195791219",
-        "mood": "ice"
+        "with": "204549665",
+        "mood": "fire",
+        "face": 0.24
        }
       ]
      }
@@ -28,7 +31,10 @@
      "text": "It started small. The Drama made just over $130 million",
      "photo": {
       "people": [
-       "Zendaya",
+       {
+        "person": "Zendaya",
+        "with": "195791219"
+       },
        "Robert Pattinson"
       ]
      }
@@ -37,16 +43,9 @@
      "text": "Then she became a goddess, and the money got mythical",
      "photo": {
       "person": "Zendaya",
-      "with": "195791245",
+      "with": "195791191",
       "mood": "ice",
-      "insets": [
-       {
-        "thing": "Sounion",
-        "with": "sunset",
-        "backup": "Temple of Poseidon Sounion",
-        "mood": "ice"
-       }
-      ]
+      "face": 0.17
      }
     },
     {
@@ -59,10 +58,17 @@
     {
      "text": "14 days later, she did it again. Spider-Man: $2.5 billion",
      "photo": {
-      "thing": "Manhattan",
-      "with": "skyline night",
-      "backup": "New York City",
-      "mood": "violet"
+      "person": "Zendaya",
+      "with": "81401494",
+      "mood": "red",
+      "insets": [
+       {
+        "thing": "Manhattan",
+        "with": "skyline night",
+        "backup": "New York City",
+        "mood": "violet"
+       }
+      ]
      }
     },
     {
@@ -99,16 +105,9 @@
     {
      "text": "Then she walked into the desert. Dune made $400 million in 13 days",
      "photo": {
-      "person": "Zendaya",
-      "with": "204549669",
-      "mood": "fire",
-      "insets": [
-       {
-        "thing": "Wadi Rum",
-        "backup": "Sahara",
-        "mood": "fire"
-       }
-      ]
+      "thing": "Wadi Rum",
+      "backup": "Sahara",
+      "mood": "fire"
      }
     },
     {
@@ -145,5 +144,5 @@
    ]
   }
  ],
- "run": 1798695699
+ "run": 1798696114
 }

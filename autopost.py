@@ -246,21 +246,21 @@ def picture(ph, h, n, find, seed):
         return look.scene(zoom(Image.open(ROOT / ph["file"]).convert("RGB"), None, W, h, 0), ph.get("mood"))
     if "people" in ph:
         k = len(ph["people"]); w = (W - 6 * (k - 1)) // k + 1
-        return look.strips([zoom(*find(x, True), w, h, .30) for x in ph["people"]], h)
+        return look.strips([zoom(*(find(x, True) if isinstance(x, str) else find(x["person"], True, x)), w, h, .30) for x in ph["people"]], h)
     if "person" not in ph:
         return look.scene(zoom(*find(ph["thing"], False, ph), W, h, 0), ph.get("mood"))
-    img, box = find(ph["person"], True, ph); share = .29 if any("person" in p for p in ph.get("panels", [])) else .40
+    img, box = find(ph["person"], True, ph); share = .29 if any("person" in p for p in ph.get("panels", [])) else .40; share = ph.get("face", share)
     if ph.get("panels"):
         ims, moods, wide = [], [], int(W / len(ph["panels"]) + 150)
         for i, p in enumerate(ph["panels"]):
             who = "person" in p; im, b = find(p["person" if who else "thing"], who, p)
             if who:  # another look of someone: a full portrait of its own, inside its own panel
-                c = zoom(im, b, wide, h, .27, .27, (.40 if i == 0 else .60) if len(ph["panels"]) == 2 else .5); im = look.portrait(c, look.cutout(c), p.get("mood") or look.ORDER[i], seed + i)
+                c = zoom(im, b, wide, h, p.get("face", .27), .27, (.40 if i == 0 else .60) if len(ph["panels"]) == 2 else .5); im = look.portrait(c, look.cutout(c), p.get("mood") or look.ORDER[i], seed + i)
             ims.append(im); moods.append(None if who else p.get("mood") or look.ORDER[i])
         back = look.worlds(ims, moods, h)
         pic = look.hero(back, *hero(img, box, h, share), mood)
     else:
-        crop = zoom(img, box, W, h, .36); pic = look.portrait(crop, look.cutout(crop), mood, seed, bool(ph.get("hidden")))
+        crop = zoom(img, box, W, h, ph.get("face", .36), .30 if ph.get("face", .36) < .25 else .45); pic = look.portrait(crop, look.cutout(crop), mood, seed, bool(ph.get("hidden")))
     for i, p in enumerate(ph.get("insets", [])[:2]):
         person = "person" in p; im, b = find(p["person" if person else "thing"], person, p)
         c = zoom(im, b, 640, 640, .42); c = look.pil(look.natural(look.f32(c))) if person else look.scene(c, p.get("mood"))
