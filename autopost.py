@@ -29,7 +29,12 @@ class Skip(Exception):
 
 def fresh(p, now=None):
     """Refuse a story that did not break inside its own block (24 hours / posts per day)."""
-    now = now or dt.datetime.now(dt.timezone.utc)
+    now = now or dt.datetime.now(dt.timezone.utc); kind = p.get("kind", "news")
+    if kind in ("fact", "roundup"):  # evergreen facts have no clock; a roundup covers the last 24 hours
+        need = 2 if kind == "fact" else 4
+        if len(set(p.get("sources", []))) < need: raise Skip(f"a {kind} needs {need} sources")
+        if kind == "roundup" and now - dt.datetime.fromisoformat(p["block_end"]) > dt.timedelta(hours=3): raise Skip("this roundup is out of date")
+        return
     try: broke, end = (dt.datetime.fromisoformat(p[k]) for k in ("broke_at", "block_end"))
     except (KeyError, ValueError): raise Skip("broke_at and block_end are needed, as full times with an offset")
     if not (broke.tzinfo and end.tzinfo): raise Skip("broke_at and block_end need a time offset")
@@ -349,7 +354,7 @@ def main():
                 if was.get("buffer_id") or (was.get("ok") and was.get("mark") == mark):  # already made: only the go-ahead changed
                     res.append(was); print(f"post {n}: unchanged"); continue
                 for i in was.get("photos", []): used.pop(str(i), None)  # a new version may use the same photos
-                if "block_end" in p:
+                if "block_end" in p or p.get("kind") in ("fact", "roundup"):
                     fresh(p)
                     if bad := guide.problems(p): raise Skip("guide: " + "; ".join(bad))
                 trial = dict(used)

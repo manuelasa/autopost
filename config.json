@@ -21,5 +21,13 @@
   "min_face": 300,
   "min_sharp_face": 25,
   "min_sharp_place": 60,
-  "posts_per_day": 5
+  "posts_per_day": 5,
+  "reel_slots": [
+    "07:57",
+    "12:45",
+    "17:33",
+    "22:21",
+    "03:09"
+  ],
+  "safety_from": "2026-12-31T14:00:00-05:00"
 }
