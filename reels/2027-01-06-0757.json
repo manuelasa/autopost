@@ -1,0 +1,92 @@
+{
+ "date": "2027-01-06",
+ "slot": "07:57",
+ "clip": "commons:81667466",
+ "head": [
+  "Kennedy promised the Moon",
+  "before anyone knew how"
+ ],
+ "cut": [
+  [
+   542.5,
+   549.0
+  ],
+  [
+   552.85,
+   561.5
+  ],
+  [
+   933.4,
+   944.65
+  ],
+  [
+   1016.4,
+   1019.62
+  ],
+  [
+   1029.1,
+   1033.4
+  ]
+ ],
+ "story": [
+  {
+   "t": 5.0,
+   "text": [
+    "September 1962: only 2",
+    "Americans had orbited Earth"
+   ]
+  },
+  {
+   "t": 11.2,
+   "text": [
+    "40,000 people watched",
+    "in a Texas football stadium"
+   ]
+  },
+  {
+   "t": 18.0,
+   "text": [
+    "The real Moon rocket",
+    "stood 363 feet tall"
+   ]
+  },
+  {
+   "t": 26.6,
+   "text": [
+    "He was killed in 1963",
+    "and never saw it happen"
+   ]
+  },
+  {
+   "t": 30.2,
+   "text": [
+    "July 20, 1969:",
+    "Apollo 11 landed"
+   ]
+  }
+ ],
+ "gold": [
+  "to the moon",
+  "they are hard",
+  "been invented"
+ ],
+ "fix": {},
+ "caption": "John F. Kennedy promised the Moon when only two Americans had ever orbited the Earth. 🌕\n\nThis was September 12, 1962, at Rice University in Houston, in front of about 40,000 people. He admitted that some of the metals for the rocket had not even been invented yet, and he still set a deadline: before the end of the decade.\n\nKennedy was killed in November 1963, so he never saw how it ended. On July 20, 1969, Neil Armstrong and Buzz Aldrin landed on the Moon, with five months to spare.\n\nWhat is the hard thing you are choosing this year?",
+ "hashtags": [
+  "JFK",
+  "Apollo11",
+  "MoonLanding",
+  "SpaceHistory"
+ ],
+ "goals": [
+  "share",
+  "save",
+  "love"
+ ],
+ "why": "One of the most famous lines ever spoken, with the part most people never hear (the metals did not exist yet) and the date it came true. People save it as motivation and send it to someone starting something hard.",
+ "sources": [
+  "https://www.nasa.gov/feature/60-years-ago-president-kennedy-reaffirms-moon-landing-goal-in-rice-university-speech",
+  "https://www.nasa.gov/missions/project-mercury/mercury-crewed-flights-summary",
+  "https://en.wikipedia.org/wiki/We_choose_to_go_to_the_Moon"
+ ]
+}
