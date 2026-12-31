@@ -95,14 +95,14 @@ def candidates(name, person, extra=""):
     return [c for _, c in sorted(out, key=lambda x: -x[0])]
 
 
-_CASCADE = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-
-
 def face_box(img):
-    small = img.convert("L"); k = 700 / max(small.size)
-    small = small.resize((int(small.width * k), int(small.height * k)))
-    f = _CASCADE.detectMultiScale(np.array(small), 1.1, 7, minSize=(45, 45))
-    return [int(v / k) for v in max(f, key=lambda b: b[2] * b[3])] if len(f) else None
+    """Box around the largest clear face (YuNet, MIT licence), forehead to chin."""
+    small = img.convert("RGB"); k = min(1, 1280 / max(small.size)); small = small.resize((round(img.width * k), round(img.height * k)))
+    a = cv2.cvtColor(np.asarray(small), cv2.COLOR_RGB2BGR)
+    f = cv2.FaceDetectorYN.create(str(ROOT / "models/yunet.onnx"), "", (a.shape[1], a.shape[0]), .8, .3, 50).detect(a)[1]
+    if f is None: return None
+    x, y, w, h = max(f, key=lambda b: b[2] * b[3])[:4] / k; x, y = max(x, 0), max(y, 0)
+    return [int(x), int(y), int(min(w, img.width - x)), int(min(h, img.height - y))]
 
 
 def sharp(img, box=None):
@@ -116,7 +116,8 @@ def commons_photo(name, person, used, taken, extra=""):
     today = dt.date.today()
     found = candidates(name, person, "" if person else extra)
     if person and extra:
-        found = [c for c in found if extra == str(c["id"]) or extra.lower() in c["title"].lower()]
+        want = [c for c in found if extra == str(c["id"]) or extra.lower() in c["title"].lower()]
+        found = want + [c for c in found if c not in want]  # the chosen look first, any other good photo if it fails
     for c in found[:14]:
         last = used.get(str(c["id"]))
         if c["id"] in taken or (last and (today - dt.date.fromisoformat(last)).days < CFG["photo_repeat_days"]):
@@ -124,7 +125,7 @@ def commons_photo(name, person, used, taken, extra=""):
         img = ImageOps.exif_transpose(Image.open(io.BytesIO(_get(c["url"]).content))).convert("RGB")
         box = face_box(img) if person else None
         if person and (not box or box[3] < CFG["min_face"]):
-            continue
+            print(f"  {name}: {c['title'][:60]!r} passed over, face {box and box[3]}"); continue
         s = sharp(img, box)
         print(f"  {name}: {c['title'][:60]!r} {img.width}x{img.height} face {box and box[3]} sharp {s:.0f}")
         if s < CFG["min_sharp_face" if person else "min_sharp_place"]:
