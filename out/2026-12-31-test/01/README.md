@@ -16,8 +16,8 @@ Photos via Wikimedia Commons:
 4. PhilipRomano, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), commons.wikimedia.org/?curid=195791322, cropped and text added
 5. 83136374@N05, CC BY 4.0 (creativecommons.org/licenses/by/4.0), commons.wikimedia.org/?curid=196771034, cropped and text added
 6. PhilipRomano, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), commons.wikimedia.org/?curid=195791160, cropped and text added
-7. Trldp, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), commons.wikimedia.org/?curid=125695737, cropped and text added
-8. Tetiana Stepanets, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), commons.wikimedia.org/?curid=205663441, cropped and text added
+7. BarabaszO, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), commons.wikimedia.org/?curid=128953105, cropped and text added
+8. Morten Haan, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), commons.wikimedia.org/?curid=70914050, cropped and text added
 9. Mojnsen, CC BY 4.0 (creativecommons.org/licenses/by/4.0), commons.wikimedia.org/?curid=183143576, cropped and text added
 Slides made from BY-SA photos are shared under the same licence.
 
