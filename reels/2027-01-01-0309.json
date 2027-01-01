@@ -1,0 +1,22 @@
+{
+ "date": "2027-01-01",
+ "slot": "03:09",
+ "clip": "commons:53867594",
+ "head": ["Obama: never travel", "with Tom Hanks"],
+ "cut": [[1014.15, 1021.6], [1022.0, 1035.5], [1047.05, 1058.5], [1083.25, 1092.0]],
+ "story": [
+  {"t": 5.0, "text": ["Hanks was in the room", "to get a medal from him"]},
+  {"t": 10.6, "text": ["Captain Phillips, Sully,", "Cast Away, The Terminal"]},
+  {"t": 16.6, "text": ["Even in space: Apollo 13", "never reached the Moon"]},
+  {"t": 21.6, "text": ["3 movies with Meg Ryan:", "1990, 1993 and 1998"]},
+  {"t": 27.4, "text": ["The volleyball is Wilson,", "from Cast Away in 2000"]},
+  {"t": 33.2, "text": ["Then the jokes stopped", "for one last line"]}
+ ],
+ "gold": ["tom hanks", "volcanoes", "good man"],
+ "fix": {},
+ "caption": "Obama told a room full of legends that nobody should ever travel with Tom Hanks. He had the evidence. ✈️\n\nThis was the White House on November 22, 2016, when Hanks received the Presidential Medal of Freedom, America's highest civilian honor. Pirates in Captain Phillips. Plane crashes in Cast Away and Sully. Stuck in an airport in The Terminal. Even his trip to the Moon went wrong in Apollo 13.\n\nThen Obama stopped joking and said the thing people remember about Hanks: his best roles were in real life.\n\nWhich Tom Hanks movie would you never want to be a passenger in?",
+ "hashtags": ["TomHanks", "BarackObama", "CastAway", "MedalOfFreedom"],
+ "goals": ["share", "love", "engage"],
+ "why": "A joke everybody who knows his movies gets at once, then a warm line at the end. People will send it to the friend they travel with.",
+ "sources": ["https://obamawhitehouse.archives.gov/the-press-office/2016/11/22/remarks-president-presentation-presidential-medal-freedom", "https://www.inverse.com/article/20852-tom-hanks-travel-vacation-home-characters-sully-apollo-13", "https://www.cheatsheet.com/news/many-movies-tom-hanks-meg-ryan-done-together.html"]
+}
