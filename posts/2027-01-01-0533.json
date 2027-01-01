@@ -10,22 +10,9 @@
     {
      "text": "Dracula and Frankenstein are now free. Anyone can use the 1931 movies",
      "photo": {
-      "person": "Boris Karloff",
-      "with": "163189000",
-      "mood": "gold",
-      "face": 0.3,
-      "panels": [
-       {
-        "thing": "Corvin Castle - Hunedoara, Romania - Travel photography",
-        "backup": "Corvin Castle",
-        "mood": "red"
-       },
-       {
-        "thing": "High Quality Lightning Strike",
-        "backup": "Cloud to Ground Lightning",
-        "mood": "violet"
-       }
-      ]
+      "thing": "Corvin Castle - Hunedoara, Romania - Travel photography",
+      "backup": "Corvin Castle",
+      "mood": "red"
      }
     },
     {
@@ -97,9 +84,9 @@
     {
      "text": "x",
      "photo": {
-      "thing": "Corvin Castle - Hunedoara, Romania - Travel photography",
-      "backup": "Corvin Castle",
-      "mood": "red"
+      "thing": "High Quality Lightning Strike",
+      "backup": "Cloud to Ground Lightning",
+      "mood": "violet"
      }
     }
    ],
