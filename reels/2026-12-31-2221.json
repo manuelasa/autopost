@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-31",
+ "slot": "22:21",
+ "clip": "commons:188897587",
+ "head": ["He slept on the street", "to hug Elon Musk"],
+ "cut": [[749.3, 757.35], [47.2, 53.75], [417.75, 424.5], [856.55, 871.4]],
+ "story": [
+  {"t": 3.6, "text": ["January 2023, San Francisco", "His name is Fidias"]},
+  {"t": 8.1, "text": ["3 months earlier he was", "a stranger from Cyprus"]},
+  {"t": 14.6, "text": ["Then he moved to the street", "outside Twitter"]},
+  {"t": 21.4, "text": ["Musk finally said yes", "with one condition"]},
+  {"t": 29.0, "text": ["2024: voters sent Fidias", "to the European Parliament"]}
+ ],
+ "gold": ["3 months", "0%", "good hug", "we did it"],
+ "fix": {"hack": "hug"},
+ "caption": "Fidias slept on the street for weeks to get one hug from Elon Musk. He was told his chance was 0%. 🤯\n\nPreview text while the facts are being checked. This is a preview only and it is not going out like this at all.\n\nWould you have kept going?",
+ "hashtags": ["Fidias", "ElonMusk", "NeverGiveUp"],
+ "why": "A funny, unbelievable true story about not giving up, with the most famous businessman alive in the first second and the hug as the payoff.",
+ "goals": ["share", "watch", "love"],
+ "sources": ["https://commons.wikimedia.org/?curid=188897587", "https://en.wikipedia.org/wiki/Fidias_Panayiotou"]
+}
