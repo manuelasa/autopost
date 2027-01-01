@@ -3,7 +3,7 @@
  "seconds": 37.5,
  "source": "1920x1080",
  "captions": [
-  "- I'm the only one who",
+  "I'm the only one who",
   "actually went back.",
   "My name was well known",
   "by then, so I went back",
@@ -33,5 +33,7 @@
   "where I graduated from,",
   "that I was proud of,",
   "like my father told me."
- ]
+ ],
+ "buffer_id": "6b37da195491fab3503dbcb8",
+ "due": "2027-01-01T12:45:00-05:00"
 }
