@@ -3,25 +3,17 @@
  "slot": "17:33",
  "clip": "nasa:James_Doohan_at_GSFC_1992",
  "head": [
-  "Scotty from Star Trek",
-  "landed on D-Day"
+  "How Scotty got his",
+  "Star Trek accent"
  ],
  "cut": [
   [
-   394.1,
-   399.65
+   1358.0,
+   1380.9
   ],
   [
-   445.6,
-   459.35
-  ],
-  [
-   460.1,
-   467.55
-  ],
-  [
-   476.35,
-   482.7
+   1382.2,
+   1390.2
   ],
   [
    2360.1,
@@ -30,53 +22,48 @@
  ],
  "story": [
   {
-   "t": 5.6,
+   "t": 5.0,
    "text": [
-    "A nervous sentry from",
-    "his own side shot him"
+    "He could do any accent",
+    "since he was a boy"
    ]
   },
   {
-   "t": 12.6,
+   "t": 11.5,
    "text": [
-    "6 bullets hit. One struck",
-    "his silver cigarette case"
+    "On D-Day he was shot",
+    "6 times and survived"
    ]
   },
   {
-   "t": 19.3,
+   "t": 18.0,
    "text": [
     "He lost a finger, and",
     "Star Trek tried to hide it"
    ]
   },
   {
-   "t": 26.8,
+   "t": 24.5,
    "text": [
-    "One stunt got him called",
-    "the craziest pilot"
+    "So the name Scotty came",
+    "from his own family"
    ]
   },
   {
-   "t": 33.1,
+   "t": 31.2,
    "text": [
-    "1966: he became Scotty",
-    "and then the thanks began"
+    "26 years later, NASA's",
+    "engineers packed the room"
    ]
   }
  ],
  "gold": [
-  "D-Day",
-  "greatest year",
+  "Scotsman",
+  "Montgomery Scott",
   "became an engineer"
  ],
- "fix": {
-  "D": "D-Day,",
-  "Day": "",
-  "Beach": "Beach.",
-  "depot": "depot."
- },
- "caption": "Before he was Scotty on Star Trek, James Doohan landed on Juno Beach on D-Day. 🖖\n\nHe was a young Canadian artillery officer on June 6, 1944. That night a nervous sentry from his own side opened fire by mistake. Most accounts say six bullets hit him. One struck the silver cigarette case over his chest. He lost a finger, and mostly kept that hand out of view on the show.\n\nThen he learned to fly, and once zigzagged a plane between telegraph poles just to prove it could be done.\n\nIn 1966 he became the engineer of the Enterprise. He told this story at NASA's Goddard Space Flight Center in 1992, in front of a packed room.\n\nWhich TV character made you want to become something?",
+ "fix": {},
+ "caption": "James Doohan did 7 or 8 accents for Star Trek, then picked Scotty's himself. 🖖\n\nGene Roddenberry asked him which one he liked. Doohan said an engineer had better be a Scotsman, and named him Montgomery Scott after his mother's father.\n\nFew fans knew what he had lived through. On June 6, 1944, he landed on Juno Beach as a young Canadian artillery officer. That night a nervous sentry from his own side shot him by mistake. Most accounts say six bullets hit him, and one struck his silver cigarette case. He lost a finger, and mostly kept that hand out of view on the show.\n\nHe told this story at NASA's Goddard Space Flight Center in 1992. Real engineers kept telling him he was the reason they chose the job.\n\nWhich TV character made you want to become something?",
  "hashtags": [
   "JamesDoohan",
   "StarTrek",
@@ -88,13 +75,13 @@
   "style": "hidden-story",
   "hook": "surprise"
  },
- "send_to": "a dad or friend who grew up watching Star Trek and never knew Scotty was a war hero",
+ "send_to": "a dad or friend who grew up watching Star Trek and can still do Scotty's voice",
  "goals": [
   "share",
   "love",
   "save"
  ],
- "why": "Millions know Scotty, few know he was shot on D-Day, and he tells it himself. It ends on a warm line: real engineers thank him for their careers.",
+ "why": "Everyone knows Scotty's voice, few know the actor chose it himself or that he was shot on D-Day. It ends on a warm line: real engineers thank him for their careers.",
  "sources": [
   "https://www.snopes.com/fact-check/james-doohan-d-day/",
   "https://www.startrek.com/news/memorial-day-james-doohan-world-war-two",
