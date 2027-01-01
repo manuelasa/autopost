@@ -1,5 +1,6 @@
 # What we have learned (keep under 40 lines; newest first)
 
+- 2027-01-01: A photo ID in `with` works only for people. For a place or shop, put the photo's title words in `thing` ("Exterior of last Blockbuster Video"), or the search may pick something unrelated.
 - 2027-01-01: If the face drifts out of view in one cut (dark stage, moving camera), give `focus` as a list with null for the other cuts, like [null, null, null, 0.58]. Check frames every 2 seconds. This kept James Earl Jones in view when `shift` could not.
 - 2027-01-01: A stray "-" from the speaker before can start the first caption. `"fix": {"-": ""}` removes it.
 - 2027-01-01: Start on the answer, not the question, and let the first story line say what the question was about ("Steve Jobs and Bill Gates never finished college").

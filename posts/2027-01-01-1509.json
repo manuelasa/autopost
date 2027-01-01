@@ -3,6 +3,7 @@
  "posts": [
   {
    "slot": "15:09",
+   "ok": true,
    "kind": "fact",
    "block_end": "2027-01-01T14:24:00-05:00",
    "labels": {
