@@ -94,7 +94,12 @@
     "https://www.aol.com/articles/robert-downey-jr-net-worth-200200503.html",
     "https://cinemablend.com/news/2474473/why-robert-downey-jr-wasnt-the-highest-paid-actor-in-iron-man",
     "https://www.cheatsheet.com/news/mcu-robert-downey-jr-s-iron-man-salary-compared-to-avengers-endgame-is-quite-a-jump.html"
-   ]
+   ],
+   "labels": {
+    "topic": "celebrity",
+    "style": "underdog",
+    "hook": "money"
+   }
   }
  ],
  "ai_label": false

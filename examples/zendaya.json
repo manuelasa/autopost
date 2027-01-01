@@ -3,6 +3,7 @@
  "posts": [
   {
    "slot": "12:30",
+   "labels": {"topic": "celebrity", "style": "big-number", "hook": "money"},
    "slides": [
     {
      "text": "Zendaya was in 4 movies this year. They made $4.9 billion",

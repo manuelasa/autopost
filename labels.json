@@ -1,0 +1,14 @@
+{
+ "carousel 2026-12-31-1021": {"topic": "culture", "style": "big-number", "hook": "record"},
+ "carousel 2026-12-31-1509": {"topic": "business", "style": "hidden-story", "hook": "money"},
+ "carousel 2026-12-31-1957": {"topic": "culture", "style": "first-ever", "hook": "record"},
+ "carousel 2027-01-01-0045": {"topic": "celebrity", "style": "heart", "hook": "surprise"},
+ "carousel 2027-01-01-0533": {"topic": "culture", "style": "hidden-story", "hook": "surprise"},
+ "carousel 2027-01-01-1021": {"topic": "celebrity", "style": "underdog", "hook": "money"},
+ "reel 2026-12-31-0757": {"topic": "celebrity", "style": "funny", "hook": "surprise"},
+ "reel 2026-12-31-1245": {"topic": "tech", "style": "prediction", "hook": "question"},
+ "reel 2026-12-31-1733": {"topic": "celebrity", "style": "hidden-story", "hook": "surprise"},
+ "reel 2026-12-31-2221": {"topic": "celebrity", "style": "heart", "hook": "surprise"},
+ "reel 2027-01-01-0309": {"topic": "celebrity", "style": "funny", "hook": "quote"},
+ "reel 2027-01-01-0757": {"topic": "tech", "style": "prediction", "hook": "surprise"}
+}

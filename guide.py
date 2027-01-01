@@ -1,5 +1,6 @@
 """The reach checklist every post must pass.   python3 guide.py posts/2026-12-31-1021.json"""
 import json, re, sys
+import learn
 
 BANNED = {"fyp", "foryou", "foryoupage", "viral", "explore", "explorepage", "trending", "instagood", "love", "follow", "followme",
           "like4like", "likeforlike", "f4f", "followforfollow", "reels"}
@@ -50,5 +51,5 @@ def reel_problems(p):
 
 
 if __name__ == "__main__":
-    bad = [f"{f}: {x}" for f in sys.argv[1:] for d in [json.load(open(f))] for p in d.get("posts", [d]) for x in (reel_problems(p) if "clip" in p else problems(p))]
+    bad = [f"{f}: {x}" for f in sys.argv[1:] for d in [json.load(open(f))] for p in d.get("posts", [d]) for x in (reel_problems(p) if "clip" in p else problems(p)) + learn.label_problems(p)]
     print("\n".join(bad) or "guide: all passed"); sys.exit(bool(bad))

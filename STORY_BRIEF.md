@@ -11,6 +11,10 @@ picks ONE story that broke inside that block, and posts it about 45 minutes late
 | 14:24 to 19:12 | 19:12 | 19:57 |
 | 19:12 to 00:00 | 00:00 | 00:45 (dated the new day) |
 
+0. **Give the audience what it wants.** Read `WHAT_WORKS.md`, then run `python3 learn.py next YYYY-MM-DD HH:MM` with this slot.
+   It says REPEAT WHAT WORKS (7 slots in 10) or TRY SOMETHING NEW (3 in 10). Among the stories that pass every check below, choose the one that fits.
+   It never overrides the time, fact, photo or excitement checks, and a big story that just broke beats it. Do not ask Emmanuel to review results.
+   Every post file needs `"labels": {"topic": "...", "style": "...", "hook": "..."}` next to `slot`, with the words listed at the top of `learn.py`. Label honestly: the page learns from it.
 1. Search widely for what broke in this block: entertainment, celebrities, sport, business, tech, science, culture, records,
    strange but true. Overnight, look at Asia, Europe, Australia and Africa too. At most 25 web calls a run.
    Never open Instagram, @wealth or similar pages.

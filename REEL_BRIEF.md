@@ -5,6 +5,9 @@ A Reel is a real clip of a real person speaking, with our own storyline on top. 
 
 ## 1. Pick the moment
 - Read `LESSONS.md`, `out/stats.json` and the last 15 files in `reels/`. Not the same person twice in a row, not the same clip moment ever, and at most 2 Reels a day from one event.
+- Read `WHAT_WORKS.md`, then run `python3 learn.py next YYYY-MM-DD HH:MM` with this slot. It says REPEAT WHAT WORKS (7 slots in 10) or TRY SOMETHING NEW (3 in 10).
+  Choose a moment that fits, among those that pass every check here. It never overrides the source, fact or safety rules. Do not ask Emmanuel to review results.
+  Every file needs `"labels": {"topic": "...", "style": "...", "hook": "..."}` with the words listed at the top of `learn.py`. Label honestly: the page learns from it.
 - Easy rule from Emmanuel: if it went viral 10 years ago, it can go viral again. Look for a funny reply, a goosebump line, a prediction that came true, a famous person before they were famous, a legend remembered, an unbelievable admission.
 - Test: would you send this to a friend, or save it? Does it hook in the first 2 seconds? Is there a payoff at the end? Two yes and a payoff, or choose another.
 - Fresh official clips of popular news are welcome (White House, Senate, NASA). Politics stays neutral: no campaigning, no mocking a side, no more than one political figure Reel a day unless the moment is about business, celebrity or tech.

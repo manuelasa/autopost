@@ -78,5 +78,10 @@
  "sources": [
   "https://fortune.com/2026/01/22/elon-musk-davos-tech-empire-built-on-idea-humans-only-intelligent-lifeforms-aliens/",
   "https://qz.com/elon-musk-davos-2026-robots-tesla-fsd-ai"
- ]
+ ],
+ "labels": {
+  "topic": "tech",
+  "style": "funny",
+  "hook": "question"
+ }
 }
