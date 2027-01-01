@@ -1,0 +1,123 @@
+{
+ "date": "2027-01-01",
+ "posts": [
+  {
+   "slot": "10:21",
+   "kind": "fact",
+   "slides": [
+    {
+     "text": "Sylvester Stallone had $106. Then he wrote Rocky in about 3 days",
+     "photo": {
+      "person": "Sylvester Stallone",
+      "with": "20311484",
+      "mood": "gold",
+      "face": 0.27,
+      "panels": [
+       {
+        "person": "Sylvester Stallone",
+        "with": "145930832",
+        "mood": "red",
+        "face": 0.25
+       },
+       {
+        "person": "Sylvester Stallone",
+        "with": "22893580",
+        "mood": "fire",
+        "face": 0.24
+       }
+      ]
+     }
+    },
+    {
+     "text": "He says he was so broke that he sold his dog, Butkus",
+     "photo": {
+      "thing": "Bullmastiff Lotte",
+      "backup": "Brindle bullmastiff female",
+      "mood": "ice"
+     }
+    },
+    {
+     "text": "Then he saw Muhammad Ali fight Chuck Wepner, a 40 to 1 underdog",
+     "photo": {
+      "person": "Muhammad Ali",
+      "mood": "red"
+     }
+    },
+    {
+     "text": "That gave him the idea. The studio wanted a big star, like Burt Reynolds",
+     "photo": {
+      "person": "Burt Reynolds",
+      "mood": "violet"
+     }
+    },
+    {
+     "text": "Reports say he was offered over $300,000 to step aside. Would you?",
+     "photo": {
+      "person": "Sylvester Stallone",
+      "with": "22893575",
+      "mood": "teal"
+     }
+    },
+    {
+     "text": "He said no. So they made it cheap, for about $1 million",
+     "photo": {
+      "person": "Sylvester Stallone",
+      "with": "22893581",
+      "mood": "fire"
+     }
+    },
+    {
+     "text": "It became the biggest movie of 1976. It made $225 million",
+     "photo": {
+      "thing": "Boxing ring at the 2012 Summer Olympics (2)",
+      "backup": "World Series Boxing Ring",
+      "mood": "gold"
+     }
+    },
+    {
+     "text": "It won the Oscar for Best Picture. But what about his dog?",
+     "photo": {
+      "person": "Sylvester Stallone",
+      "with": "10979463",
+      "mood": "gold"
+     }
+    },
+    {
+     "text": "Stallone bought Butkus back. Then he put him in the movie",
+     "photo": {
+      "thing": "Brindle bullmastiff female",
+      "backup": "Bullmastiff puppy fawn portrait",
+      "mood": "fire"
+     }
+    },
+    {
+     "text": "x",
+     "photo": {
+      "thing": "Rocky Steps 2025-03",
+      "backup": "Philadelphia Museum of Art",
+      "mood": "red"
+     }
+    }
+   ],
+   "caption": "Sylvester Stallone had $106 in the bank when he wrote the first draft of Rocky in about 3 days. 🥊\n\nThe idea came from watching Chuck Wepner, a 40 to 1 underdog, fight Muhammad Ali in 1975. The studio wanted a famous star. Stallone said no: he had to play Rocky.\n\nThe movie cost about $1 million, made $225 million and won 3 Oscars, including Best Picture.\n\nHe says he sold his dog Butkus because he couldn't afford to feed him, then bought him back. His stories differ on the price. Butkus is in the first two Rocky movies.\n\n(The dogs in these photos are the same breed, not Butkus.)\n\nWould you have taken the money or the role?",
+   "hashtags": [
+    "SylvesterStallone",
+    "Rocky",
+    "Butkus",
+    "MovieFacts",
+    "Boxing"
+   ],
+   "why": "Send and love: a famous underdog, tiny and huge numbers, and a dog he got back. People send it to a friend who needs a push, and the money or the role question is easy to answer.",
+   "sources": [
+    "https://www.si.com/pop-culture/50-years-the-making-of-rocky-ultimate-underdog-story-digital-cover",
+    "https://www.tvinsider.com/1300053/how-rocky-got-made-sylvester-stallone-robert-chartoff-irwrin-winkler/",
+    "https://www.smithsonianmag.com/arts-culture/rocky-story-underdog-created-underdog-spawned-box-office-champions-half-century-180989274/",
+    "https://www.mentalfloss.com/article/65889/how-rocky-turned-common-man-hero-and-sylvester-stallone-star",
+    "https://ultimateclassicrock.com/sylvester-stallone-rocky/",
+    "https://www.snopes.com/stallone-sold-his-dog/",
+    "https://www.aol.com/articles/sylvester-stallone-bet-everything-including-135641877.html",
+    "https://nofilmschool.com/how-stallone-saved-the-rocky-script"
+   ]
+  }
+ ]
+}
