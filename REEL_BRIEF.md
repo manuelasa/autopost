@@ -67,7 +67,7 @@ Reserve carousels are always `"kind": "fact"`, so they never go out of date.
 - commons:154970015 Rebecca Ferguson on Mission: Impossible (pregnant fights and the 2 month break, 104 to 113 and 191 to 214, are used)
 - commons:149704615 Sam Altman at Davos 2024 (chess, 7 to 35, is used; still open: he looks up the author after a good book, 35 to 47. Needs `"box": [252, 408, 700, 900]`)
 - commons:154051698 Jensen Huang on India (transcript ready; dry, only if nothing better)
-- nasa:James_Doohan_at_GSFC_1992 transcript ready: how he picked Scotty's accent (1302 to 1380), fans who became engineers because of him (2365)
+- nasa:James_Doohan_at_GSFC_1992 James Doohan (Scotty) at NASA (how he picked the accent, 1358 to 1390, and engineers thanking him, 2360 to 2372, are used; his own D-Day story at 394 to 482 shows only a far stage and the audience, no close face; still open: Scotty in other accents, 1412 to 1532, but avoid the ethnic jokes)
 - commons:204258996 Nvidia CEO in the Senate, December 2026: avoid the personal affair questions, that is private life
 - commons:188897587 Fidias hugs Elon Musk, 4K: the meeting, the 5 percent chance and the hug are used. Fidias is now a serving member of the European Parliament and party leader, so state that as a plain fact, never praise his politics, and do not use him again soon
 - commons:189379671 Fidias hugs 100 celebrities (his own channel, free licence; same caution)

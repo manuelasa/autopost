@@ -1,5 +1,7 @@
 # What we have learned (keep under 40 lines; newest first)
 
+- 2027-01-01: A great quote is useless if the camera shows the audience while it is said. Talks filmed by NASA cut away often: preview early. If the best story has no face, tell it in our story lines over a close-up part of the same talk (James Doohan, D-Day).
+- 2027-01-01: To correct one wrong word that `fix` would change twice, or a comma before a cut, edit that word in the transcript in `out/speech/` (the `w` list).
 - 2027-01-01: A photo ID in `with` works only for people. For a place or shop, put the photo's title words in `thing` ("Exterior of last Blockbuster Video"), or the search may pick something unrelated.
 - 2027-01-01: If the face drifts out of view in one cut (dark stage, moving camera), give `focus` as a list with null for the other cuts, like [null, null, null, 0.58]. Check frames every 2 seconds. This kept James Earl Jones in view when `shift` could not.
 - 2027-01-01: A stray "-" from the speaker before can start the first caption. `"fix": {"-": ""}` removes it.
