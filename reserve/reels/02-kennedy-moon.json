@@ -103,5 +103,6 @@
   "topic": "science",
   "style": "prediction",
   "hook": "surprise"
- }
+ },
+ "send_to": "a friend chasing a goal that sounds impossible"
 }

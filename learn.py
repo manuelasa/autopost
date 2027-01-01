@@ -1,7 +1,7 @@
 """The page teaches itself. After every results check this scores each post and rewrites WHAT_WORKS.md, which every run must follow.
   python3 learn.py                          rewrite WHAT_WORKS.md from out/stats.json
   python3 learn.py next 2027-01-01 15:09    what this slot should do: REPEAT what works, or TRY something new"""
-import datetime as dt, json, math, pathlib, sys
+import datetime as dt, json, math, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).parent; CFG = json.loads((ROOT / "config.json").read_text())
 LABELS = {
@@ -11,16 +11,20 @@ LABELS = {
 NEED = 5      # no label is favoured or cut back before it has this many scored posts
 PULL = 3      # every group is pulled toward the average as if it had this many average posts, so one lucky post cannot lead
 NEW = 3       # of the 10 slots a day, how many try something new
-POINTS = {"Shares": 10, "Follows": 10, "Saves": 6, "Comments": 3, "Reactions": 2}
+POINTS = {"Shares": 10, "Follows": 10, "Reactions": 5, "Saves": 3, "Comments": 2}  # Instagram names watch time, likes and sends; follows are our own goal
+TRIAL_AT = 200  # followers reportedly needed on a professional account before Instagram allows trial Reels
 
 
 def label_problems(p):
     lab = p.get("labels") or {}
-    return [f'labels.{k} must be one of: {", ".join(v)}' for k, v in LABELS.items() if lab.get(k) not in v]
+    who = str(p.get("send_to") or "").strip()
+    vague = len(who.split()) < 4 or re.search(r"\b(everyone|everybody|anyone|anybody|people|all my friends)\b", who, re.I)
+    bad = ['send_to must name one real kind of person and why, like "a friend who never gives up". If you cannot, choose another story'] if vague else []
+    return bad + [f'labels.{k} must be one of: {", ".join(v)}' for k, v in LABELS.items() if lab.get(k) not in v]
 
 
 def score(m, seconds=0):
-    """Shares and follows first, then saves, comments and likes, per account reached. Reach itself counts a little, as it is mostly luck."""
+    """Shares and follows first, then likes, then saves and comments, per account reached. Reach itself counts a little, as it is mostly luck."""
     reach = m.get("Reach") or 0
     s = 100 * sum(w * (m.get(k) or 0) for k, w in POINTS.items()) / (reach + 30) + 5 * math.log10(1 + reach)
     if seconds and reach: s += 10 * min(1, (m.get("Avg. Watch Time (sec)") or 0) / seconds) * reach / (reach + 10)
@@ -59,6 +63,13 @@ def is_new(day, slot):
     slots = sorted(CFG["slots"] + CFG["reel_slots"]); return (slots.index(slot) * 3 + day.toordinal()) % len(slots) < NEW
 
 
+def trial(day, slot, rows):
+    """A Reel that tries something new goes to non-followers first, once the page is big enough. Buffer gives no follower count, so the follows each
+    carousel brought are added up; config.json "followers" can be set by hand when the real number is known. One failed trial Reel stops them."""
+    have = max(CFG.get("followers", 0), sum(r["metrics"].get("Follows") or 0 for r in rows))
+    return slot in CFG["reel_slots"] and have >= TRIAL_AT and is_new(day, slot) and not any(r.get("trial") and r.get("error") for r in rows)
+
+
 def advice(day, slot, rows):
     kind = "reel" if slot in CFG["reel_slots"] else "carousel"; r = rank(rows)[kind]; lines = []
     made = [story(f"{kind} {f.stem}")[0] for f in (ROOT / ("reels" if kind == "reel" else "posts")).glob("*.json") if f.stem != f"{day}-{slot.replace(':', '')}"]
@@ -75,7 +86,7 @@ def advice(day, slot, rows):
 def page(rows):
     r = rank(rows); word = {"more": "DO MORE", "less": "DO LESS", "normal": "average", "testing": "still testing"}
     o = ["# What the audience wants", "", "Written by `learn.py` after every results check. Do not edit by hand: it is replaced each time.",
-         "Each post is scored once, when it is 48 hours old. Shares and follows count most, then saves, comments and likes, per account reached;",
+         "Each post is scored once, when it is 48 hours old. Shares and follows count most, then likes, then saves and comments, per account reached;",
          f"Reels also count watch time. A label needs {NEED} scored posts before it is favoured or cut back. 1.00 is the page average.", ""]
     for kind, name in (("reel", "Reels"), ("carousel", "Carousels")):
         o += [f"## {name}: {r[kind]['posts']} posts scored", ""]

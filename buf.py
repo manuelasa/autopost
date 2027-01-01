@@ -43,7 +43,7 @@ def upload(path):
     return a["id"]
 
 
-def create(channel, kind, files, text, due, ai=False, draft=False, cover_ms=None):
+def create(channel, kind, files, text, due, ai=False, draft=False, cover_ms=None, trial=False):
     """kind is post or reel. Returns Buffer's post."""
     ids = [upload(f) for f in files]
     assets = [{"video": {"id": ids[0], "metadata": {"thumbnailOffset": int(cover_ms or 0)}}}] if kind == "reel" else [{"image": {"id": i}} for i in ids]
@@ -51,6 +51,13 @@ def create(channel, kind, files, text, due, ai=False, draft=False, cover_ms=None
             "dueAt": due.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"), "assets": assets,
             "metadata": {"instagram": {"type": kind, "shouldShareToFeed": True, "isAiGenerated": ai}}}
     if draft: body["saveToDraft"] = True
-    res = gql(CREATE, input=body)["createPost"]
+    if trial: body["metadata"]["instagram"]["trialReelGraduationStrategy"] = "automatic"  # Instagram shows it to followers later if it does well
+    try: res = gql(CREATE, input=body)["createPost"]
+    except RuntimeError:
+        if not trial: raise
+        res = {"message": "trial Reel refused"}
+    if trial and "post" not in res:  # not allowed yet: post it as a normal Reel so the slot is never empty
+        print("trial Reel refused, posting normally:", res.get("message")); trial = False
+        del body["metadata"]["instagram"]["trialReelGraduationStrategy"]; res = gql(CREATE, input=body)["createPost"]
     if "post" not in res: raise RuntimeError(f"Buffer refused the post: {res.get('message')}")
-    return res["post"]
+    return {**res["post"], "trial": trial}

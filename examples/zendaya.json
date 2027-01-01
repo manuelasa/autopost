@@ -3,7 +3,11 @@
  "posts": [
   {
    "slot": "12:30",
-   "labels": {"topic": "celebrity", "style": "big-number", "hook": "money"},
+   "labels": {
+    "topic": "celebrity",
+    "style": "big-number",
+    "hook": "money"
+   },
    "slides": [
     {
      "text": "Zendaya was in 4 movies this year. They made $4.9 billion",
@@ -142,7 +146,8 @@
     "https://www.thewrap.com/creative-content/movies/dune-part-three-worldwide-box-office-beat-dune-part-two/",
     "https://www.motionpictures.org/2026/11/from-olympus-to-arrakis-2026-is-the-year-of-zendaya/",
     "https://flicksnpop.com/2026-highest-grossing-actors-zendaya-box-office/"
-   ]
+   ],
+   "send_to": "a friend who has seen every Zendaya movie"
   }
  ],
  "run": 1798696481

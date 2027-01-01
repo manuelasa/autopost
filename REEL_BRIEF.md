@@ -8,6 +8,9 @@ A Reel is a real clip of a real person speaking, with our own storyline on top. 
 - Read `WHAT_WORKS.md`, then run `python3 learn.py next YYYY-MM-DD HH:MM` with this slot. It says REPEAT WHAT WORKS (7 slots in 10) or TRY SOMETHING NEW (3 in 10).
   Choose a moment that fits, among those that pass every check here. It never overrides the source, fact or safety rules. Do not ask Emmanuel to review results.
   Every file needs `"labels": {"topic": "...", "style": "...", "hook": "..."}` with the words listed at the top of `learn.py`. Label honestly: the page learns from it.
+  Also write `"send_to": "..."`: the one kind of person you would send this to and why ("a friend who never gives up"). Sends reach strangers most.
+  If no real person comes to mind, the story is not good enough: choose another. "Everyone" is refused.
+  Once the page has about 200 followers, Reels in TRY SOMETHING NEW slots go out as trial Reels by themselves. Nothing to do.
 - Easy rule from Emmanuel: if it went viral 10 years ago, it can go viral again. Look for a funny reply, a goosebump line, a prediction that came true, a famous person before they were famous, a legend remembered, an unbelievable admission.
 - Test: would you send this to a friend, or save it? Does it hook in the first 2 seconds? Is there a payoff at the end? Two yes and a payoff, or choose another.
 - Fresh official clips of popular news are welcome (White House, Senate, NASA). Politics stays neutral: no campaigning, no mocking a side, no more than one political figure Reel a day unless the moment is about business, celebrity or tech.

@@ -15,6 +15,8 @@ picks ONE story that broke inside that block, and posts it about 45 minutes late
    It says REPEAT WHAT WORKS (7 slots in 10) or TRY SOMETHING NEW (3 in 10). Among the stories that pass every check below, choose the one that fits.
    It never overrides the time, fact, photo or excitement checks, and a big story that just broke beats it. Do not ask Emmanuel to review results.
    Every post file needs `"labels": {"topic": "...", "style": "...", "hook": "..."}` next to `slot`, with the words listed at the top of `learn.py`. Label honestly: the page learns from it.
+   Also write `"send_to": "..."`: the one kind of person you would send this to and why ("a friend who never gives up"). Sends reach strangers most.
+   If no real person comes to mind, the story is not good enough: choose another. "Everyone" is refused.
 1. Search widely for what broke in this block: entertainment, celebrities, sport, business, tech, science, culture, records,
    strange but true. Overnight, look at Asia, Europe, Australia and Africa too. At most 25 web calls a run.
    Never open Instagram, @wealth or similar pages.

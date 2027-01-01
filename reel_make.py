@@ -5,7 +5,7 @@ import datetime as dt, hashlib, io, json, math, os, pathlib, re, subprocess, sys
 from zoneinfo import ZoneInfo
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-import autopost as A, buf, guide, look
+import autopost as A, buf, guide, learn, look
 
 W, H, FPS, Y0, CH, SR = 1080, 1920, 30, 375, 1230, 48000  # the clip melts into its own blurred light above and below: no bars
 PRESS = re.compile(r"\b(C-?SPAN|MSNBC|CNN|NBC|CBS|ABC News|Fox|AP|Associated Press|AFP|Reuters|BBC|Getty|ESPN|NBA|Universal)\b", re.I)  # their licence tags are often wrong
@@ -221,8 +221,9 @@ def main():
     due = dt.datetime.fromisoformat(f"{p['date']}T{p['slot']}").replace(tzinfo=ZoneInfo(A.CFG["timezone"])); now = dt.datetime.now(dt.timezone.utc)
     if now - due > dt.timedelta(hours=1, minutes=45): return print("REEL too late for this slot")
     due = max(due, (now + dt.timedelta(minutes=6)).astimezone(due.tzinfo))
-    q = buf.create(os.environ.get("BUFFER_CHANNEL_ID") or A.CFG["buffer_channel_id"], "reel", [out / "reel.mp4"], (out / "caption.txt").read_text(), due, cover_ms=int(p.get("cover", 1.0) * 1000))
-    r.update(buffer_id=q["id"], due=due.isoformat()); log.write_text(json.dumps(r, indent=1, ensure_ascii=False)); print("REEL queued", q["id"], f"{due:%d %b %H:%M}")
+    seen = A.ROOT / "out/stats.json"; trial = learn.trial(dt.date.fromisoformat(p["date"]), p["slot"], json.loads(seen.read_text()) if seen.exists() else [])
+    q = buf.create(os.environ.get("BUFFER_CHANNEL_ID") or A.CFG["buffer_channel_id"], "reel", [out / "reel.mp4"], (out / "caption.txt").read_text(), due, cover_ms=int(p.get("cover", 1.0) * 1000), trial=trial)
+    r.update(buffer_id=q["id"], due=due.isoformat(), **({"trial": True} if q["trial"] else {})); log.write_text(json.dumps(r, indent=1, ensure_ascii=False)); print("REEL queued", q["id"], f"{due:%d %b %H:%M}")
 
 
 if __name__ == "__main__":

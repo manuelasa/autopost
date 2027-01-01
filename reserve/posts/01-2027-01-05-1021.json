@@ -99,7 +99,8 @@
     "topic": "celebrity",
     "style": "underdog",
     "hook": "money"
-   }
+   },
+   "send_to": "a friend who needs proof that comebacks are real"
   }
  ],
  "ai_label": false

@@ -28,4 +28,21 @@ def test_three_new_slots_every_day():
     for d in range(30): assert sum(L.is_new(dt.date(2027, 1, 1) + dt.timedelta(d), s) for s in slots) == 3
 
 def test_labels():
-    assert not L.label_problems({"labels": dict(topic="tech", style="heart", hook="money")}) and len(L.label_problems({})) == 3
+    ok = dict(labels=dict(topic="tech", style="heart", hook="money"), send_to="a friend who never gives up")
+    assert not L.label_problems(ok) and len(L.label_problems({})) == 4 and L.label_problems({**ok, "send_to": "everyone who likes good movies"})
+
+def test_trial_reels(monkeypatch):
+    days = [dt.date(2027, 1, 1) + dt.timedelta(d) for d in range(10)]; slots = L.CFG["slots"] + L.CFG["reel_slots"]
+    on = lambda rows: [(d, s) for d in days for s in slots if L.trial(d, s, rows)]
+    big = [dict(metrics={"Follows": 200})]
+    assert not on([]) and not on(big + [dict(metrics={}, trial=True, error="not allowed")])
+    assert on(big) and all(s in L.CFG["reel_slots"] and L.is_new(d, s) for d, s in on(big))
+
+def test_refused_trial_posts_normally(monkeypatch):
+    import buf; sent = []
+    def gql(q, input):
+        sent.append("trialReelGraduationStrategy" in input["metadata"]["instagram"])
+        return {"createPost": {"message": "no"} if sent[-1] else {"post": {"id": "1"}}}
+    monkeypatch.setattr(buf, "gql", gql); monkeypatch.setattr(buf, "upload", lambda f: "a")
+    p = buf.create("c", "reel", ["x"], "t", dt.datetime.now(dt.timezone.utc), trial=True)
+    assert sent == [True, False] and p == {"id": "1", "trial": False}
