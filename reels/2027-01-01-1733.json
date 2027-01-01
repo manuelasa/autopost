@@ -3,17 +3,17 @@
  "slot": "17:33",
  "clip": "nasa:James_Doohan_at_GSFC_1992",
  "head": [
-  "How Scotty got his",
-  "Star Trek accent"
+  "Scotty's accent was",
+  "the actor's own idea"
  ],
  "cut": [
   [
-   1358.0,
-   1380.9
+   1358.43,
+   1380.2
   ],
   [
    1382.2,
-   1390.2
+   1389.7
   ],
   [
    2360.1,
@@ -22,38 +22,38 @@
  ],
  "story": [
   {
-   "t": 5.0,
+   "t": 4.5,
    "text": [
-    "He could do any accent",
-    "since he was a boy"
+    "James Doohan was Canadian",
+    "not Scottish"
    ]
   },
   {
-   "t": 11.5,
+   "t": 11.0,
    "text": [
-    "On D-Day he was shot",
-    "6 times and survived"
+    "Long before Star Trek",
+    "he landed on D-Day"
    ]
   },
   {
-   "t": 18.0,
+   "t": 16.8,
    "text": [
-    "He lost a finger, and",
-    "Star Trek tried to hide it"
+    "He was shot 6 times",
+    "and lost a finger"
    ]
   },
   {
-   "t": 24.5,
+   "t": 23.0,
    "text": [
-    "So the name Scotty came",
-    "from his own family"
+    "Montgomery was also",
+    "his own middle name"
    ]
   },
   {
-   "t": 31.2,
+   "t": 29.6,
    "text": [
-    "26 years later, NASA's",
-    "engineers packed the room"
+    "1992: NASA's engineers",
+    "packed the room for him"
    ]
   }
  ],
@@ -62,7 +62,9 @@
   "Montgomery Scott",
   "became an engineer"
  ],
- "fix": {},
+ "fix": {
+  "grandfather": "grandfather."
+ },
  "caption": "James Doohan did 7 or 8 accents for Star Trek, then picked Scotty's himself. 🖖\n\nGene Roddenberry asked him which one he liked. Doohan said an engineer had better be a Scotsman, and named him Montgomery Scott after his mother's father.\n\nFew fans knew what he had lived through. On June 6, 1944, he landed on Juno Beach as a young Canadian artillery officer. That night a nervous sentry from his own side shot him by mistake. Most accounts say six bullets hit him, and one struck his silver cigarette case. He lost a finger, and mostly kept that hand out of view on the show.\n\nHe told this story at NASA's Goddard Space Flight Center in 1992. Real engineers kept telling him he was the reason they chose the job.\n\nWhich TV character made you want to become something?",
  "hashtags": [
   "JamesDoohan",
@@ -87,5 +89,10 @@
   "https://www.startrek.com/news/memorial-day-james-doohan-world-war-two",
   "https://en.wikipedia.org/wiki/James_Doohan",
   "https://legionmagazine.com/historian-craig-baird-talks-star-treks-james-doohan-and-juno-beach/"
+ ],
+ "shift": [
+  0,
+  0.14,
+  0
  ]
 }
