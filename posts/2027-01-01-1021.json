@@ -15,7 +15,7 @@
       "panels": [
        {
         "person": "Sylvester Stallone",
-        "with": "145930832",
+        "with": "22893570",
         "mood": "red",
         "face": 0.25
        },
@@ -39,7 +39,8 @@
     {
      "text": "Then he saw Muhammad Ali fight Chuck Wepner, a 40 to 1 underdog",
      "photo": {
-      "person": "Muhammad Ali",
+      "thing": "World Series Boxing Ring",
+      "backup": "Boxing ring at the 2012 Summer Olympics",
       "mood": "red"
      }
     },
@@ -70,7 +71,7 @@
      "text": "It became the biggest movie of 1976. It made $225 million",
      "photo": {
       "thing": "Boxing ring at the 2012 Summer Olympics (2)",
-      "backup": "World Series Boxing Ring",
+      "backup": "London ExCeL boxing",
       "mood": "gold"
      }
     },
