@@ -28,7 +28,7 @@ class Skip(Exception):
 
 
 def fresh(p, now=None):
-    """Refuse a story that did not break inside its own block (24 hours / posts per day)."""
+    """Refuse a story that did not break in the 24 hours (news_window_hours) before its block ended."""
     now = now or dt.datetime.now(dt.timezone.utc); kind = p.get("kind", "news")
     if kind in ("fact", "roundup"):  # evergreen facts have no clock; a roundup covers the last 24 hours
         need = 2 if kind == "fact" else 4
@@ -39,10 +39,21 @@ def fresh(p, now=None):
     except (KeyError, ValueError): raise Skip("broke_at and block_end are needed, as full times with an offset")
     if not (broke.tzinfo and end.tzinfo): raise Skip("broke_at and block_end need a time offset")
     if len(set(p.get("sources", []))) < 2: raise Skip("two sources are needed")
-    start = end - dt.timedelta(hours=24 / CFG["posts_per_day"])
-    if not start <= broke <= end: raise Skip(f"story broke at {broke:%d %b %H:%M}, outside its block")
+    start = end - dt.timedelta(hours=CFG["news_window_hours"])
+    if not start <= broke <= end: raise Skip(f"story broke at {broke:%d %b %H:%M}, outside the last {CFG['news_window_hours']} hours")
     if end > now + dt.timedelta(minutes=5): raise Skip("the block has not ended yet")
     if now - end > dt.timedelta(hours=2, minutes=30): raise Skip("too late to post this block's story")
+
+
+def mix(p, date, src):
+    """At most 1 old-story carousel and 2 roundups a day. When both are used up, an old story may still fill an empty block."""
+    kind = p.get("kind", "news"); seen = []
+    if kind not in ("fact", "roundup"): return
+    for f in (ROOT / "posts").glob(f"{date}-*.json"):
+        if f.stem != src.stem: seen += [q.get("kind", "news") for q in json.loads(f.read_text())["posts"] if q.get("ok")]
+    facts, rounds = seen.count("fact"), seen.count("roundup")
+    if kind == "roundup" and rounds >= CFG["roundups_per_day"]: raise Skip(f"{rounds} roundups already today: use news, or a fact if there is none")
+    if kind == "fact" and facts >= CFG["facts_per_day"] and rounds < CFG["roundups_per_day"]: raise Skip("today's old story is used: use news from the last 24 hours, or a roundup")
 
 
 # ---------- photos ----------
@@ -355,7 +366,7 @@ def main():
                     res.append(was); print(f"post {n}: unchanged"); continue
                 for i in was.get("photos", []): used.pop(str(i), None)  # a new version may use the same photos
                 if "block_end" in p or p.get("kind") in ("fact", "roundup"):
-                    fresh(p)
+                    fresh(p); mix(p, date, src)
                     if bad := guide.problems(p): raise Skip("guide: " + "; ".join(bad))
                 trial = dict(used)
                 files, cap, ai = build(p, outdir / f"{n:02d}", trial); new = [i for i in trial if i not in used]; used = trial

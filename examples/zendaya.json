@@ -147,6 +147,12 @@
     "https://www.motionpictures.org/2026/11/from-olympus-to-arrakis-2026-is-the-year-of-zendaya/",
     "https://flicksnpop.com/2026-highest-grossing-actors-zendaya-box-office/"
    ],
+   "twist": {
+    "type": "hidden-link",
+    "text": "Tom Holland was in both The Odyssey and the new Spider-Man with her",
+    "slide": 7,
+    "source": "https://en.wikipedia.org/wiki/2026_in_film"
+   },
    "send_to": "a friend who has seen every Zendaya movie"
   }
  ],

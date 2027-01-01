@@ -1,7 +1,8 @@
 # Brief for each scheduled run
 
 The day is split into 5 equal blocks of 4 hours 48 minutes, New York time. One run starts as each block ends,
-picks ONE story that broke inside that block, and posts it about 45 minutes later.
+picks ONE story from the last 24 hours, the newest exciting one first, and posts it about 45 minutes later.
+(Until Jan 1, 2027 a story had to break inside its own block. Emmanuel widened it because too few posts were recent news.)
 
 | Block | Run starts (`block_end`) | `slot` |
 |---|---|---|
@@ -17,23 +18,26 @@ picks ONE story that broke inside that block, and posts it about 45 minutes late
    Every post file needs `"labels": {"topic": "...", "style": "...", "hook": "..."}` next to `slot`, with the words listed at the top of `learn.py`. Label honestly: the page learns from it.
    Also write `"send_to": "..."`: the one kind of person you would send this to and why ("a friend who never gives up"). Sends reach strangers most.
    If no real person comes to mind, the story is not good enough: choose another. "Everyone" is refused.
-1. Search widely for what broke in this block: entertainment, celebrities, sport, business, tech, science, culture, records,
+1. Search widely for what broke in the last 24 hours, starting with this block: entertainment, celebrities, sport, business, tech, science, culture, records,
    strange but true. Overnight, look at Asia, Europe, Australia and Africa too. At most 25 web calls a run.
    Never open Instagram, @wealth or similar pages.
    Style of story: famous names, huge or odd numbers, first-ever events, luxury, comebacks, "wait, what?" facts.
 2. Check the time, not just the date. Find when the news was FIRST reported (publish time on the article, wire time stamp or official post),
    convert it to New York time and open at least two reports. An article published now about older news is old: use the earliest report.
    Search pages can be stored copies, so check the retrieval date. If the time cannot be confirmed, drop the story.
-   A new development counts only if the development itself happened in the block and is the headline of the post.
+   A follow-up to a bigger story counts when the new development itself happened in the last 24 hours and is the headline of the post.
+   If two stories are equally exciting, take the newer one. Never write "just" or "today" about something from yesterday.
    Put it in the file: `"broke_at": "2026-12-31T18:40:00-05:00"`, `"block_end": "2026-12-31T19:12:00-05:00"` and two or more `sources`.
-   The program refuses anything outside the block. Never change a time to get past it.
-   **A post goes out in every block, always (Emmanuel, Dec 31).** If no news passes, do one of these instead, never old news dressed up as new:
+   The program refuses anything more than 24 hours older than `block_end`. Never change a time to get past it.
+   **A post goes out in every block, always (Emmanuel, Dec 31).** If no news passes, do one of these instead, never old news dressed up as new.
+   Limits per day: 1 fact and 2 roundups, and the program enforces them. News comes first, then a roundup; save the fact for when a roundup would be weak.
+   Only when 2 roundups are used may a second fact fill an empty block:
    - `"kind": "fact"`: an amazing true fact in business, celebrity or tech (science and history work if people would gasp). No `broke_at`.
      Examples: how one $20 decision built a company, what a star was paid for a tiny role, an animal or machine that seems impossible.
      Two strong sources that support the headline exactly. Doubtful "scientists found" headlines fail: check the study, and do not overstate it.
    - `"kind": "roundup"`: "What just happened in the last 24 hours": 6 to 8 real stories, one slide each, from the last 24 hours. Four or more sources, plus `block_end`.
-     Good for quiet nights. Put 3 famous faces from the stories on the cover. At most one roundup a day.
-3. Vary the stories: read today's and yesterday's files in `posts/`. Not the same person, company or event within 7 days, and not the same
+     Good for quiet nights. Put 3 famous faces from the stories on the cover. At most two roundups a day, with no story repeated between them or from our own posts.
+3. Vary the stories: read today's and yesterday's files in `posts/`. Not the same person, company or event within 7 days (one real follow-up is allowed), and not the same
    category twice in a row. Pick what most people would send to a friend.
    Confirm each number, name and date with two independent sources. If they disagree, drop the story and take the next one.
    No rumours, unproven accusations, health claims or private-life claims about anyone, and no tragedy used as a thrill.
@@ -42,9 +46,20 @@ picks ONE story that broke inside that block, and posts it about 45 minutes late
    It needs at least 3 of these 5: a name or thing almost everyone knows; a shocking number or a first ever; a strong feeling
    (awe, thrill, disbelief, envy); a reason to send it to a friend; striking pictures we can legally use.
    Pick the highest scorer. If none reaches 3, use a fact or a roundup. Routine news (earnings, minor scores, policy, product updates) fails.
-   **Last check before pushing.** Reread every slide as a stranger: true, clear, exciting, fair to the people named, inside the time block,
+   **Last check before pushing.** Reread every slide as a stranger: true, clear, exciting, fair to the people named, inside the 24 hours,
    and every picture sharp and flattering. If any answer is no, fix it or change to a safer fact. Never send a doubtful claim, and never leave the block empty.
 4. Write 8 to 10 slides that make people need the next one.
+   - **The twist (Emmanuel's rule, Jan 1, 2027).** Bigger pages may post the same story first, so ours must hold something theirs does not.
+     Every carousel has one true, surprising detail that changes how the reader sees the story. Look for it in the long reports, interviews,
+     records and older articles, not in the headlines. Pick the strongest of these six:
+     `money-trail` who really got paid, or lost out; `before` what happened years earlier that makes today ironic;
+     `hidden-link` a surprising connection between two things people know; `scale` the big number turned into something you can picture;
+     `what-next` the dated thing that happens because of this; `overlooked-person` the person behind it whom nobody mentions.
+     Test it: if the detail is in the headline or first lines of the big reports you opened, it is not a twist. Find another.
+     Tease it on slide 1 or 2 with a direct question or a clear hint, and reveal it in the second half so people swipe to it.
+     It needs the same proof as any fact: two sources. If there is no true twist, choose another story. Never stretch or invent one.
+     Put it in the file: `"twist": {"type": "before", "text": "the detail in one sentence", "slide": 7, "source": "LINK"}`. The link must also be in `sources`.
+     `guide.py` refuses a carousel without it. In a roundup, the twist belongs to one of the stories.
    - Plain English first. A 12-year-old should understand every slide on the first read, without the caption.
      Name the person, the thing and the number. No riddles, metaphors or vague lines
      (bad: "Zendaya disappeared into 4 movies"; good: "Zendaya was in 4 movies this year. They made $4.9 billion").

@@ -103,10 +103,31 @@ def test_fresh_block_rule():
     now = dt.datetime.fromisoformat("2026-12-31T19:20:00-05:00")
     p = dict(sources=["a", "b"], block_end="2026-12-31T19:12:00-05:00")
     A.fresh(dict(p, broke_at="2026-12-31T18:40:00-05:00"), now)
-    for bad in (dict(p, broke_at="2026-12-31T14:00:00-05:00"), p, dict(p, broke_at="2026-12-31T18:40:00"),
+    A.fresh(dict(p, broke_at="2026-12-30T20:00:00-05:00"), now)  # 23 hours old is fine
+    for bad in (dict(p, broke_at="2026-12-30T19:00:00-05:00"), p, dict(p, broke_at="2026-12-31T18:40:00"),
                 dict(p, broke_at="2026-12-31T18:40:00-05:00", sources=["a"])):
         with pytest.raises(A.Skip): A.fresh(bad, now)
     with pytest.raises(A.Skip): A.fresh(dict(p, broke_at="2026-12-31T18:40:00-05:00"), now + dt.timedelta(hours=4))
+
+
+def test_daily_mix(tmp_path, monkeypatch):
+    monkeypatch.setattr(A, "ROOT", tmp_path); (tmp_path / "posts").mkdir(); me = tmp_path / "posts/2027-01-02-1957.json"
+    def had(*kinds):
+        for f in (tmp_path / "posts").glob("*"): f.unlink()
+        for n, k in enumerate(kinds): (tmp_path / f"posts/2027-01-02-000{n}.json").write_text(json.dumps(dict(posts=[dict(kind=k, ok=True)])))
+    def ok(kind):
+        try: A.mix(dict(kind=kind), "2027-01-02", me); return True
+        except A.Skip: return False
+    had(); assert ok("fact") and ok("roundup") and ok("news")
+    had("fact"); assert not ok("fact") and ok("roundup") and ok("news")
+    had("fact", "roundup", "roundup"); assert ok("fact") and not ok("roundup")  # never an empty block
+
+
+def test_twist():
+    import guide
+    p = json.load(open(pathlib.Path(__file__).parent.parent / "examples/zendaya.json"))["posts"][0]
+    for t in (None, dict(p["twist"], type="vibes"), dict(p["twist"], slide=1), dict(p["twist"], slide=10), dict(p["twist"], source="https://x.com")):
+        assert any("twist" in x for x in guide.problems(dict(p, twist=t)))
 
 
 def test_guide():

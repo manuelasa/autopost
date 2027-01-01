@@ -7,6 +7,21 @@ BANNED = {"fyp", "foryou", "foryoupage", "viral", "explore", "explorepage", "tre
 BAIT = re.compile(r"\b(tag|like and|comment)\b.{0,25}\b(friends?|below|to win|yes|win)\b|follow for follow|you won'?t believe", re.I)
 
 
+TWISTS = {"money-trail", "before", "hidden-link", "scale", "what-next", "overlooked-person"}
+
+
+def twist_problems(p):
+    """Every carousel needs one true detail that the big pages leave out. See step 4 of STORY_BRIEF.md."""
+    t = p.get("twist") or {}; n = t.get("slide")
+    if not isinstance(t, dict) or not t: return ["twist is missing: the true detail that big pages leave out"]
+    out = []
+    if t.get("type") not in TWISTS: out.append("twist type must be one of: " + ", ".join(sorted(TWISTS)))
+    if len(str(t.get("text", "")).split()) < 5: out.append("twist text must say the detail in a full sentence")
+    if not isinstance(n, int) or not 3 <= n < len(p["slides"]): out.append("twist slide must be a number from 3 to the slide before the follow line")
+    if t.get("source") not in p.get("sources", []): out.append("twist source must be one of the links in sources")
+    return out
+
+
 def problems(p):
     s, cap, tags, out = p["slides"], p.get("caption", "").strip(), [t.lstrip("#").lower() for t in p.get("hashtags", [])], []
     words = [len(re.findall(r"\S+", x.get("text", ""))) for x in s]
@@ -22,7 +37,7 @@ def problems(p):
     if not 3 <= len(tags) <= 5: out.append(f"{len(tags)} hashtags, needs 3 to 5")
     if len(set(tags)) < len(tags) or BANNED & set(tags): out.append("hashtags are repeated or generic")
     if BAIT.search(cap + " " + " ".join(x.get("text", "") for x in s[:-1])): out.append("engagement bait, which Instagram demotes")
-    return out
+    return out + twist_problems(p)
 
 
 GOALS = {"love", "watch", "share", "save", "engage", "repost", "follow"}
