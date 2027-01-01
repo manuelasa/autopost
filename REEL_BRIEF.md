@@ -39,7 +39,7 @@ For a carousel, run `python safety.py store posts/NAME.json` instead: it keeps t
 Reserve carousels are always `"kind": "fact"`, so they never go out of date.
 
 ## 5. Clips already found (tick off by using them; add new finds here)
-- commons:53867594 White House 2016 Medal of Freedom: Obama on Bill Gates, Tom Hanks, Ellen DeGeneres, Robert De Niro, Diana Ross, Bruce Springsteen, Robert Redford (Jordan is used)
+- commons:53867594 White House 2016 Medal of Freedom: Obama on Bill Gates, Tom Hanks, Ellen DeGeneres, Robert De Niro, Diana Ross, Bruce Springsteen, Robert Redford (Jordan and Tom Hanks are used; best still open: Kareem and the year college basketball banned the dunk, 1411 to 1457; Bill Gates and his first date line, 86 to 116; De Niro and his mobsters, 607 to 644; Springsteen "I am the President, he is the boss", 1854. Leave this event alone for a few days)
 - commons:55139027 Obama behind the scenes with Team USA basketball 2012, 1080p (some swearing early on: avoid it)
 - commons:188895168 Elon Musk at Davos, January 2026 (aliens and Mars are in the reserve; still open: AI smarter than any human, robots outnumbering people, optimism at the end)
 - commons:189379059 Elon Musk on optimism, 28 seconds, vertical 1080p

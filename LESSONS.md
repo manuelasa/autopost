@@ -1,5 +1,7 @@
 # What we have learned (keep under 40 lines; newest first)
 
+- 2027-01-01: A `fix` applies to that word everywhere in the Reel, so check it is not used twice. To add a missing word, put it in the next word's fix ("every": "An every").
+- 2027-01-01: Use a story line for a surprising fact about something the speaker mentions (the Cast Away volleyball sold for over $300,000), not for its name or date.
 - 2026-12-31: When two people matter, `shift` +0.2 to +0.35 brings the second one in. After a jump cut the program may lock on the other face, so look at every cut and give the last one its own number (-0.35 kept both Fidias and Musk in view).
 - 2026-12-31: Parts of creator videos shown inside a phone frame have their own burned-in words, which double our captions. Choose another part.
 - 2026-12-31: Open on the famous face, not on the interviewer asking the question. Cut straight to the star's first strong line.
