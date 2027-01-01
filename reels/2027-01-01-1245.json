@@ -2,26 +2,80 @@
  "date": "2027-01-01",
  "slot": "12:45",
  "clip": "commons:66465940",
- "head": ["Apple's co-founder used", "a fake name at college"],
- "cut": [[52.58, 69.55], [71.5, 92.1]],
- "story": [
-  {"t": 2.1, "text": ["Steve Jobs and Bill Gates", "never finished college"]},
-  {"t": 9.8, "text": ["Rocky Raccoon was his dog", "Clark was his wife's name"]},
-  {"t": 18.5, "text": ["He let early Apple workers", "buy his own shares cheaply"]},
-  {"t": 27.5, "text": ["Berkeley, 1986: he graduated", "and gave the speech"]}
+ "head": [
+  "Steve Wozniak used a",
+  "fake name at college"
  ],
- "gold": ["fake name", "Rocky Raccoon Clark", "great computers"],
+ "cut": [
+  [
+   52.61,
+   69.55
+  ],
+  [
+   71.5,
+   92.1
+  ]
+ ],
+ "story": [
+  {
+   "t": 2.1,
+   "text": [
+    "Steve Jobs and Bill Gates",
+    "never finished college"
+   ]
+  },
+  {
+   "t": 9.8,
+   "text": [
+    "Rocky Raccoon was his dog",
+    "Clark was his wife's name"
+   ]
+  },
+  {
+   "t": 18.5,
+   "text": [
+    "He gave early Apple workers",
+    "about $10 million of his stock"
+   ]
+  },
+  {
+   "t": 27.5,
+   "text": [
+    "Berkeley, 1986: he graduated",
+    "and gave the class speech"
+   ]
+  }
+ ],
+ "gold": [
+  "fake name",
+  "Rocky Raccoon Clark",
+  "great computers"
+ ],
  "fix": {},
  "caption": "Steve Wozniak co-founded Apple, then went back to college under a fake name. 🎓\n\nHe left UC Berkeley in the early 1970s with one year to go, and built the first Apple computers instead. When he returned in the 1980s, his name was too famous to use. So he signed up as Rocky Raccoon Clark: his dog's name plus his wife's last name.\n\nHe got his degree in electrical engineering and computer sciences in 1986. He also gave the engineering graduation speech that year.\n\nHe told this story in Perth, Australia, in August 2016.\n\nWhat would you go back and finish if nobody knew it was you?",
- "hashtags": ["SteveWozniak", "Apple", "Berkeley", "BackToSchool"],
- "labels": {"topic": "tech", "style": "hidden-story", "hook": "surprise"},
+ "hashtags": [
+  "SteveWozniak",
+  "Apple",
+  "Berkeley",
+  "BackToSchool"
+ ],
+ "labels": {
+  "topic": "tech",
+  "style": "hidden-story",
+  "hook": "surprise"
+ },
  "send_to": "a friend who never finished their degree and thinks it is too late",
- "goals": ["share", "save", "engage"],
+ "goals": [
+  "share",
+  "save",
+  "engage"
+ ],
  "why": "A famous, rich inventor went back to finish his last year just because he cared, and hid behind his dog's name to do it. It is funny first, then it gives hope to anyone with something unfinished.",
  "sources": [
   "https://alumni.berkeley.edu/california-magazine/online/woz/",
   "https://engineering.berkeley.edu/steve-wozniak-inventor-and-apple-co-founder/",
   "https://theconversation.com/interview-steve-wozniak-apple-co-founder-and-inventor-of-the-home-computer-64313",
-  "https://alumni.berkeley.edu/california-magazine/spring-2015-dropouts-and-drop-ins/silicon-valley-s-merry-prankster-put-his"
+  "https://alumni.berkeley.edu/california-magazine/spring-2015-dropouts-and-drop-ins/silicon-valley-s-merry-prankster-put-his",
+  "https://www.businessinsider.in/when-steve-jobs-refused-to-give-early-apple-employees-stock-steve-wozniak-offered-them-10-million-of-his/articleshow/41807764.cms"
  ]
 }
