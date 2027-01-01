@@ -1,0 +1,104 @@
+{
+ "date": "2027-01-01",
+ "slot": "17:33",
+ "clip": "nasa:James_Doohan_at_GSFC_1992",
+ "head": [
+  "Scotty from Star Trek",
+  "landed on D-Day"
+ ],
+ "cut": [
+  [
+   394.1,
+   399.65
+  ],
+  [
+   445.6,
+   459.35
+  ],
+  [
+   460.1,
+   467.55
+  ],
+  [
+   476.35,
+   482.7
+  ],
+  [
+   2360.1,
+   2371.6
+  ]
+ ],
+ "story": [
+  {
+   "t": 5.6,
+   "text": [
+    "A nervous sentry from",
+    "his own side shot him"
+   ]
+  },
+  {
+   "t": 12.6,
+   "text": [
+    "6 bullets hit. One struck",
+    "his silver cigarette case"
+   ]
+  },
+  {
+   "t": 19.3,
+   "text": [
+    "He lost a finger, and",
+    "Star Trek tried to hide it"
+   ]
+  },
+  {
+   "t": 26.8,
+   "text": [
+    "One stunt got him called",
+    "the craziest pilot"
+   ]
+  },
+  {
+   "t": 33.1,
+   "text": [
+    "1966: he became Scotty",
+    "and then the thanks began"
+   ]
+  }
+ ],
+ "gold": [
+  "D-Day",
+  "greatest year",
+  "became an engineer"
+ ],
+ "fix": {
+  "D": "D-Day,",
+  "Day": "",
+  "Beach": "Beach.",
+  "depot": "depot."
+ },
+ "caption": "Before he was Scotty on Star Trek, James Doohan landed on Juno Beach on D-Day. 🖖\n\nHe was a young Canadian artillery officer on June 6, 1944. That night a nervous sentry from his own side opened fire by mistake. Most accounts say six bullets hit him. One struck the silver cigarette case over his chest. He lost a finger, and mostly kept that hand out of view on the show.\n\nThen he learned to fly, and once zigzagged a plane between telegraph poles just to prove it could be done.\n\nIn 1966 he became the engineer of the Enterprise. He told this story at NASA's Goddard Space Flight Center in 1992, in front of a packed room.\n\nWhich TV character made you want to become something?",
+ "hashtags": [
+  "JamesDoohan",
+  "StarTrek",
+  "DDay",
+  "NASA"
+ ],
+ "labels": {
+  "topic": "celebrity",
+  "style": "hidden-story",
+  "hook": "surprise"
+ },
+ "send_to": "a dad or friend who grew up watching Star Trek and never knew Scotty was a war hero",
+ "goals": [
+  "share",
+  "love",
+  "save"
+ ],
+ "why": "Millions know Scotty, few know he was shot on D-Day, and he tells it himself. It ends on a warm line: real engineers thank him for their careers.",
+ "sources": [
+  "https://www.snopes.com/fact-check/james-doohan-d-day/",
+  "https://www.startrek.com/news/memorial-day-james-doohan-world-war-two",
+  "https://en.wikipedia.org/wiki/James_Doohan",
+  "https://legionmagazine.com/historian-craig-baird-talks-star-treks-james-doohan-and-juno-beach/"
+ ]
+}
