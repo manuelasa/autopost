@@ -59,6 +59,22 @@
   "metrics": {}
  },
  {
+  "what": "carousel 2027-01-01-0533",
+  "status": "sent",
+  "sent": "2027-01-01T10:34:29.471Z",
+  "link": "https://www.instagram.com/p/DhpmThyFVO5/",
+  "error": null,
+  "metrics": {}
+ },
+ {
+  "what": "carousel 2027-01-01-1021",
+  "status": "sent",
+  "sent": "2027-01-01T15:23:33.475Z",
+  "link": "https://www.instagram.com/p/DhqHYcCkVK-/",
+  "error": null,
+  "metrics": {}
+ },
+ {
   "what": "reel 2026-12-31-0757",
   "status": "sent",
   "sent": "2026-12-31T12:57:56.351Z",
@@ -132,9 +148,17 @@
  },
  {
   "what": "reel 2027-01-01-0309",
-  "status": "scheduled",
-  "sent": null,
-  "link": null,
+  "status": "sent",
+  "sent": "2027-01-01T08:10:03.429Z",
+  "link": "https://www.instagram.com/reel/DhpVsU3tp3V/",
+  "error": null,
+  "metrics": {}
+ },
+ {
+  "what": "reel 2027-01-01-0757",
+  "status": "sent",
+  "sent": "2027-01-01T12:59:56.911Z",
+  "link": "https://www.instagram.com/reel/Dhp2vI5B_o7/",
   "error": null,
   "metrics": {}
  }
