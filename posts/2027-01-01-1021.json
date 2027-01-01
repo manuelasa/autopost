@@ -11,19 +11,16 @@
       "person": "Sylvester Stallone",
       "with": "20311484",
       "mood": "gold",
-      "face": 0.27,
       "panels": [
        {
-        "person": "Sylvester Stallone",
-        "with": "22893570",
-        "mood": "red",
-        "face": 0.25
+        "thing": "World Series Boxing Ring",
+        "backup": "Boxing ring at the 2012 Summer Olympics",
+        "mood": "red"
        },
        {
-        "person": "Sylvester Stallone",
-        "with": "22893580",
-        "mood": "fire",
-        "face": 0.24
+        "thing": "Rocky Steps 2025-03",
+        "backup": "Philadelphia Museum of Art",
+        "mood": "fire"
        }
       ]
      }
@@ -39,8 +36,8 @@
     {
      "text": "Then he saw Muhammad Ali fight Chuck Wepner, a 40 to 1 underdog",
      "photo": {
-      "thing": "World Series Boxing Ring",
-      "backup": "Boxing ring at the 2012 Summer Olympics",
+      "person": "Muhammad Ali NYWTS",
+      "with": "1306798",
       "mood": "red"
      }
     },
@@ -86,9 +83,16 @@
     {
      "text": "Stallone bought Butkus back. Then he put him in the movie",
      "photo": {
-      "thing": "Brindle bullmastiff female",
-      "backup": "Bullmastiff puppy fawn portrait",
-      "mood": "fire"
+      "person": "Sylvester Stallone",
+      "with": "22893580",
+      "mood": "fire",
+      "insets": [
+       {
+        "thing": "Bullmastiff Lotte",
+        "backup": "Brindle bullmastiff female",
+        "mood": "gold"
+       }
+      ]
      }
     },
     {
@@ -100,7 +104,7 @@
      }
     }
    ],
-   "caption": "Sylvester Stallone had $106 in the bank when he wrote the first draft of Rocky in about 3 days. 🥊\n\nThe idea came from watching Chuck Wepner, a 40 to 1 underdog, fight Muhammad Ali in 1975. The studio wanted a famous star. Stallone said no: he had to play Rocky.\n\nThe movie cost about $1 million, made $225 million and won 3 Oscars, including Best Picture.\n\nHe says he sold his dog Butkus because he couldn't afford to feed him, then bought him back. His stories differ on the price. Butkus is in the first two Rocky movies.\n\n(The dogs in these photos are the same breed, not Butkus.)\n\nWould you have taken the money or the role?",
+   "caption": "Sylvester Stallone had $106 in the bank when he wrote the first draft of Rocky in about 3 days. 🥊\n\nThe idea came from watching Chuck Wepner, a 40 to 1 underdog, fight Muhammad Ali in 1975. The studio wanted a famous star. Stallone said no: he had to play Rocky.\n\nThe movie cost about $1 million, made $225 million and won 3 Oscars, including Best Picture.\n\nHe says he sold his dog Butkus because he couldn't afford to feed him, then bought him back. His stories differ on the price. Butkus is in the first two Rocky movies.\n\n(The dog in these photos is the same breed, not Butkus.)\n\nWould you have taken the money or the role?",
    "hashtags": [
     "SylvesterStallone",
     "Rocky",
