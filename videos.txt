@@ -1,57 +1,10 @@
-deepcat:"Videos of Barack Obama" Obama
-deepcat:"Videos of Elon Musk"
-deepcat:"Videos of Bill Gates"
-deepcat:"Videos of Steve Jobs"
-deepcat:"Videos of Donald Trump" 2026
-deepcat:"Videos of John F. Kennedy"
-deepcat:"Videos of Ronald Reagan" joke
-deepcat:"Videos of Muhammad Ali"
-deepcat:"Videos of Mark Zuckerberg"
-deepcat:"Videos of Jeff Bezos"
-deepcat:"Videos of Michelle Obama"
-intitle:interview deepcat:"Videos of actors"
-intitle:interview billionaire
-intitle:interview actor
-intitle:Oscar interview
-World Economic Forum AI
-Presidential Medal of Freedom
-White House Champions NBA
-White House NBA champions
-White House Correspondents Dinner
-Kennedy moon
-Apollo 11
-Apollo 13
-Voice of America interview actor
-Obama interview YouTube
-Obama comedy
-Obama Mean Tweets
-Lin-Manuel Miranda
-Stephen Curry
-LeBron James White House
-Kobe Bryant
-Kim Kardashian
-Leonardo DiCaprio
-Beyonce
-Stevie Wonder
-Tom Hanks
-Jensen Huang
-Sam Altman
-Satya Nadella
-artificial intelligence CEO
-Tim Cook
-Neil Armstrong
-Buzz Aldrin
-Walt Disney
-Marilyn Monroe
-Charlie Chaplin
-Elvis Presley
-Albert Einstein
-Shark Tank
-Will Smith
-Star Trek NASA
-Interstellar
-Space Jam
-Matt Damon Martian
-Chris Hemsworth
-Tom Cruise
-Ryan Gosling
+intitle:"Human connection is still important to people Sam Altman"
+deepcat:"Videos of Sam Altman"
+Garry Kasparov interview
+deepcat:"Videos of Jensen Huang"
+Steve Wozniak interview
+Arnold Schwarzenegger speech
+Dwayne Johnson
+Oprah Winfrey
+Morgan Freeman
+Magnus Carlsen interview
