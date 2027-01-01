@@ -3,7 +3,7 @@
 On the 1st and 16th of every month. Purpose: decide whether the format works, instead of just posting more.
 
 ## Rules
-1. Run `python3 check.py`. Its limits were fixed before any results. Never change them to get a nicer verdict; only Emmanuel can change them.
+1. Run `python3 check.py`. Its limits were fixed before any results. Never change them to get a nicer verdict; only Emmanuel can change them. He relaxed them once on Jan 1, 2027, before any results, because he expects 2027 to be a hard year to grow: 5,000 reach counts as a hit, 500 is the floor, and the usual post must grow 15% between checks.
 2. Be very realistic. Lead with the bad news. Never call reach "growth" if followers are flat, never call one lucky post a trend, and never say 100,000 is on track unless the pace line says so.
 3. Look at the 3 best and 3 worst posts and say in plain words what differed. That is a guess, so call it a guess.
 4. Act on the verdict of each format:

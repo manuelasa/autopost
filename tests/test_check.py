@@ -5,9 +5,9 @@ import check as C, learn as L
 def test_verdicts():
     v = lambda new, old=[], age=40: C.verdict(new, old, age)[0]
     assert v([50] * 19) == "TOO EARLY"
-    assert v([50] * 30, age=16) == "WATCH" and v([50] * 30) == "CHANGE"
-    assert v([50] * 30 + [10_000] * 2) == "KEEP" and v([50] * 30 + [10_000] * 3) == "DO MORE"
-    assert v([100] * 15 + [2000], [100] * 15) == "FIX" and v([130] * 15 + [2000], [100] * 15) == "KEEP"
+    assert v([50] * 30, age=16) == "WATCH" and v([50] * 30) == "CHANGE" and v([50] * 30 + [499]) == "CHANGE"
+    assert v([50] * 30 + [5_000] * 2) == "KEEP" and v([50] * 30 + [5_000] * 3) == "DO MORE"
+    assert v([110] * 15 + [600], [100] * 15) == "FIX" and v([120] * 15 + [600], [100] * 15) == "KEEP"
 
 def test_report_never_invents_followers():
     day = dt.date(2027, 2, 1); rows = [dict(what=f"carousel x{i}", sent="2027-01-25T10:00:00Z", at48={"Reach": 40}, error=None) for i in range(25)]
