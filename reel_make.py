@@ -141,7 +141,9 @@ def foot(p):
 
 def render(p, out):
     out.mkdir(parents=True, exist_ok=True); s = fetch(p["clip"]); sw, sh = s["w"], s["h"]
-    bx, by, cw_, ch_ = content_box(s["file"], sw, sh, p["cut"]); full = sw, sh; sw, sh = cw_, ch_
+    bx, by, cw_, ch_ = p.get("box") or content_box(s["file"], sw, sh, p["cut"]); full = sw, sh  # "box": [x, y, width, height] keeps only the footage inside a designed frame
+    if bx < 0 or by < 0 or bx + cw_ > sw or by + ch_ > sh: raise A.Skip("box is outside the picture")
+   ; sw, sh = cw_, ch_
     if sh < 460: raise A.Skip(f"clip is only {sw}x{sh}, needs 480 lines or more")
     rows = [w for r in words(p["clip"]) for w in r["w"]]; caps = groups(spoken(p, rows)); gold = {x.lower() for x in p.get("gold", [])}
     if len(caps) < 4: raise A.Skip("almost nobody speaks in these cuts")

@@ -2,24 +2,81 @@
  "date": "2027-01-01",
  "slot": "07:57",
  "clip": "commons:149704615",
- "head": ["Sam Altman: AI was", "supposed to kill chess"],
- "cut": [[7.46, 22.3], [23.85, 34.98]],
- "story": [
-  {"t": 3.8, "text": ["1997: IBM's computer read", "200 million positions a second"]},
-  {"t": 9.4, "text": ["Kasparov had beaten it", "4 to 2 the year before"]},
-  {"t": 15.0, "text": ["Chess.com alone now has", "250 million members"]},
-  {"t": 20.0, "text": ["Davos, January 2024:", "ChatGPT was 1 year old"]}
+ "head": [
+  "Sam Altman: AI was",
+  "supposed to kill chess"
  ],
- "gold": ["end of chess", "more popular", "humans do"],
- "fix": {"gonna": "going to"},
- "caption": "Sam Altman says everyone got one thing wrong about AI, and chess proved it. ♟️\n\nIn May 1997, IBM's Deep Blue beat world champion Garry Kasparov 3.5 to 2.5 in New York. It could look at 200 million positions every second. People said nobody would care about chess again.\n\nThe opposite happened. Chess.com passed 100 million members in December 2022, and announced 250 million in 2026.\n\nThe OpenAI boss told this story at Davos in January 2024, when half the world was asking if AI would take their job. His point: we do not watch for perfect moves. We watch for people.\n\nWhat is one thing you would never want a machine to do for you?",
- "hashtags": ["SamAltman", "OpenAI", "Chess", "GarryKasparov"],
- "goals": ["share", "save", "engage"],
+ "cut": [
+  [
+   7.46,
+   22.3
+  ],
+  [
+   23.85,
+   34.98
+  ]
+ ],
+ "story": [
+  {
+   "t": 3.8,
+   "text": [
+    "1997: IBM's computer read",
+    "200 million positions a second"
+   ]
+  },
+  {
+   "t": 9.4,
+   "text": [
+    "Kasparov had beaten it",
+    "4 to 2 the year before"
+   ]
+  },
+  {
+   "t": 15.0,
+   "text": [
+    "Chess.com alone now has",
+    "250 million members"
+   ]
+  },
+  {
+   "t": 20.0,
+   "text": [
+    "Davos, January 2024:",
+    "ChatGPT was 1 year old"
+   ]
+  }
+ ],
+ "gold": [
+  "end of chess",
+  "more popular",
+  "humans do"
+ ],
+ "fix": {
+  "gonna": "going to"
+ },
+ "caption": "Sam Altman says everyone got one thing wrong about AI, and chess proved it. ♟️\n\nIn May 1997, IBM's Deep Blue beat world champion Garry Kasparov 3.5 to 2.5 in New York. It could look at 200 million positions every second. People said nobody would care about chess again.\n\nThe opposite happened. Chess.com passed 100 million members in December 2022, and had 250 million by February 2026.\n\nThe OpenAI boss told this story at Davos in January 2024, when many people were asking if AI would take their job. His point: we do not watch for perfect moves. We watch for people.\n\nWhat is one thing you would never want a machine to do for you?",
+ "hashtags": [
+  "SamAltman",
+  "OpenAI",
+  "Chess",
+  "GarryKasparov"
+ ],
+ "goals": [
+  "share",
+  "save",
+  "engage"
+ ],
  "why": "The man behind ChatGPT gives a hopeful, surprising answer to the worry everyone has, with real numbers that back him up. People will send it to a friend who fears AI or loves chess.",
  "sources": [
   "https://telanganatoday.com/ai-wont-replace-human-care-for-each-other-altman",
   "https://ibm.com/history/deep-blue",
   "https://www.chess.com/news/view/chesscom-reaches-250-million-members",
-  "https://openai.com/index/chatgpt/"
+  "https://www.history.com/this-day-in-history/november-30/chatgpt-released-openai"
+ ],
+ "box": [
+  252,
+  408,
+  700,
+  900
  ]
 }
