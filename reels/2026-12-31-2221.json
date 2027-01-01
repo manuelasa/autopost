@@ -21,6 +21,10 @@
   ],
   [
    856.6,
+   867.4
+  ],
+  [
+   868.0,
    871.4
   ]
  ],
@@ -47,21 +51,21 @@
    ]
   },
   {
-   "t": 19.8,
-   "text": [
-    "So he moved to San Francisco",
-    "and slept outside Twitter"
-   ]
-  },
-  {
    "t": 24.4,
    "text": [
-    "A bag thief took his laptop",
-    "and passport. He stayed"
+    "He moved to Twitter's sidewalk",
+    "A thief even took his bag"
    ]
   },
   {
-   "t": 33.0,
+   "t": 29.4,
+   "text": [
+    "Then his phone lit up:",
+    "come now"
+   ]
+  },
+  {
+   "t": 33.6,
    "text": [
     "Today Fidias sits in",
     "the European Parliament"
@@ -100,6 +104,7 @@
   0.2,
   0,
   0,
+  0.35,
   0.35
  ]
 }
