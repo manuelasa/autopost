@@ -51,7 +51,9 @@
   "Rocky Raccoon Clark",
   "great computers"
  ],
- "fix": {},
+ "fix": {
+  "-": ""
+ },
  "caption": "Steve Wozniak co-founded Apple, then went back to college under a fake name. 🎓\n\nHe left UC Berkeley in the early 1970s with one year to go, and built the first Apple computers instead. When he returned in the 1980s, his name was too famous to use. So he signed up as Rocky Raccoon Clark: his dog's name plus his wife's last name.\n\nHe got his degree in electrical engineering and computer sciences in 1986. He also gave the engineering graduation speech that year.\n\nHe told this story in Perth, Australia, in August 2016.\n\nWhat would you go back and finish if nobody knew it was you?",
  "hashtags": [
   "SteveWozniak",
@@ -77,5 +79,6 @@
   "https://theconversation.com/interview-steve-wozniak-apple-co-founder-and-inventor-of-the-home-computer-64313",
   "https://alumni.berkeley.edu/california-magazine/spring-2015-dropouts-and-drop-ins/silicon-valley-s-merry-prankster-put-his",
   "https://www.businessinsider.in/when-steve-jobs-refused-to-give-early-apple-employees-stock-steve-wozniak-offered-them-10-million-of-his/articleshow/41807764.cms"
- ]
+ ],
+ "ok": true
 }
