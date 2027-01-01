@@ -1,0 +1,27 @@
+{
+ "date": "2027-01-20",
+ "slot": "12:45",
+ "clip": "commons:54439646",
+ "head": ["The voice of Darth Vader", "barely spoke for 8 years"],
+ "cut": [[109.35, 115.4], [135.6, 150.1], [326.3, 341.7], [348.8, 365.6]],
+ "story": [
+  {"t": 4.0, "text": ["James Earl Jones had a", "stutter from age 6 to 14"]},
+  {"t": 14.0, "text": ["A teacher had him read aloud", "his own poem about a grapefruit"]},
+  {"t": 25.0, "text": ["He became Darth Vader's", "voice in Star Wars, 1977"]},
+  {"t": 38.0, "text": ["Here he is 78, doing", "Shakespeare at the White House"]}
+ ],
+ "gold": ["Rude am I", "tell my story", "witchcraft"],
+ "fix": {"made": "bade"},
+ "caption": "James Earl Jones, the voice of Darth Vader, barely spoke for 8 years as a child. 🎭\n\nHe had a stutter, and from about age 6 to 14 he was almost mute. Then his high school teacher, Donald Crouch, found out that he wrote poems. He had him read one aloud in class, an ode to a grapefruit, and the words came out.\n\nHe went on to voice Darth Vader in Star Wars in 1977.\n\nThis is the White House on May 12, 2009. He is 78, and the line he speaks from Shakespeare's Othello begins: \"Rude am I in my speech.\" He died in September 2024, aged 93.\n\nWho was the teacher who changed your life?",
+ "hashtags": ["JamesEarlJones", "DarthVader", "Stuttering", "Shakespeare"],
+ "labels": {"topic": "celebrity", "style": "underdog", "hook": "surprise"},
+ "send_to": "a friend who is scared of speaking in front of a room",
+ "goals": ["share", "save", "love"],
+ "why": "One of the most famous voices ever belonged to a boy who could hardly speak. Hearing that voice say 'Rude am I in my speech' gives goosebumps once you know the story.",
+ "sources": [
+  "https://stutteringhelp.org/node/2083",
+  "https://alumni.umich.edu/?p=164731",
+  "https://www.ajc.com/pulse/did-james-earl-jones-have-a-stutter-story-behind-decade-of-silence/6GMU4GS5YZDF5ME2FJWXLXY2JE",
+  "https://obamawhitehouse.archives.gov/video/James-Earl-Jones-Othello-at-the-White-House?tid=106"
+ ]
+}
