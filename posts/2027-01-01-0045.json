@@ -40,17 +40,19 @@
      "text": "On the couch. She said she was watching at home, just like everyone else",
      "photo": {
       "person": "Taylor Swift",
-      "with": "117451555",
-      "mood": "violet"
+      "with": "77537588",
+      "same": true,
+      "mood": "violet",
+      "face": 0.22
      }
     },
     {
      "text": "We're going to be ringing in 2027 with high hopes and good vibes",
      "photo": {
       "person": "Taylor Swift",
-      "with": "135862789",
-      "mood": "ice",
-      "face": 0.2
+      "with": "117451555",
+      "mood": "red",
+      "face": 0.3
      },
      "by": "Taylor Swift"
     },
@@ -92,12 +94,11 @@
      }
     },
     {
-     "text": "Her song made the shortlist. We find out on January 21",
+     "text": "Her song is on the shortlist. Nominations come out January 21",
      "photo": {
-      "person": "Taylor Swift",
-      "with": "137560490",
-      "mood": "fire",
-      "face": 0.2
+      "thing": "View from behind Hollywood Sign overlooking LA",
+      "backup": "Hollywood Sign from behind",
+      "mood": "gold"
      }
     },
     {
@@ -109,7 +110,7 @@
      }
     }
    ],
-   "caption": "Taylor Swift surprised fans on New Year's Eve, about 30 minutes before midnight. 🎆\n\nShe wasn't in Times Square. She popped up in a recorded video on New Year's Rockin' Eve and said she was watching from the couch, just like everyone at home.\n\nHer 2026: she married Travis Kelce at Madison Square Garden in July, and got 5 Grammy nominations.\n\nNext up: the Oscars. Her Toy Story 5 song, \"I Knew It, I Knew You\", is on the shortlist. Nominations come out January 21, and it would be her first.\n\n(Photos are from earlier events.)\n\nWill she finally win an Oscar?",
+   "caption": "Taylor Swift surprised fans on New Year's Eve, about 30 minutes before midnight. 🎆\n\nShe wasn't in Times Square. She popped up in a recorded video on New Year's Rockin' Eve and said she was watching from the couch, just like everyone at home.\n\nHer 2026: she married Travis Kelce at Madison Square Garden in July, and got 5 Grammy nominations.\n\nNext up: the Oscars. Her Toy Story 5 song, \"I Knew It, I Knew You\", is on the shortlist. Nominations come out January 21, and it would be her first.\n\n(Photos are from earlier events.)\n\nWill she win her first Oscar?",
    "hashtags": [
     "TaylorSwift",
     "TravisKelce",
