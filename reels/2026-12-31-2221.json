@@ -2,20 +2,104 @@
  "date": "2026-12-31",
  "slot": "22:21",
  "clip": "commons:188897587",
- "head": ["He slept on the street", "to hug Elon Musk"],
- "cut": [[749.3, 757.35], [47.2, 53.75], [417.75, 424.5], [856.55, 871.4]],
- "story": [
-  {"t": 3.6, "text": ["January 2023, San Francisco", "His name is Fidias"]},
-  {"t": 8.1, "text": ["3 months earlier he was", "a stranger from Cyprus"]},
-  {"t": 14.6, "text": ["Then he moved to the street", "outside Twitter"]},
-  {"t": 21.4, "text": ["Musk finally said yes", "with one condition"]},
-  {"t": 29.0, "text": ["2024: voters sent Fidias", "to the European Parliament"]}
+ "head": [
+  "He slept on the street",
+  "to hug Elon Musk"
  ],
- "gold": ["3 months", "0%", "good hug", "we did it"],
- "fix": {"hack": "hug"},
- "caption": "Fidias slept on the street for weeks to get one hug from Elon Musk. He was told his chance was 0%. 🤯\n\nPreview text while the facts are being checked. This is a preview only and it is not going out like this at all.\n\nWould you have kept going?",
- "hashtags": ["Fidias", "ElonMusk", "NeverGiveUp"],
- "why": "A funny, unbelievable true story about not giving up, with the most famous businessman alive in the first second and the hug as the payoff.",
- "goals": ["share", "watch", "love"],
- "sources": ["https://commons.wikimedia.org/?curid=188897587", "https://en.wikipedia.org/wiki/Fidias_Panayiotou"]
+ "cut": [
+  [
+   749.3,
+   757.35
+  ],
+  [
+   47.2,
+   53.75
+  ],
+  [
+   124.15,
+   133.85
+  ],
+  [
+   856.6,
+   871.4
+  ]
+ ],
+ "story": [
+  {
+   "t": 3.6,
+   "text": [
+    "January 21, 2023",
+    "His name is Fidias"
+   ]
+  },
+  {
+   "t": 8.1,
+   "text": [
+    "3 months earlier, a YouTuber",
+    "from Cyprus had a wild plan"
+   ]
+  },
+  {
+   "t": 14.6,
+   "text": [
+    "Day after day passed",
+    "outside SpaceX in Texas"
+   ]
+  },
+  {
+   "t": 19.8,
+   "text": [
+    "So he moved to San Francisco",
+    "and slept outside Twitter"
+   ]
+  },
+  {
+   "t": 24.4,
+   "text": [
+    "A bag thief took his laptop",
+    "and passport. He stayed"
+   ]
+  },
+  {
+   "t": 33.0,
+   "text": [
+    "Today Fidias sits in",
+    "the European Parliament"
+   ]
+  }
+ ],
+ "gold": [
+  "three months",
+  "five percent",
+  "good hug",
+  "we did it"
+ ],
+ "fix": {
+  "hack": "hug"
+ },
+ "caption": "Fidias slept on the street to get one hug from Elon Musk. A local gave him a 5% chance, maybe less. 🤯\n\nThe YouTuber from Cyprus started in October 2022 outside SpaceX in Texas, posting a video every day. Then he moved to the sidewalk outside Twitter in San Francisco. He says a thief took his bag there, with his laptop, his passport and about $5,000. A stranger later offered him a spare bedroom.\n\nOn January 21, 2023, Musk finally said yes, and asked if he was \"super good at hugging\".\n\nThe story did not end there. In June 2024 Fidias was elected to the European Parliament with 19.4% of the vote in Cyprus.\n\nOn which day would you have gone home?",
+ "hashtags": [
+  "Fidias",
+  "ElonMusk",
+  "SpaceX",
+  "Cyprus"
+ ],
+ "why": "A funny true story about not giving up, with Elon Musk beside him at the start and the hug as the payoff. People will send it to the friend who never quits.",
+ "goals": [
+  "share",
+  "watch",
+  "love"
+ ],
+ "sources": [
+  "https://commons.wikimedia.org/?curid=188897587",
+  "https://en.wikipedia.org/wiki/Fidias_Panayiotou",
+  "https://greekreporter.com/2023/01/23/elon-musk-hugs-fan-from-cyprus/",
+  "https://abcnews.go.com/International/wireStory/candidates-won-seats-european-parliament-week-expect-111008178"
+ ],
+ "shift": [
+  0.2,
+  0,
+  0,
+  0.35
+ ]
 }
