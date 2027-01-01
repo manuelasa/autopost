@@ -62,9 +62,7 @@
   "Montgomery Scott",
   "became an engineer"
  ],
- "fix": {
-  "grandfather": "grandfather."
- },
+ "fix": {},
  "caption": "James Doohan did 7 or 8 accents for Star Trek, then picked Scotty's himself. 🖖\n\nGene Roddenberry asked him which one he liked. Doohan said an engineer had better be a Scotsman, and named him Montgomery Scott after his mother's father.\n\nFew fans knew what he had lived through. On June 6, 1944, he landed on Juno Beach as a young Canadian artillery officer. That night a nervous sentry from his own side shot him by mistake. Most accounts say six bullets hit him, and one struck his silver cigarette case. He lost a finger, and mostly kept that hand out of view on the show.\n\nHe told this story at NASA's Goddard Space Flight Center in 1992. Real engineers kept telling him he was the reason they chose the job.\n\nWhich TV character made you want to become something?",
  "hashtags": [
   "JamesDoohan",
@@ -92,7 +90,7 @@
  ],
  "shift": [
   0,
-  0.14,
+  0.05,
   0
  ]
 }
