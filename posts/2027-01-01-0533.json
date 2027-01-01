@@ -1,0 +1,127 @@
+{
+ "date": "2027-01-01",
+ "posts": [
+  {
+   "slot": "05:33",
+   "kind": "news",
+   "broke_at": "2027-01-01T00:00:00-05:00",
+   "block_end": "2027-01-01T04:48:00-05:00",
+   "slides": [
+    {
+     "text": "Dracula and Frankenstein are now free. Anyone can use the 1931 movies",
+     "photo": {
+      "person": "Boris Karloff",
+      "with": "163189000",
+      "mood": "gold",
+      "face": 0.3,
+      "panels": [
+       {
+        "thing": "Corvin Castle - Hunedoara, Romania - Travel photography",
+        "backup": "Corvin Castle",
+        "mood": "red"
+       },
+       {
+        "thing": "High Quality Lightning Strike",
+        "backup": "Cloud to Ground Lightning",
+        "mood": "violet"
+       }
+      ]
+     }
+    },
+    {
+     "text": "At midnight, their US copyright ended. So what can you do now?",
+     "photo": {
+      "thing": "Cloud to Ground Lightning",
+      "backup": "Lightning in Yerevan",
+      "mood": "ice"
+     }
+    },
+    {
+     "text": "Show them, copy them, remix them or sell them. No permission, no fee",
+     "photo": {
+      "thing": "Los Angeles Theatre chandeliers",
+      "backup": "Los Angeles Theatre lobby",
+      "mood": "gold"
+     }
+    },
+    {
+     "text": "Both movies are from 1931. Guess what Dracula's star was paid?",
+     "photo": {
+      "thing": "Castelul Bran din distanta",
+      "backup": "Castelul Bran",
+      "mood": "violet"
+     }
+    },
+    {
+     "text": "Just $3,500. Bela Lugosi got $500 a week for 7 weeks",
+     "photo": {
+      "thing": "Polynesian flying fox (Pteropus tonganus) in flight Taveuni",
+      "backup": "Flying fox in flight",
+      "mood": "red"
+     }
+    },
+    {
+     "text": "Frankenstein's opening credits hid who played the monster. Can you guess who?",
+     "photo": {
+      "person": "Boris Karloff",
+      "with": "163189055",
+      "mood": "teal",
+      "face": 0.27,
+      "hidden": true
+     }
+    },
+    {
+     "text": "Boris Karloff. The studio didn't even invite him to the premiere",
+     "photo": {
+      "person": "Boris Karloff",
+      "same": true,
+      "mood": "teal",
+      "face": 0.27
+     }
+    },
+    {
+     "text": "But one famous monster movie is still off limits. Can you name it?",
+     "photo": {
+      "thing": "Recessed window with seats and steps in the Diet Hall",
+      "backup": "Corvin Castle",
+      "mood": "ice"
+     }
+    },
+    {
+     "text": "Bride of Frankenstein. It stays protected in the US until 2031",
+     "photo": {
+      "thing": "Tesla coil long exposure",
+      "backup": "Spark Gap Tesla Coil Arcs"
+     }
+    },
+    {
+     "text": "x",
+     "photo": {
+      "thing": "Corvin Castle - Hunedoara, Romania - Travel photography",
+      "backup": "Corvin Castle",
+      "mood": "red"
+     }
+    }
+   ],
+   "caption": "The 1931 Dracula and Frankenstein movies just became free for everyone in the US. 🧛⚡\n\nTheir copyright ended at midnight on January 1, 2027. Anyone in the US can now show, copy, remix or sell the original films.\n\nBela Lugosi was paid just $3,500 to play Dracula. Boris Karloff played Frankenstein's monster, but the opening credits hid his name and he wasn't invited to the premiere.\n\nCareful: later movies like Bride of Frankenstein are still protected, and other countries have their own rules.\n\n(The castles and the bat are just for the mood.)\n\nWho is scarier, Dracula or Frankenstein's monster?",
+   "hashtags": [
+    "Dracula",
+    "Frankenstein",
+    "BorisKarloff",
+    "BelaLugosi",
+    "PublicDomain"
+   ],
+   "why": "Send and comment: everyone knows these two monsters, and 'you can now use them for free' is a wait-what fact to send to a movie or horror fan. The Dracula or Frankenstein question is easy to answer.",
+   "sources": [
+    "https://news.sulat.com/2027/01/01/public-domain-day-2027/",
+    "https://criticalblast.com/articles/2027/01/01/monsters-are-loose-hollywoods-horror-icons-enter-public-domain-2027",
+    "https://cspd.law.duke.edu/publicdomainday/2027",
+    "https://copyrightlately.com/public-domain-2027/",
+    "https://www.smithsonianmag.com/arts-culture/happy-public-domain-day-starting-in-2027-you-will-be-free-to-summon-boris-karloffs-frankenstein-and-bela-lugosis-dracula-from-the-grave-180990117/",
+    "https://en.wikipedia.org/wiki/Dracula_(1931_English-language_film)",
+    "https://www.tcm.com/articles/18617/frankenstein-1931",
+    "https://www.tvinsider.com/1342352/8-things-about-bela-lugosi-boris-karloff-fued-lives/"
+   ]
+  }
+ ]
+}
