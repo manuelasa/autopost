@@ -36,8 +36,8 @@
     {
      "text": "Then he saw Muhammad Ali fight Chuck Wepner, a 40 to 1 underdog",
      "photo": {
-      "person": "Muhammad Ali NYWTS",
-      "with": "1306798",
+      "thing": "Muhammad Ali NYWTS",
+      "backup": "World Series Boxing Ring",
       "mood": "red"
      }
     },
