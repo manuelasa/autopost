@@ -1,5 +1,7 @@
 # What we have learned (keep under 40 lines; newest first)
 
+- 2026-12-31: When two people matter, `shift` +0.2 to +0.35 brings the second one in. After a jump cut the program may lock on the other face, so look at every cut and give the last one its own number (-0.35 kept both Fidias and Musk in view).
+- 2026-12-31: Parts of creator videos shown inside a phone frame have their own burned-in words, which double our captions. Choose another part.
 - 2026-12-31: Open on the famous face, not on the interviewer asking the question. Cut straight to the star's first strong line.
 - 2026-12-31: Press interviews have a film title sign beside the star. If letters show at the edge, `shift` 0.1 hides them.
 - 2026-12-31: If a cut ends without a full stop, the next speaker's words join the same caption. Add one with `fix`, for example "double": "double.".

@@ -53,6 +53,7 @@ Reserve carousels are always `"kind": "fact"`, so they never go out of date.
 - commons:154051698 Jensen Huang on India (transcript ready; dry, only if nothing better)
 - nasa:James_Doohan_at_GSFC_1992 transcript ready: how he picked Scotty's accent (1302 to 1380), fans who became engineers because of him (2365)
 - commons:204258996 Nvidia CEO in the Senate, December 2026: avoid the personal affair questions, that is private life
-- commons:188897587 and commons:189379671 Fidias (creator who hugged celebrities; his own channel, free licence)
+- commons:188897587 Fidias hugs Elon Musk, 4K: the meeting, the 5 percent chance and the hug are used. Fidias is now a serving member of the European Parliament and party leader, so state that as a plain fact, never praise his politics, and do not use him again soon
+- commons:189379671 Fidias hugs 100 celebrities (his own channel, free licence; same caution)
 - commons:54439646 James Earl Jones performs Shakespeare at the White House
 - NASA: Apollo 11 and Apollo 13 crews and mission control, James Doohan (Scotty) at NASA 1992, Eddie Vedder calls the space station
