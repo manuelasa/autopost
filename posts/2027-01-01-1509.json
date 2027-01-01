@@ -1,0 +1,136 @@
+{
+ "date": "2027-01-01",
+ "posts": [
+  {
+   "slot": "15:09",
+   "kind": "fact",
+   "block_end": "2027-01-01T14:24:00-05:00",
+   "labels": {
+    "topic": "business",
+    "style": "rivalry",
+    "hook": "money"
+   },
+   "send_to": "a friend who still remembers Friday nights at Blockbuster",
+   "why": "share and comment: almost everyone remembers Blockbuster, and the price it refused is hard to believe",
+   "slides": [
+    {
+     "text": "Blockbuster could have bought Netflix for $50 million. It said no",
+     "photo": {
+      "person": "Reed Hastings",
+      "with": "66644614",
+      "mood": "red",
+      "panels": [
+       {
+        "thing": "Blockbuster Video",
+        "with": "101264286",
+        "backup": "Blockbuster store",
+        "mood": "ice"
+       },
+       {
+        "thing": "Blockbuster Video",
+        "with": "74569468",
+        "backup": "Blockbuster store",
+        "mood": "fire"
+       }
+      ]
+     }
+    },
+    {
+     "text": "It was 2000. Netflix mailed DVDs to people and was losing millions",
+     "photo": {
+      "person": "Marc Randolph",
+      "with": "58196341",
+      "mood": "ice"
+     }
+    },
+    {
+     "text": "Blockbuster was the giant, with about 9,000 stores. So Netflix asked for help",
+     "photo": {
+      "thing": "Blockbuster Video",
+      "with": "88257776",
+      "backup": "Blockbuster store",
+      "mood": "fire"
+     }
+    },
+    {
+     "text": "The offer: buy us for $50 million. How did Blockbuster's boss react?",
+     "photo": {
+      "person": "Reed Hastings",
+      "with": "66644307",
+      "mood": "gold"
+     }
+    },
+    {
+     "text": "John Antioco was struggling not to laugh",
+     "photo": {
+      "person": "Marc Randolph",
+      "with": "58196334",
+      "mood": "violet"
+     },
+     "by": "Marc Randolph, Netflix co-founder"
+    },
+    {
+     "text": "The answer was no. 10 years later, Blockbuster filed for bankruptcy",
+     "photo": {
+      "thing": "Blockbuster Video",
+      "with": "90670933",
+      "backup": "Blockbuster store",
+      "mood": "red"
+     }
+    },
+    {
+     "text": "Netflix kept going on its own. Guess what it's worth today?",
+     "photo": {
+      "person": "Reed Hastings",
+      "with": "66643699",
+      "mood": "teal"
+     }
+    },
+    {
+     "text": "About $255 billion. That's over 5,000 times the price Blockbuster refused",
+     "photo": {
+      "thing": "Netflix headquarters",
+      "with": "15857647",
+      "backup": "Los Gatos",
+      "mood": "gold"
+     }
+    },
+    {
+     "text": "Only one Blockbuster is left in the world. It's in Bend, Oregon",
+     "photo": {
+      "thing": "Blockbuster Video",
+      "with": "74856584",
+      "backup": "Blockbuster store",
+      "mood": "fire"
+     }
+    },
+    {
+     "text": "x",
+     "photo": {
+      "thing": "Blockbuster Video",
+      "with": "74856583",
+      "backup": "Blockbuster store",
+      "mood": "gold"
+     }
+    }
+   ],
+   "caption": "Blockbuster had the chance to buy Netflix for $50 million. It said no. 📼\n\nIn 2000, Netflix was a small company that mailed DVDs and was losing millions. Founders Reed Hastings and Marc Randolph offered to sell it to Blockbuster, which had about 9,000 stores. Randolph says Blockbuster's boss was trying not to laugh.\n\nBlockbuster filed for bankruptcy in 2010. At the end of 2026, Netflix was worth about $255 billion. One Blockbuster store is still open, in Bend, Oregon.\n\nWhat was the last movie you rented from a store?",
+   "hashtags": [
+    "Netflix",
+    "Blockbuster",
+    "ReedHastings",
+    "MarcRandolph",
+    "BusinessHistory"
+   ],
+   "sources": [
+    "https://www.marketplace.org/story/2020/09/08/ceo-reed-hastings-on-how-netflix-beat-blockbuster",
+    "https://fortune.com/2024/10/22/netflix-blockbuster-business-strategy",
+    "https://builtin.com/articles/netflix-blockbuster-buyout",
+    "https://nzherald.co.nz/business/blockbusters-crazy-doomed-netflix-meeting-that-ruined-video-chain/GCZTOZK2GGNDUSK3KGDE5O6IOY",
+    "https://companiesmarketcap.com/netflix/marketcap/",
+    "https://stillstandingmap.com/blockbuster/",
+    "https://bendblockbuster.com/"
+   ]
+  }
+ ]
+}
