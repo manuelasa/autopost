@@ -22,7 +22,7 @@ A Reel is a real clip of a real person speaking, with our own storyline on top. 
 - `head`: two short lines, 3 to 11 words, names the person and the surprise. `story`: 3 or more lines of our own, one every 2 to 18 seconds of the Reel, each adding context, a fact or a payoff that the clip does not say (what year it is, what happened next, who is watching). Never just describe the picture or repeat the speech.
   This storyline is what makes it original for Instagram. A Reel with only subtitles counts as a repost and stops being recommended.
 - `fix`: correct misheard words (listen for names, numbers). Captions must match what is said. `gold`: up to 3 phrases to light up.
-- `focus` (0 to 1) or `shift` moves the view sideways when a second person matters.
+- `focus` (0 to 1) or `shift` moves the view sideways when a second person matters. `box` [x, y, width, height] in source pixels crops away a designed frame around the footage; keep it 460 lines or taller.
 - `caption`: 120 to 900 characters. First line names the person and the surprise. Then the story with exact facts, year and place, then one real question. 3 to 5 specific hashtags.
 - `sources`: two or more pages that support every fact in the story lines and caption. `goals`: love, watch, share, save, engage, repost or follow. `why`: one honest sentence.
 - No black bars, no borders, no other page's watermark. The program fills the screen by itself.
@@ -49,11 +49,12 @@ Reserve carousels are always `"kind": "fact"`, so they never go out of date.
 - commons:81667466 President Kennedy, Rice University 1962 (transcript ready; the Moon promise at 542 to 561, 933 to 944 and 1016 to 1033 is in the reserve; still open: 50,000 years of history squeezed into 50, at 124 to 214)
 - commons:198093447 Lin-Manuel Miranda freestyles in the Rose Garden, 1080p
 - commons:154970015 Rebecca Ferguson on Mission: Impossible (pregnant fights and the 2 month break, 104 to 113 and 191 to 214, are used)
-- commons:149704615 Sam Altman, 55 seconds: AI beat chess in the 90s, everyone said chess was over, now it is bigger than ever (3 to 34; transcript ready)
+- commons:149704615 Sam Altman at Davos 2024 (chess, 7 to 35, is used; still open: he looks up the author after a good book, 35 to 47. Needs `"box": [252, 408, 700, 900]`)
 - commons:154051698 Jensen Huang on India (transcript ready; dry, only if nothing better)
 - nasa:James_Doohan_at_GSFC_1992 transcript ready: how he picked Scotty's accent (1302 to 1380), fans who became engineers because of him (2365)
 - commons:204258996 Nvidia CEO in the Senate, December 2026: avoid the personal affair questions, that is private life
 - commons:188897587 Fidias hugs Elon Musk, 4K: the meeting, the 5 percent chance and the hug are used. Fidias is now a serving member of the European Parliament and party leader, so state that as a plain fact, never praise his politics, and do not use him again soon
 - commons:189379671 Fidias hugs 100 celebrities (his own channel, free licence; same caution)
+- commons:66465940 Steve Wozniak interview, 2016, 1080p, 15 minutes, by ConversationEDU (not listened to yet; check that the channel made it)
 - commons:54439646 James Earl Jones performs Shakespeare at the White House
 - NASA: Apollo 11 and Apollo 13 crews and mission control, James Doohan (Scotty) at NASA 1992, Eddie Vedder calls the space station
