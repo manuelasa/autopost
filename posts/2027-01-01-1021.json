@@ -3,6 +3,7 @@
  "posts": [
   {
    "slot": "10:21",
+   "ok": true,
    "kind": "fact",
    "slides": [
     {
