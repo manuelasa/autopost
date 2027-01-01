@@ -21,15 +21,13 @@
       "mood": "red",
       "panels": [
        {
-        "thing": "Blockbuster Video",
-        "with": "101264286",
-        "backup": "Blockbuster store",
+        "thing": "The Few That Remain An Open Blockbuster Video Store in Fairbanks",
+        "backup": "Blockbuster Video store",
         "mood": "ice"
        },
        {
-        "thing": "Blockbuster Video",
-        "with": "74569468",
-        "backup": "Blockbuster store",
+        "thing": "Anchorage Blockbuster video store 40131155020",
+        "backup": "Blockbuster Video store",
         "mood": "fire"
        }
       ]
@@ -44,16 +42,15 @@
      }
     },
     {
-     "text": "Blockbuster was the giant, with about 9,000 stores. So Netflix asked for help",
+     "text": "Blockbuster was the giant, with about 9,000 stores. So Netflix made an offer",
      "photo": {
-      "thing": "Blockbuster Video",
-      "with": "88257776",
-      "backup": "Blockbuster store",
+      "thing": "Blockbuster Video store Rockhampton",
+      "backup": "Blockbuster store Rockhampton",
       "mood": "fire"
      }
     },
     {
-     "text": "The offer: buy us for $50 million. How did Blockbuster's boss react?",
+     "text": "Buy us for $50 million. How did Blockbuster's boss react?",
      "photo": {
       "person": "Reed Hastings",
       "with": "66644307",
@@ -64,7 +61,7 @@
      "text": "John Antioco was struggling not to laugh",
      "photo": {
       "person": "Marc Randolph",
-      "with": "58196334",
+      "with": "58196345",
       "mood": "violet"
      },
      "by": "Marc Randolph, Netflix co-founder"
@@ -72,9 +69,8 @@
     {
      "text": "The answer was no. 10 years later, Blockbuster filed for bankruptcy",
      "photo": {
-      "thing": "Blockbuster Video",
-      "with": "90670933",
-      "backup": "Blockbuster store",
+      "thing": "Blockbuster store closing 5207565912",
+      "backup": "Blockbuster Video store",
       "mood": "red"
      }
     },
@@ -90,26 +86,23 @@
      "text": "About $255 billion. That's over 5,000 times the price Blockbuster refused",
      "photo": {
       "thing": "Netflix headquarters",
-      "with": "15857647",
-      "backup": "Los Gatos",
+      "backup": "Netflix building",
       "mood": "gold"
      }
     },
     {
      "text": "Only one Blockbuster is left in the world. It's in Bend, Oregon",
      "photo": {
-      "thing": "Blockbuster Video",
-      "with": "74856584",
-      "backup": "Blockbuster store",
+      "thing": "Exterior of last Blockbuster Video",
+      "backup": "Blockbuster Video store",
       "mood": "fire"
      }
     },
     {
      "text": "x",
      "photo": {
-      "thing": "Blockbuster Video",
-      "with": "74856583",
-      "backup": "Blockbuster store",
+      "thing": "Interior of last Blockbuster Video",
+      "backup": "Blockbuster Video store",
       "mood": "gold"
      }
     }
