@@ -2,6 +2,7 @@
   python3 learn.py                          rewrite WHAT_WORKS.md from out/stats.json
   python3 learn.py next 2027-01-01 15:09    what this slot should do: REPEAT what works, or TRY something new"""
 import datetime as dt, json, math, pathlib, re, sys
+from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).parent; CFG = json.loads((ROOT / "config.json").read_text())
 LABELS = {
@@ -63,6 +64,12 @@ def is_new(day, slot):
     slots = sorted(CFG["slots"] + CFG["reel_slots"]); return (slots.index(slot) * 3 + day.toordinal()) % len(slots) < NEW
 
 
+def is_series(day, slot):
+    """config.json "series_per_day" Reels a day belong to the series. They move every day, so the time of day does not decide the result."""
+    slots = sorted(CFG["reel_slots"])
+    return slot in slots and day >= dt.date(2027, 1, 2) and (slots.index(slot) * 2 + day.toordinal()) % len(slots) < CFG.get("series_per_day", 0)
+
+
 def trial(day, slot, rows):
     """A Reel that tries something new goes to non-followers first, once the page is big enough. Buffer gives no follower count, so the follows each
     carousel brought are added up; config.json "followers" can be set by hand when the real number is known. One failed trial Reel stops them."""
@@ -74,6 +81,7 @@ def advice(day, slot, rows):
     kind = "reel" if slot in CFG["reel_slots"] else "carousel"; r = rank(rows)[kind]; lines = []
     made = [story(f"{kind} {f.stem}")[0] for f in (ROOT / ("reels" if kind == "reel" else "posts")).glob("*.json") if f.stem != f"{day}-{slot.replace(':', '')}"]
     new = is_new(day, slot); lines.append(f"{kind} {day} {slot}: " + ("TRY SOMETHING NEW" if new else "REPEAT WHAT WORKS"))
+    if is_series(day, slot): lines.append('  SERIES REEL: "They said it years ago. Then it happened." Follow section 1b of REEL_BRIEF.md. This comes before the advice below.')
     for key in LABELS:
         g = r[key]; best = [v for v in g if g[v][2] == "more"]; less = [v for v in g if g[v][2] == "less"]; test = sorted((v for v in g if g[v][2] == "testing"), key=lambda v: sum(x.get(key) == v for x in made))
         if new: lines.append(f"  {key}: pick one still being tested, fewest posts first: " + (", ".join(test) or "all tested, pick any not marked less"))

@@ -16,6 +16,16 @@ A Reel is a real clip of a real person speaking, with our own storyline on top. 
 - Fresh official clips of popular news are welcome (White House, Senate, NASA). Politics stays neutral: no campaigning, no mocking a side, no more than one political figure Reel a day unless the moment is about business, celebrity or tech.
 - Never: tragedy as thrill, private-life or unproven accusations, health claims, cruelty, slurs or strong swearing, minors, anything sexual or violent.
 
+## 1b. The series: "They said it years ago. Then it happened."
+Agreed with Emmanuel on Jan 1, 2027. When `learn.py next` prints SERIES REEL, this slot belongs to the series (2 of 5 Reels a day, moving slots).
+- A famous person makes a clear claim on camera, and we show what really happened. Predictions that failed badly count too, and are just as fun. Never mock the person.
+- 15 to 25 seconds. First cut: the claim itself, in the first 2 seconds. `head` holds the year and the claim ("2010: Elon Musk says / he will reuse a rocket").
+- Story lines: why it sounded crazy then, then what happened, with an exact date or number. The last line is the payoff. Two sources for the outcome.
+- The claim must be real and complete. Never cut a maybe into a promise, and never call something a prediction if it had already happened.
+- Add `"series": "said-it"` to the file, so the check can compare the series with the other Reels. Use `"style": "prediction"`.
+- If no clip passes every check in time, post a normal Reel without the `series` line. Never stretch a weak clip to fit.
+- Good starts: the Kennedy Moon Reel in the reserve, old interviews and speeches of founders, NASA and World Economic Forum clips. Save every find in section 5 with the word SERIES.
+
 ## 2. Where clips come from (the program refuses the rest)
 - `commons:PAGE_ID` with a licence that allows reuse and editing, and `nasa:NASA_ID`. Never film, TV, music video, sports broadcast, concert or news agency footage, even if someone tagged it free. Avoid clips where music is playing, or copyrighted songs or film scenes are shown.
 - Judge the uploader too: official government, NASA, World Economic Forum, Voice of America (own footage) or the creator's own channel are fine. A random account with a famous show is not.

@@ -23,6 +23,7 @@
   "min_sharp_face": 25,
   "min_sharp_place": 60,
   "posts_per_day": 5,
+  "series_per_day": 2,
   "reel_slots": [
     "07:57",
     "12:45",
