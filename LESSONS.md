@@ -1,5 +1,8 @@
 # What we have learned (keep under 40 lines; newest first)
 
+- 2027-01-01: If the face drifts out of view in one cut (dark stage, moving camera), give `focus` as a list with null for the other cuts, like [null, null, null, 0.58]. Check frames every 2 seconds. This kept James Earl Jones in view when `shift` could not.
+- 2027-01-01: A stray "-" from the speaker before can start the first caption. `"fix": {"-": ""}` removes it.
+- 2027-01-01: Start on the answer, not the question, and let the first story line say what the question was about ("Steve Jobs and Bill Gates never finished college").
 - 2027-01-01: Carousels: for a star who shares a name with places (Muhammad Ali finds the Cairo mosque), put the exact photo title in `person` ("Muhammad Ali 1966"). A cover with one big face in front of two places beat three looks in the same jacket.
 - 2027-01-01: Vertical World Economic Forum clips have a blue frame and their own subtitles. Add `"box": [x, y, width, height]` (source pixels) to keep only the footage inside ([252, 408, 700, 900] worked for Sam Altman). Fix jumbled transcript words by cutting around them.
 - 2027-01-01: If a chosen photo fails (no face found), the program quietly takes the next one, even a statue or a movie monster. Compare the photo IDs in the log with your choice.

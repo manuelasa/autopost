@@ -61,6 +61,6 @@ Reserve carousels are always `"kind": "fact"`, so they never go out of date.
 - commons:204258996 Nvidia CEO in the Senate, December 2026: avoid the personal affair questions, that is private life
 - commons:188897587 Fidias hugs Elon Musk, 4K: the meeting, the 5 percent chance and the hug are used. Fidias is now a serving member of the European Parliament and party leader, so state that as a plain fact, never praise his politics, and do not use him again soon
 - commons:189379671 Fidias hugs 100 celebrities (his own channel, free licence; same caution)
-- commons:66465940 Steve Wozniak interview, 2016, 1080p, 15 minutes, by ConversationEDU (not listened to yet; check that the channel made it)
-- commons:54439646 James Earl Jones performs Shakespeare at the White House
+- commons:66465940 Steve Wozniak interview, Perth, August 2016, 1080p, made by The Conversation (transcript ready; the fake name at college, 52 to 92, is used; still open: he was terrified of a huge computer bill and ran from Colorado, 136 to 168; the Apple II and the first color games, 291 to 340; "kids with computers would put us adults out of business", 438 to 444)
+- commons:54439646 James Earl Jones performs Othello at the White House, 2009 (in the reserve with his childhood stutter story; do not use again)
 - NASA: Apollo 11 and Apollo 13 crews and mission control, James Doohan (Scotty) at NASA 1992, Eddie Vedder calls the space station
