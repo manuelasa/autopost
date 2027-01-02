@@ -39,7 +39,8 @@
      "photo": {
       "person": "LeBron James",
       "with": "116235738",
-      "mood": "violet"
+      "mood": "violet",
+      "face": 0.2
      }
     },
     {
@@ -121,7 +122,7 @@
      }
     }
    ],
-   "caption": "LeBron James is the first 42-year-old in NBA history to get a triple-double. 🏀👑\n\nOn New Year's Day he had 17 points, 11 rebounds and 11 assists as the Philadelphia 76ers won 113-101 in Milwaukee. A triple-double means 10 or more in three of those stats in one game.\n\nHe broke his own record. Three days earlier, still 41, he had one in Sacramento.\n\nAnd he wasn't the star scorer. Jaylen Brown had 30, Tyrese Maxey 28 and Joel Embiid 26.\n\n(Photos are from earlier years, so some show old teams. Slide 9 also shows Chris Paul.)\n\nHow many more years can he play?",
+   "caption": "LeBron James is the first 42-year-old in NBA history to get a triple-double. 🏀👑\n\nOn New Year's Day he had 17 points, 11 rebounds and 11 assists as the Philadelphia 76ers won 113-101 in Milwaukee. A triple-double means 10 or more in three different stats in one game.\n\nHe broke his own record. Three days earlier, still 41, he had one in Sacramento.\n\nAnd he wasn't the star scorer. Jaylen Brown had 30, Tyrese Maxey 28 and Joel Embiid 26.\n\n(Photos are from earlier years, so some show old teams. Slide 9 also shows Chris Paul.)\n\nHow many more years can he play?",
    "hashtags": [
     "LeBronJames",
     "76ers",
