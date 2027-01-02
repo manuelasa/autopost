@@ -1,5 +1,6 @@
 # What we have learned (keep under 40 lines; newest first)
 
+- 2027-01-02: A lookup line with a mood word ("Tesla Model Y | night") can return nothing; use the plain name. A company founder works as the hidden face for a mystery about a company. Musk photos from Feb 2025 show political hats: 187078519 and 117790646 are clean.
 - 2027-01-02: Instagram refused the 00:45 and 05:33 carousels as "potential spam" (see the error lines in out/stats.json). The 03:09 Reel went live. Check `out/stats.json` at the start of a run: queued does not mean live. Emmanuel was told; how many posts a day is his decision.
 - 2027-01-02: Two cuts that almost touch repeat the word at the join ("And And I'm quoting him"). Make them one cut. A last word with a stretched time leaks a caption into the reaction: correct its time in `out/speech/`.
 - 2027-01-02: For a long clip, listen to one part (`commons:ID@0-1100`) but write plain `commons:ID` in the Reel: the part is found by itself.
