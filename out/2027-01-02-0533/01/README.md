@@ -3,7 +3,7 @@
 ```
 LeBron James is the first 42-year-old in NBA history to get a triple-double. 🏀👑
 
-On New Year's Day he had 17 points, 11 rebounds and 11 assists as the Philadelphia 76ers won 113-101 in Milwaukee. A triple-double means 10 or more in three of those stats in one game.
+On New Year's Day he had 17 points, 11 rebounds and 11 assists as the Philadelphia 76ers won 113-101 in Milwaukee. A triple-double means 10 or more in three different stats in one game.
 
 He broke his own record. Three days earlier, still 41, he had one in Sacramento.
 
