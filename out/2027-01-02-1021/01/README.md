@@ -9,7 +9,7 @@ China's BYD had already sold about 2.26 million fully electric cars by the end o
 
 In a 2011 Bloomberg interview, Musk laughed when BYD came up: "Have you seen their car?" In 2023 he said that was many years ago, and that BYD's cars are "highly competitive these days."
 
-(Slide 6 shows a 2012 photo of an early BYD. The red car on slides 5 and 10 is BYD's Yangwang U9. Other photos are from earlier years.)
+(Slide 5: BYD founder Wang Chuanfu and its Yangwang U9. Slide 6: an early BYD in 2012. Photos are from earlier years.)
 
 Would you pick a Tesla or a BYD?
 
@@ -22,9 +22,9 @@ Photos via Wikimedia Commons, all edited (cropped, relit, combined, text added):
 5, 10. TTTNIS, CC0, commons.wikimedia.org/?curid=178046350
 6. Mariordo (Mario Roberto Duran Ortiz), CC BY-SA 3.0, commons.wikimedia.org/?curid=19687537
 7. David Shankbone, CC BY 3.0, commons.wikimedia.org/?curid=15027247
-8. Anthony Quintano, CC BY 4.0, commons.wikimedia.org/?curid=195330894
-9. Gage Skidmore from Surprise, AZ, United States of America, CC BY-SA 2.0, commons.wikimedia.org/?curid=161640974
-Licences: creativecommons.org/licenses/by-sa/2.0, creativecommons.org/licenses/by-sa/3.0, creativecommons.org/licenses/by-sa/4.0, creativecommons.org/licenses/by/3.0, creativecommons.org/licenses/by/4.0
+8. Anthony Quintano, CC BY 4.0, commons.wikimedia.org/?curid=195330891
+9. Gage Skidmore, CC BY-SA 4.0, commons.wikimedia.org/?curid=187078519
+Licences: creativecommons.org/licenses/by-sa/3.0, creativecommons.org/licenses/by-sa/4.0, creativecommons.org/licenses/by/3.0, creativecommons.org/licenses/by/4.0
 Slides made from BY-SA photos are shared under the same licence.
 
 #Tesla #ElonMusk #BYD #ElectricCars
