@@ -1,0 +1,147 @@
+{
+ "date": "2027-01-02",
+ "posts": [
+  {
+   "slot": "05:33",
+   "kind": "news",
+   "broke_at": "2027-01-01T23:08:00-05:00",
+   "block_end": "2027-01-02T04:48:00-05:00",
+   "labels": {
+    "topic": "sport",
+    "style": "first-ever",
+    "hook": "record"
+   },
+   "send_to": "a dad over 40 who still plays basketball every week",
+   "why": "Share: a 42-year-old breaking his own record is something you send to the friend who says he is too old to play.",
+   "slides": [
+    {
+     "text": "LeBron is the first 42-year-old ever to get an NBA triple-double",
+     "photo": {
+      "person": "LeBron James",
+      "with": "143557083",
+      "mood": "gold",
+      "panels": [
+       {
+        "thing": "Deer District after rally at Fiserv Forum on the second evening",
+        "backup": "Milwaukee skyline",
+        "mood": "violet"
+       },
+       {
+        "thing": "Philadelphia Skyline (52747785363)",
+        "backup": "Philadelphia skyline",
+        "mood": "fire"
+       }
+      ]
+     }
+    },
+    {
+     "text": "17 points, 11 rebounds, 11 assists. But 3 teammates did something he didn't",
+     "photo": {
+      "person": "LeBron James",
+      "with": "125702741",
+      "mood": "violet"
+     }
+    },
+    {
+     "text": "It was his first game since turning 42. Who held the record before him?",
+     "photo": {
+      "person": "LeBron James",
+      "with": "116081433",
+      "mood": "red",
+      "hidden": true
+     }
+    },
+    {
+     "text": "LeBron himself. He set it 3 days earlier, when he was still 41",
+     "photo": {
+      "person": "LeBron James",
+      "same": true,
+      "mood": "red"
+     }
+    },
+    {
+     "text": "In between, he missed his birthday game. He was resting his back",
+     "photo": {
+      "thing": "Basketball hoop with red and blue net in park",
+      "backup": "Basketball hoop",
+      "mood": "ice"
+     }
+    },
+    {
+     "text": "Then his 76ers beat Milwaukee 113-101. Who scored the most? Not LeBron",
+     "photo": {
+      "thing": "Deer District after rally at Fiserv Forum on the second evening",
+      "backup": "Fiserv Forum",
+      "mood": "gold"
+     }
+    },
+    {
+     "text": "3 teammates outscored him: Jaylen Brown 30, Tyrese Maxey 28, Joel Embiid 26",
+     "photo": {
+      "people": [
+       {
+        "person": "Jaylen Brown",
+        "with": "68254356"
+       },
+       {
+        "person": "Tyrese Maxey",
+        "with": "187677586"
+       },
+       {
+        "person": "Joel Embiid",
+        "with": "94297424"
+       }
+      ]
+     }
+    },
+    {
+     "text": "That's 128 triple-doubles in his career. So how does he do it?",
+     "photo": {
+      "person": "LeBron James",
+      "with": "116235738",
+      "mood": "teal"
+     }
+    },
+    {
+     "text": "I can only make the pass. My guys have to make the shots",
+     "by": "LeBron James",
+     "photo": {
+      "person": "LeBron James",
+      "with": "116081613",
+      "mood": "fire",
+      "face": 0.2
+     }
+    },
+    {
+     "text": "x",
+     "photo": {
+      "thing": "Basketball Arena, London, 30 July 2012 (3)",
+      "backup": "Basketball Arena",
+      "mood": "violet"
+     }
+    }
+   ],
+   "caption": "LeBron James is the first 42-year-old in NBA history to get a triple-double. 🏀👑\n\nOn New Year's Day he had 17 points, 11 rebounds and 11 assists as the Philadelphia 76ers won 113-101 in Milwaukee. A triple-double means 10 or more in three of those stats in one game.\n\nHe broke his own record. Three days earlier, still 41, he had one in Sacramento.\n\nAnd he wasn't the star scorer. Jaylen Brown had 30, Tyrese Maxey 28 and Joel Embiid 26.\n\n(Photos are from earlier years, so some show old teams.)\n\nHow many more years can he play?",
+   "hashtags": [
+    "LeBronJames",
+    "76ers",
+    "NBA",
+    "TripleDouble",
+    "JaylenBrown"
+   ],
+   "sources": [
+    "https://www.espn.com/nba/story/_/id/50942817/76ers-lebron-james-breaks-own-mark-oldest-triple-double",
+    "https://www.nba.com/news/lebron-james-nabs-another-triple-double-in-1st-game-since-42nd-birthday",
+    "https://www.yardbarker.com/nba/articles/76ers_lebron_james_accomplishes_nba_first_on_first_day_of_2027/s1_13132_44788133",
+    "https://sports.yahoo.com/nba/articles/76ers-lebron-james-blessed-great-062608554.html",
+    "https://thebiglead.com/lebron-james-nba-history-oldest-triple-double-record"
+   ],
+   "twist": {
+    "type": "overlooked-person",
+    "text": "On his record night three of LeBron's own teammates outscored him, led by Jaylen Brown with 30",
+    "slide": 7,
+    "source": "https://www.espn.com/nba/story/_/id/50942817/76ers-lebron-james-breaks-own-mark-oldest-triple-double"
+   }
+  }
+ ]
+}
