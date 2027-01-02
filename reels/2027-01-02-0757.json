@@ -1,0 +1,83 @@
+{
+ "date": "2027-01-02",
+ "slot": "07:57",
+ "clip": "commons:198089308",
+ "head": [
+  "Obama heard about Hamilton",
+  "and said good luck"
+ ],
+ "cut": [
+  [
+   116.25,
+   129.35
+  ],
+  [
+   130.88,
+   140.5
+  ]
+ ],
+ "story": [
+  {
+   "t": 3.4,
+   "text": [
+    "White House, May 2009:",
+    "Hamilton was only an idea"
+   ]
+  },
+  {
+   "t": 8.6,
+   "text": [
+    "Even Miranda's own dad said",
+    "stick with In the Heights"
+   ]
+  },
+  {
+   "t": 14.0,
+   "text": [
+    "The show opened on",
+    "Broadway 6 years later"
+   ]
+  },
+  {
+   "t": 18.8,
+   "text": [
+    "It won 11 Tony Awards",
+    "and a Pulitzer Prize"
+   ]
+  }
+ ],
+ "gold": [
+  "good luck with that",
+  "Alexander Hamilton",
+  "whole show"
+ ],
+ "fix": {
+  "rep": "rap"
+ },
+ "caption": "Obama told Lin-Manuel Miranda to his face what he thought of the Hamilton idea: good luck with that. 🎭\n\nOn May 12, 2009, Miranda was invited to the White House to sing something from In the Heights. He chose to try a brand new rap about the first Treasury Secretary instead. Even his own father had told him to go with what they knew worked.\n\nPeople in the room laughed when he explained it. Then he performed.\n\nHamilton opened on Broadway in August 2015 and won 11 Tony Awards and a Pulitzer Prize in 2016. In March 2016, Miranda sat down with President Obama at the White House and they looked back on that night.\n\nWhat idea of yours did people doubt at first?",
+ "hashtags": [
+  "LinManuelMiranda",
+  "Hamilton",
+  "BarackObama",
+  "Broadway"
+ ],
+ "why": "A president admits, to the creator's face, that nobody in the room believed in one of the biggest musicals ever. Anyone with a doubted idea will feel it.",
+ "send_to": "a friend with a big idea that people keep doubting",
+ "labels": {
+  "topic": "culture",
+  "style": "underdog",
+  "hook": "quote"
+ },
+ "goals": [
+  "share",
+  "save",
+  "engage"
+ ],
+ "sources": [
+  "https://obamawhitehouse.archives.gov/the-press-office/2016/03/14/remarks-president-hamilton-white-house",
+  "https://obamawhitehouse.archives.gov/photos-and-video/video/lin-manuel-miranda-performs-white-house-poetry-jam-8-8",
+  "https://www.cbsnews.com/boston/news/hamilton-wins-11-tonys-but-fails-to-break-record/",
+  "https://www.aol.com/articles/lin-manuel-mirandas-dad-told-110000480.html",
+  "https://en.wikipedia.org/wiki/Hamilton_(musical)"
+ ]
+}
