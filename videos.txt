@@ -1,13 +1,6 @@
-deepcat:"Videos of Bill Gates"
-deepcat:"Videos of Jeff Bezos"
-deepcat:"Videos of Elon Musk"
-deepcat:"Videos of Mark Zuckerberg"
-deepcat:"Videos of Steve Jobs"
-deepcat:"Videos of Neil Armstrong"
-deepcat:"Videos of Carl Sagan"
-Arthur C. Clarke interview
-Ray Kurzweil
-Richard Branson
-Tim Berners-Lee
-Buzz Aldrin interview
-Serena Williams interview
+Lin-Manuel Miranda Hamilton White House poetry jam
+Lin-Manuel Miranda
+deepcat:"Videos of Lin-Manuel Miranda"
+White House Evening of Poetry, Music and the Spoken Word
+Hamilton mixtape White House 2009
+Alexander Hamilton Miranda performs
