@@ -18,12 +18,12 @@
      "text": "LeBron is the first 42-year-old ever to get an NBA triple-double",
      "photo": {
       "person": "LeBron James",
-      "with": "143557083",
+      "with": "125702741",
       "mood": "gold",
       "panels": [
        {
-        "thing": "Deer District after rally at Fiserv Forum on the second evening",
-        "backup": "Milwaukee skyline",
+        "thing": "Milwaukee skyline (1)",
+        "backup": "Milwaukee Skyline from Third Ward 2026",
         "mood": "violet"
        },
        {
@@ -38,15 +38,14 @@
      "text": "17 points, 11 rebounds, 11 assists. But 3 teammates did something he didn't",
      "photo": {
       "person": "LeBron James",
-      "with": "125702741",
+      "with": "116235738",
       "mood": "violet"
      }
     },
     {
      "text": "It was his first game since turning 42. Who held the record before him?",
      "photo": {
-      "person": "LeBron James",
-      "with": "116081433",
+      "person": "LeBron James (51915470845)",
       "mood": "red",
       "hidden": true
      }
@@ -54,9 +53,9 @@
     {
      "text": "LeBron himself. He set it 3 days earlier, when he was still 41",
      "photo": {
-      "person": "LeBron James",
-      "same": true,
-      "mood": "red"
+      "person": "LeBron James (51915470845)",
+      "mood": "red",
+      "same": true
      }
     },
     {
@@ -70,8 +69,8 @@
     {
      "text": "Then his 76ers beat Milwaukee 113-101. Who scored the most? Not LeBron",
      "photo": {
-      "thing": "Deer District after rally at Fiserv Forum on the second evening",
-      "backup": "Fiserv Forum",
+      "thing": "Fiserv Forum IMG 0394",
+      "backup": "Fiserv Forum IMG 0154",
       "mood": "gold"
      }
     },
@@ -81,7 +80,7 @@
       "people": [
        {
         "person": "Jaylen Brown",
-        "with": "68254356"
+        "with": "115872551"
        },
        {
         "person": "Tyrese Maxey",
@@ -98,8 +97,9 @@
      "text": "That's 128 triple-doubles in his career. So how does he do it?",
      "photo": {
       "person": "LeBron James",
-      "with": "116235738",
-      "mood": "teal"
+      "with": "143557083",
+      "mood": "teal",
+      "face": 0.2
      }
     },
     {
@@ -121,7 +121,7 @@
      }
     }
    ],
-   "caption": "LeBron James is the first 42-year-old in NBA history to get a triple-double. 🏀👑\n\nOn New Year's Day he had 17 points, 11 rebounds and 11 assists as the Philadelphia 76ers won 113-101 in Milwaukee. A triple-double means 10 or more in three of those stats in one game.\n\nHe broke his own record. Three days earlier, still 41, he had one in Sacramento.\n\nAnd he wasn't the star scorer. Jaylen Brown had 30, Tyrese Maxey 28 and Joel Embiid 26.\n\n(Photos are from earlier years, so some show old teams.)\n\nHow many more years can he play?",
+   "caption": "LeBron James is the first 42-year-old in NBA history to get a triple-double. 🏀👑\n\nOn New Year's Day he had 17 points, 11 rebounds and 11 assists as the Philadelphia 76ers won 113-101 in Milwaukee. A triple-double means 10 or more in three of those stats in one game.\n\nHe broke his own record. Three days earlier, still 41, he had one in Sacramento.\n\nAnd he wasn't the star scorer. Jaylen Brown had 30, Tyrese Maxey 28 and Joel Embiid 26.\n\n(Photos are from earlier years, so some show old teams. Slide 9 also shows Chris Paul.)\n\nHow many more years can he play?",
    "hashtags": [
     "LeBronJames",
     "76ers",
