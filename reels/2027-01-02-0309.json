@@ -1,0 +1,88 @@
+{
+ "date": "2027-01-02",
+ "slot": "03:09",
+ "clip": "nasa:NHQ_2019_0916_Brad Pitt Speaks with NASA Astronaut Nick Hague on the Space Station about Artemis Program",
+ "head": [
+  "Brad Pitt called space",
+  "to ask about Clooney"
+ ],
+ "cut": [
+  [
+   49.9,
+   59.9
+  ],
+  [
+   63.2,
+   67.6
+  ],
+  [
+   972.0,
+   990.0
+  ]
+ ],
+ "story": [
+  {
+   "t": 4.6,
+   "text": [
+    "He had just played an",
+    "astronaut in Ad Astra"
+   ]
+  },
+  {
+   "t": 10.2,
+   "text": [
+    "Nick Hague watched it",
+    "on the space station"
+   ]
+  },
+  {
+   "t": 15.0,
+   "text": [
+    "Clooney's space movie",
+    "Gravity won 7 Oscars"
+   ]
+  },
+  {
+   "t": 21.0,
+   "text": [
+    "Hague's first launch failed",
+    "in 2018. He tried again"
+   ]
+  }
+ ],
+ "gold": [
+  "about me",
+  "Clooney or Pitt",
+  "Absolutely"
+ ],
+ "fix": {
+  "Cluny": "Clooney"
+ },
+ "caption": "Brad Pitt called the International Space Station and asked an astronaut to pick: him or George Clooney? 🚀\n\nOn September 16, 2019, Pitt phoned Nick Hague from NASA headquarters in Washington. His space film Ad Astra was opening in the US four days later, and the crew had already seen it in orbit.\n\nHe saved the big question for the end. Clooney had played an astronaut in Gravity, so who was more believable? Hague had a slow line from space and still landed the joke.\n\nHague knew real danger too. His first launch, in October 2018, was aborted minutes after liftoff. He flew again five months later and spent 203 days in space.\n\nBe honest: who would you rather be stuck in space with, Pitt or Clooney?",
+ "hashtags": [
+  "BradPitt",
+  "GeorgeClooney",
+  "NASA",
+  "AdAstra",
+  "SpaceStation"
+ ],
+ "why": "A huge star uses a call to space to settle a friendly rivalry, and the astronaut's short answer is a real laugh.",
+ "send_to": "a friend who loves movies and always argues about Pitt or Clooney",
+ "labels": {
+  "topic": "celebrity",
+  "style": "funny",
+  "hook": "question"
+ },
+ "goals": [
+  "share",
+  "watch",
+  "engage"
+ ],
+ "sources": [
+  "https://www.space.com/ad-astra-brad-pitt-calls-space-station.html",
+  "https://www.columbian.com/news/2019/sep/16/brad-pitt-asks-astronaut-who-was-better-clooney-or-pitt/",
+  "https://www.nasa.gov/press-release/nasa-astronaut-nick-hague-crewmates-return-safely-from-international-space-station",
+  "https://en.wikipedia.org/wiki/Nick_Hague",
+  "https://en.wikipedia.org/wiki/Gravity_(2013_film)"
+ ]
+}
