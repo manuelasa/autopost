@@ -1,5 +1,6 @@
 # What we have learned (keep under 40 lines; newest first)
 
+- 2027-01-01: Carousels: avoid "Jr.'s" on a slide, it prints a gap ("JR. 'S"). A portrait with a face under about 600 pixels looks soft when it fills a slide; pick a bigger one.
 - 2027-01-01: A great quote is useless if the camera shows the audience while it is said. Talks filmed by NASA cut away often: preview early. If the best story has no face, tell it in our story lines over a close-up part of the same talk (James Doohan, D-Day).
 - 2027-01-01: To correct one wrong word that `fix` would change twice, or a comma before a cut, edit that word in the transcript in `out/speech/` (the `w` list).
 - 2027-01-01: A photo ID in `with` works only for people. For a place or shop, put the photo's title words in `thing` ("Exterior of last Blockbuster Video"), or the search may pick something unrelated.
