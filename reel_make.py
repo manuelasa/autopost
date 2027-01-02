@@ -61,7 +61,7 @@ def words(ref):
         from faster_whisper import WhisperModel
         s = fetch(ref); a, b = part.split("-") if part else ("0", "99999")
         au = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", a, "-to", b, "-i", s["file"], "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], check=True, stdout=subprocess.PIPE).stdout
-        segs, _ = WhisperModel("small.en", compute_type="int8", cpu_threads=4).transcribe(np.frombuffer(au, np.float32), word_timestamps=True, vad_filter=True, beam_size=1); a = float(a)
+        segs, _ = WhisperModel(os.environ.get("WHISPER", "small.en"), compute_type="int8", cpu_threads=4).transcribe(np.frombuffer(au, np.float32), word_timestamps=True, vad_filter=True, beam_size=1); a = float(a)
         rows = [dict(s=round(x.start + a, 2), e=round(x.end + a, 2), t=x.text.strip(), w=[[round(w.start + a, 2), round(w.end + a, 2), w.word.strip()] for w in x.words]) for x in segs]
         f.write_text(json.dumps(dict(title=s["title"], licence=s["licence"], size=f"{s['w']}x{s['h']}", rows=rows), ensure_ascii=False)); parts = [f]
     return sorted((r for q in parts for r in json.loads(q.read_text())["rows"]), key=lambda r: r["s"])
