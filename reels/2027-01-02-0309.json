@@ -8,12 +8,12 @@
  ],
  "cut": [
   [
-   49.9,
+   51.05,
    59.9
   ],
   [
    63.2,
-   67.6
+   65.85
   ],
   [
    972.0,
@@ -22,31 +22,31 @@
  ],
  "story": [
   {
-   "t": 4.6,
+   "t": 3.6,
    "text": [
     "He had just played an",
     "astronaut in Ad Astra"
    ]
   },
   {
-   "t": 10.2,
+   "t": 8.9,
    "text": [
-    "Nick Hague watched it",
-    "on the space station"
+    "Nick Hague's first launch",
+    "failed. He went up again"
    ]
   },
   {
-   "t": 15.0,
+   "t": 13.2,
    "text": [
     "Clooney's space movie",
     "Gravity won 7 Oscars"
    ]
   },
   {
-   "t": 21.0,
+   "t": 20.2,
    "text": [
-    "Hague's first launch failed",
-    "in 2018. He tried again"
+    "Pitt and Clooney made",
+    "3 Ocean's movies together"
    ]
   }
  ],
@@ -58,7 +58,7 @@
  "fix": {
   "Cluny": "Clooney"
  },
- "caption": "Brad Pitt called the International Space Station and asked an astronaut to pick: him or George Clooney? 🚀\n\nOn September 16, 2019, Pitt phoned Nick Hague from NASA headquarters in Washington. His space film Ad Astra was opening in the US four days later, and the crew had already seen it in orbit.\n\nHe saved the big question for the end. Clooney had played an astronaut in Gravity, so who was more believable? Hague had a slow line from space and still landed the joke.\n\nHague knew real danger too. His first launch, in October 2018, was aborted minutes after liftoff. He flew again five months later and spent 203 days in space.\n\nBe honest: who would you rather be stuck in space with, Pitt or Clooney?",
+ "caption": "Brad Pitt called the International Space Station and asked an astronaut to pick: him or George Clooney? 🚀\n\nOn September 16, 2019, Pitt phoned Nick Hague from NASA headquarters in Washington. His space film Ad Astra was opening in the US four days later, and the crew had already seen it in orbit.\n\nHe saved the big question for the end. Clooney had played an astronaut in Gravity, so who was more believable? The answer took a few seconds to come down, and it was worth the wait.\n\nHague knew real danger too. His first launch, in October 2018, was aborted minutes after liftoff. He flew again five months later and spent 203 days in space.\n\nBe honest: who would you rather be stuck in space with, Pitt or Clooney?",
  "hashtags": [
   "BradPitt",
   "GeorgeClooney",
@@ -83,6 +83,7 @@
   "https://www.columbian.com/news/2019/sep/16/brad-pitt-asks-astronaut-who-was-better-clooney-or-pitt/",
   "https://www.nasa.gov/press-release/nasa-astronaut-nick-hague-crewmates-return-safely-from-international-space-station",
   "https://en.wikipedia.org/wiki/Nick_Hague",
-  "https://en.wikipedia.org/wiki/Gravity_(2013_film)"
+  "https://en.wikipedia.org/wiki/Gravity_(2013_film)",
+  "https://en.wikipedia.org/wiki/Ocean%27s_(film_series)"
  ]
 }
