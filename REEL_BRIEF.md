@@ -41,6 +41,7 @@ Agreed with Emmanuel on Jan 1, 2027. When `learn.py next` prints SERIES REEL, th
 - `focus` (0 to 1) or `shift` moves the view sideways when a second person matters. `box` [x, y, width, height] in source pixels crops away a designed frame around the footage; keep it 460 lines or taller.
 - `caption`: 120 to 900 characters. First line names the person and the surprise. Then the story with exact facts, year and place, then one real question. 3 to 5 specific hashtags.
 - `sources`: two or more pages that support every fact in the story lines and caption. `goals`: love, watch, share, save, engage, repost or follow. `why`: one honest sentence.
+- `hold` (up to 2): seconds to keep the last frame, when the source fades to a title card right after the last word.
 - No black bars, no borders, no other page's watermark. The program fills the screen by itself.
 
 ## 4. Look, then post
@@ -74,3 +75,7 @@ Reserve carousels are always `"kind": "fact"`, so they never go out of date.
 - commons:66465940 Steve Wozniak interview, Perth, August 2016, 1080p, made by The Conversation (transcript ready; the fake name at college, 52 to 92, is used; still open: he was terrified of a huge computer bill and ran from Colorado, 136 to 168; the Apple II and the first color games, 291 to 340; "kids with computers would put us adults out of business", 438 to 444)
 - commons:54439646 James Earl Jones performs Othello at the White House, 2009 (in the reserve with his childhood stutter story; do not use again)
 - NASA: Apollo 11 and Apollo 13 crews and mission control, James Doohan (Scotty) at NASA 1992, Eddie Vedder calls the space station
+- commons:54153792 Oprah Winfrey after her Medal of Freedom, White House 2013, 720p close face all the way (pretending to be Barbara Walters, 155 to 177, is used; still open: "every person who is born has a calling", 108 to 133, and hanging up on the President's call in shock, 12 to 31)
+- commons:74448553 Stephen Hawking at UC Berkeley, 2007, 720x480 (transcript ready from 500 to 2700). Great lines, but the camera mostly shows slides. His face is in view at about 1645 to 1652. Before the Big Bang joke (1495 to 1510) has no face. Still unchecked: pizza and microwaves, 2366 to 2408. The Pope story at 2483 to 2541 is disputed by Catholic writers, so leave it out
+- commons:153641408 Stan Lee on what makes a superhero, 24 seconds: NOT used, it is taken from a documentary film (Life After Flash), and we never use film footage
+- commons:51905721 Stephen Hawking meets President Clinton at the White House, 654x480 (not listened to yet)

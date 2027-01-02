@@ -56,10 +56,11 @@
   "who you are"
  ],
  "fix": {
-  "for": "for:",
+  "look": "look for:",
+  "for": "",
   "real": "the real"
  },
- "caption": "Oprah Winfrey walked into her first TV audition and pretended to be Barbara Walters. 🎤\n\nShe kept it up for about a year. Then one night, live on the news, she pronounced Canada as \"ca-NAD-a\". She later called it her first breakthrough to being herself.\n\nThe Oprah Winfrey Show went on to run for 25 years, from 1986 to 2011.\n\nThis was filmed at the White House in November 2013, when she received the Presidential Medal of Freedom, the highest civilian honor in America.\n\nSix months later, on Walters's last day on The View, Oprah stood beside her and told her: \"We all proudly stand on your shoulders.\"\n\nWho did you copy before you found your own style?",
+ "caption": "Oprah Winfrey walked into her first TV audition and pretended to be Barbara Walters. 🎤\n\nShe kept it up for about a year. Then one night, live on the news, she pronounced Canada as \"ca-NAD-a\". She later called it her first breakthrough to being herself.\n\nThe Oprah Winfrey Show went on to run for 25 years, from 1986 to 2011.\n\nThis was filmed at the White House in November 2013, when she received the Presidential Medal of Freedom, the highest civilian honor in America.\n\nSix months later, on Walters's last day on The View, Oprah joined her on stage and told her: \"We all proudly stand on your shoulders.\"\n\nWho did you copy before you found your own style?",
  "hashtags": [
   "OprahWinfrey",
   "BarbaraWalters",
@@ -85,5 +86,6 @@
   "https://en.wikipedia.org/wiki/Oprah_Winfrey",
   "https://time.com/103265/hillary-clinton-and-all-the-women-of-broadcasting-surprised-barbara-walters-on-her-last-show"
  ],
- "hold": 1.5
+ "hold": 1.5,
+ "ok": true
 }

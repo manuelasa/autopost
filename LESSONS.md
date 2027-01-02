@@ -1,5 +1,8 @@
 # What we have learned (keep under 40 lines; newest first)
 
+- 2027-01-01: White House clips fade to a blue title card right after the last word. End the cut before the fade and add `"hold": 1.5`, so the last word is not swallowed and the face stays.
+- 2027-01-01: Preview one Reel per send. When several files go together, only the first one was made.
+- 2027-01-01: Lectures often show slides while the best line is said. Interviews filmed for one person (White House medal interviews) keep the face close all the time: look there first.
 - 2027-01-01: Carousels: avoid "Jr.'s" on a slide, it prints a gap ("JR. 'S"). A portrait with a face under about 600 pixels looks soft when it fills a slide; pick a bigger one.
 - 2027-01-01: A great quote is useless if the camera shows the audience while it is said. Talks filmed by NASA cut away often: preview early. If the best story has no face, tell it in our story lines over a close-up part of the same talk (James Doohan, D-Day).
 - 2027-01-01: To correct one wrong word that `fix` would change twice, or a comma before a cut, edit that word in the transcript in `out/speech/` (the `w` list).
