@@ -148,7 +148,8 @@ def render(p, out):
     rows = [w for r in words(p["clip"]) for w in r["w"]]; caps = groups(spoken(p, rows)); gold = {x.lower() for x in p.get("gold", [])}
     if len(caps) < 4: raise A.Skip("almost nobody speaks in these cuts")
     art = [(a, b, text(t.upper(), 116, any(g in t.lower() for g in gold), 960, 6)) for a, b, t in caps]
-    logo, fol, fol2 = foot(p); total = sum(round((b - a) * FPS) for a, b in p["cut"]); cw0 = min(sw, sh * W / CH); done = 0; audio = []
+    logo, fol, fol2 = foot(p); hold = round(min(2, p.get("hold", 0)) * FPS); total = sum(round((b - a) * FPS) for a, b in p["cut"]) + hold;  # "hold": seconds (up to 2) to keep the last frame, when the source fades out right after the last word
+     cw0 = min(sw, sh * W / CH); done = 0; audio = []
     story = [(0., lines(*p["head"]))] + [(float(x["t"]), lines(*(x["text"] + [""])[:2])) for x in p["story"]]
     g = np.ones(CH, np.float32); g[:130] = np.linspace(0, 1, 130) ** 1.5; g[-200:] = np.linspace(1, 0, 200) ** 1.3; g = g[:, None, None]
     yy = np.arange(H, dtype=np.float32); dark = (.17 + .43 * np.clip((yy - 330) / 200, 0, 1) - .22 * np.clip((yy - 1450) / 250, 0, 1))[:, None, None]
@@ -156,12 +157,12 @@ def render(p, out):
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
                             "-maxrate", "12M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-g", "60", str(out / "silent.mp4")], stdin=subprocess.PIPE)
     for n, (a, b) in enumerate(p["cut"]):
-        N = round((b - a) * FPS); fx = p.get("focus"); fx = fx[n] if isinstance(fx, list) else fx; prev = cx = im = None
-        raw = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(a), "-i", s["file"], "-an", "-vf", f"fps={FPS}", "-frames:v", str(N), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        M = round((b - a) * FPS); N = M + (hold if n == len(p["cut"]) - 1 else 0); fx = p.get("focus"); fx = fx[n] if isinstance(fx, list) else fx; prev = cx = im = None
+        raw = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(a), "-i", s["file"], "-an", "-vf", f"fps={FPS}", "-frames:v", str(M), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         for f in range(N):
-            raw_ = raw.stdout.read(full[0] * full[1] * 3)
+            raw_ = raw.stdout.read(full[0] * full[1] * 3) if f < M else b""
             if len(raw_) == full[0] * full[1] * 3: im = np.ascontiguousarray(np.frombuffer(raw_, np.uint8).reshape(full[1], full[0], 3)[by:by + sh, bx:bx + sw])
-            elif f < N - 15: raise A.Skip("the clip ends before this cut does")
+            elif f < M - 15: raise A.Skip("the clip ends before this cut does")
             tiny = cv2.resize(im, (64, 36)).astype(np.float32)
             if prev is None or np.abs(tiny - prev).mean() > 28:  # a new camera shot: put the main face in the middle
                 box = A.face_box(Image.fromarray(im)) if fx is None else None
@@ -182,7 +183,7 @@ def render(p, out):
                 if ca <= t < cb: put(fr, la, W / 2, 1335, min(1, .55 + (t - ca) * 6))
             enc.stdin.write(fr.tobytes()); done += 1
         raw.stdout.close(); raw.wait()
-        au = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(a), "-i", s["file"], "-t", str(N / FPS + .1), "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], check=True, stdout=subprocess.PIPE).stdout, np.float32).reshape(-1, 2)
+        au = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(a), "-i", s["file"], "-t", str(M / FPS + (0 if N > M else .1)), "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], check=True, stdout=subprocess.PIPE).stdout, np.float32).reshape(-1, 2)
         k = N * SR // FPS; au = np.pad(au[:k], ((0, max(0, k - len(au))), (0, 0))).copy(); m = int(.04 * SR); au[:m] *= np.linspace(0, 1, m)[:, None]; au[-m:] *= np.linspace(1, 0, m)[:, None]; audio.append(au)
     enc.stdin.close()
     if enc.wait(): raise RuntimeError("video encoder failed")
