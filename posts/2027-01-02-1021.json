@@ -1,0 +1,144 @@
+{
+ "date": "2027-01-02",
+ "posts": [
+  {
+   "slot": "10:21",
+   "kind": "news",
+   "broke_at": "2027-01-02T09:06:00-05:00",
+   "block_end": "2027-01-02T09:36:00-05:00",
+   "labels": {
+    "topic": "business",
+    "style": "rivalry",
+    "hook": "record"
+   },
+   "send_to": "a friend who loves Tesla and always argues about electric cars",
+   "why": "Share: the rival Musk laughed at now sells more electric cars, which starts a debate between car fans.",
+   "slides": [
+    {
+     "text": "Tesla delivered 511,037 cars in 3 months, its most ever",
+     "photo": {
+      "person": "Elon Musk",
+      "with": "117790646",
+      "mood": "gold",
+      "panels": [
+       {
+        "thing": "Tesla Model 3 Highland Dual Motor AWD Ultra Red 01",
+        "backup": "Tesla Model 3 Highland",
+        "mood": "fire"
+       },
+       {
+        "thing": "Tesla Model Y 2025 at Santana Row dllu 02",
+        "backup": "Tesla Model Y 2025 at Santana Row",
+        "mood": "red"
+       }
+      ]
+     }
+    },
+    {
+     "text": "That's one car every 16 seconds. But Musk once laughed at a bigger rival",
+     "photo": {
+      "thing": "Tesla Model Y 2025 at Santana Row dllu 02",
+      "backup": "Tesla Model Y 2025 at Santana Row",
+      "mood": "red"
+     }
+    },
+    {
+     "text": "2026 was a record year too: 1.84 million cars, after two years of falling",
+     "photo": {
+      "thing": "Tesla Gigafactory 4 DJI 20230728123435",
+      "backup": "Tesla Gigafactory 4",
+      "mood": "gold"
+     }
+    },
+    {
+     "text": "One rival passed that by November. It used to make phone batteries. Who?",
+     "photo": {
+      "person": "Wang Chuanfu",
+      "with": "168121679",
+      "mood": "teal",
+      "hidden": true
+     }
+    },
+    {
+     "text": "BYD, from China. It sold about 2.26 million electric cars in 11 months",
+     "photo": {
+      "person": "Wang Chuanfu",
+      "with": "168121679",
+      "mood": "teal",
+      "same": true,
+      "insets": [
+       {
+        "thing": "Yangwang U9 JMS 2025",
+        "backup": "Showcar Yangwang U9",
+        "mood": "red"
+       }
+      ]
+     }
+    },
+    {
+     "text": "In 2011, a TV interviewer asked Elon Musk about BYD. What did he do?",
+     "photo": {
+      "thing": "Bilbao 05 2012 BYD F3DM 2438",
+      "backup": "BYD F3DM",
+      "mood": "violet"
+     }
+    },
+    {
+     "text": "He laughed. Then he asked: \"Have you seen their car?\"",
+     "photo": {
+      "person": "Elon Musk",
+      "with": "15027247",
+      "mood": "violet"
+     }
+    },
+    {
+     "text": "Warren Buffett's company had already invested. So did Musk ever change his mind?",
+     "photo": {
+      "person": "Warren Buffett",
+      "with": "195330894",
+      "mood": "gold"
+     }
+    },
+    {
+     "text": "Their cars are highly competitive these days",
+     "photo": {
+      "person": "Elon Musk",
+      "with": "118356931",
+      "mood": "ice"
+     },
+     "by": "Elon Musk, in 2023"
+    },
+    {
+     "text": "x",
+     "photo": {
+      "thing": "Yangwang U9 JMS 2025",
+      "backup": "Showcar Yangwang U9",
+      "mood": "red"
+     }
+    }
+   ],
+   "caption": "Tesla just had its best quarter ever: 511,037 vehicles. But a rival Elon Musk once laughed at sells more electric cars. 🚗⚡\n\nTesla delivered 1,835,718 vehicles in 2026, beating its 2023 record of 1,808,581.\n\nChina's BYD had already sold about 2.26 million fully electric cars by the end of November. (That leaves out its plug-in hybrids.)\n\nIn a 2011 Bloomberg interview, Musk laughed when BYD came up: \"Have you seen their car?\" In 2023 he said that was many years ago, and that BYD's cars are \"highly competitive these days.\"\n\n(Slide 6 shows a 2012 photo of an early BYD. The red car on slides 5 and 10 is BYD's Yangwang U9. Other photos are from earlier years.)\n\nWould you pick a Tesla or a BYD?",
+   "hashtags": [
+    "Tesla",
+    "ElonMusk",
+    "BYD",
+    "ElectricCars"
+   ],
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/tesla-fourth-quarter-2026-production-140800611.html",
+    "https://finance.yahoo.com/technology/article/tesla-posted-record-annual-vehicle-sales-after-2-years-of-declines-142748261.html",
+    "https://www.roic.ai/news/tesla-q4-deliveries-beat-expectations-by-66-setting-records-01-02-2027",
+    "https://teslant.com/en/news/byd-full-year-2026-4605774-vehicles-flat-overseas-record-china-down-leapmotor-2027-01",
+    "https://startupfortune.com/byd-grew-by-just-3338-vehicles-in-2026-as-exports-offset-a-china-slump/",
+    "https://fortune.com/2023/05/27/elon-musk-byd-china-tesla/",
+    "https://www.cnbc.com/2024/01/05/how-byd-grew-from-a-phone-battery-maker-to-ev-giant-taking-on-tesla.html"
+   ],
+   "twist": {
+    "type": "before",
+    "text": "In 2011 Elon Musk laughed on TV at BYD, the rival that now sells more electric cars than Tesla",
+    "slide": 7,
+    "source": "https://fortune.com/2023/05/27/elon-musk-byd-china-tesla/"
+   }
+  }
+ ]
+}
