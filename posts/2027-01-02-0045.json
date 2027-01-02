@@ -1,0 +1,121 @@
+{
+ "date": "2027-01-02",
+ "posts": [
+  {
+   "slot": "00:45",
+   "kind": "news",
+   "broke_at": "2027-01-01T13:44:00-05:00",
+   "block_end": "2027-01-02T00:00:00-05:00",
+   "labels": {
+    "topic": "sport",
+    "style": "first-ever",
+    "hook": "record"
+   },
+   "send_to": "a dad or friend who never misses the Rose Bowl on New Year's Day",
+   "why": "Share and save: a first in 113 years that every football fan is talking about, plus a wartime story most of them have never heard.",
+   "slides": [
+    {
+     "text": "The Rose Bowl was postponed for the first time in 113 years",
+     "photo": {
+      "thing": "Rose Bowl Stadium looking North",
+      "mood": "ice",
+      "backup": "Rose Bowl Stadium"
+     }
+    },
+    {
+     "text": "It was never postponed before, not even after Pearl Harbor. So what happened?",
+     "photo": {
+      "thing": "2020 Rose Bowl Game",
+      "mood": "gold",
+      "backup": "2017 Rose Bowl Game"
+     }
+    },
+    {
+     "text": "Over 8 inches of rain in 2 days, plus a tornado, in nearby Altadena",
+     "photo": {
+      "thing": "Flooded street in Sacramento with stop sign and whirlpool",
+      "mood": "teal",
+      "backup": "Flooded street"
+     }
+    },
+    {
+     "text": "Texas vs. Wake Forest moved to Saturday, 4 p.m. ET. But 1942 was stranger",
+     "photo": {
+      "thing": "American-football-1573095",
+      "mood": "fire",
+      "backup": "2007 Texas Longhorns football team entry"
+     }
+    },
+    {
+     "text": "Weeks after Pearl Harbor, officials feared an attack. Where did the game go?",
+     "photo": {
+      "thing": "EXTERIOR SOUTH SIDE SIGN AND MAIN ENTRY VIEW, FACING NORTHEAST. - Rose Bowl Stadium",
+      "mood": "red",
+      "backup": "Rose Bowl Stadium in Pasadena from Flickr"
+     }
+    },
+    {
+     "text": "Durham, North Carolina, across the country. This is a real ticket from that day",
+     "photo": {
+      "thing": "1942 Rose Bowl Ticket",
+      "mood": "gold",
+      "backup": "Wallace Wade Stadium"
+     }
+    },
+    {
+     "text": "Duke lost in the mud. Then what did its 49-year-old coach do?",
+     "photo": {
+      "thing": "Event at Wallace Wade Stadium",
+      "mood": "ice",
+      "backup": "Wallace Wade Stadium 01"
+     }
+    },
+    {
+     "text": "Wallace Wade, in the hat, rejoined the Army and led artillery in Europe",
+     "photo": {
+      "thing": "Dan Hill and Eric Tipton of the Duke Blue Devils with Coach Wallace Wade",
+      "mood": "gold",
+      "backup": "Wallace Wade Stadium"
+     }
+    },
+    {
+     "text": "I felt like we should stay together as a team",
+     "photo": {
+      "thing": "Wallace Wade Stadium Blue Devil Tower under construction",
+      "mood": "violet",
+      "backup": "Wallace Wade Stadium"
+     },
+     "by": "Wallace Wade"
+    },
+    {
+     "text": "x",
+     "photo": {
+      "thing": "Colorado street bridge night lights underside",
+      "mood": "fire",
+      "backup": "Colorado Street Bridge"
+     }
+    }
+   ],
+   "caption": "The Rose Bowl was postponed for the first time in its history. 🌹🌧️\n\nHeavy rain, flooding and a tornado near Pasadena stopped Texas vs. Wake Forest on New Year's Day, hours before kickoff. The new time is Saturday, January 2, at 4 p.m. ET on ESPN.\n\nIt has been moved before, but never delayed. After Pearl Harbor, the 1942 game went to Duke's stadium in Durham, North Carolina. Oregon State beat Duke 20-16 in the mud.\n\nThen Duke's coach, Wallace Wade, went back into the Army at 49. His players were going to war, and he wanted to stay with them. Duke's stadium now carries his name.\n\n(Photos are from earlier years.)\n\nWho wins on Saturday, Texas or Wake Forest?",
+   "hashtags": [
+    "RoseBowl",
+    "TexasLonghorns",
+    "WakeForest",
+    "CollegeFootball",
+    "WallaceWade"
+   ],
+   "sources": [
+    "https://www.accuweather.com/en/sports/rose-bowl-game-postponed-for-first-time-in-history-due-to-flooding-severe-weather/1983322",
+    "https://sports.yahoo.com/college-football/breaking-news/article/rose-bowl-moved-to-4-pm-et-saturday-because-of-torrential-rain-in-southern-california-185254173.html",
+    "https://www.si.com/more-sports/2013/08/14/1942-rose-bowl",
+    "https://militaryhistorynow.com/2016/10/05/from-football-cleats-to-army-boots-how-the-1942-rose-bowl-marked-the-end-of-innocence-for-a-handful-of-young-athletes"
+   ],
+   "twist": {
+    "type": "overlooked-person",
+    "text": "The Duke coach who lost the relocated 1942 Rose Bowl rejoined the Army at 49 to go to war like his players",
+    "slide": 8,
+    "source": "https://www.si.com/more-sports/2013/08/14/1942-rose-bowl"
+   }
+  }
+ ]
+}
