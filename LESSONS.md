@@ -1,5 +1,7 @@
 # What we have learned (keep under 40 lines; newest first)
 
+- 2027-01-02: If a transcript comes out as nonsense (party noise, old or soft voices), add ` | medium.en` after the reference in `speech.txt` to listen again with a better model. Then correct the last wrong words by hand. NASA names with spaces work now.
+- 2027-01-02: NASA calls between a star on Earth and an astronaut switch faces by themselves and the sound is clean: a question, a pause, a punchline. Search NASA for "downlink" plus a famous name.
 - 2027-01-01: White House clips fade to a blue title card right after the last word. End the cut before the fade and add `"hold": 1.5`, so the last word is not swallowed and the face stays.
 - 2027-01-01: Preview one Reel per send. When several files go together, only the first one was made.
 - 2027-01-01: Lectures often show slides while the best line is said. Interviews filmed for one person (White House medal interviews) keep the face close all the time: look there first.
