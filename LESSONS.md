@@ -1,5 +1,6 @@
 # What we have learned (keep under 40 lines; newest first)
 
+- 2027-01-02: Action photos: the program takes the largest face, which can be an opponent or a bystander (Jaylen Brown's drive showed someone else). Check every face against the name. Fiserv Forum night photos contain political banners; "Fiserv Forum IMG 0394" is clean. To force one exact photo of a star, put its full title in `person`.
 - 2027-01-02: If a transcript comes out as nonsense (party noise, old or soft voices), add ` | medium.en` after the reference in `speech.txt` to listen again with a better model. Then correct the last wrong words by hand. NASA names with spaces work now.
 - 2027-01-02: NASA calls between a star on Earth and an astronaut switch faces by themselves and the sound is clean: a question, a pause, a punchline. Search NASA for "downlink" plus a famous name.
 - 2027-01-01: White House clips fade to a blue title card right after the last word. End the cut before the fade and add `"hold": 1.5`, so the last word is not swallowed and the face stays.
