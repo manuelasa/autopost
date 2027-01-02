@@ -15,7 +15,7 @@
    "why": "share and comment: Marvel fans will send the Doctor Doom detail to each other, and the question on slide 6 keeps people swiping",
    "slides": [
     {
-     "text": "Robert Downey Jr.'s Avengers movie hit $1.7 billion in about 2 weeks",
+     "text": "Robert Downey Jr. is back. His new movie already made $1.7 billion",
      "photo": {
       "person": "Robert Downey Jr.",
       "with": "192867316",
@@ -35,7 +35,7 @@
      }
     },
     {
-     "text": "This time he isn't Iron Man. He plays the villain, Doctor Doom",
+     "text": "In Avengers: Doomsday, he isn't the hero. He plays the villain, Doctor Doom",
      "photo": {
       "person": "Robert Downey Jr.",
       "with": "192676983",
@@ -77,7 +77,7 @@
      "text": "Before Iron Man, Marvel met Downey about a different role. Can you guess which?",
      "photo": {
       "person": "Robert Downey Jr.",
-      "with": "115307496",
+      "with": "192676976",
       "mood": "red",
       "hidden": true
      }
@@ -101,9 +101,9 @@
     {
      "text": "So Downey became Iron Man in 2008. Now he finally gets to be Doom",
      "photo": {
-      "person": "Robert Downey Jr.",
-      "with": "192676976",
-      "mood": "gold"
+      "thing": "Inside Grauman's Chinese Theatre 1",
+      "backup": "Grauman's Chinese Theatre",
+      "mood": "fire"
      }
     },
     {
