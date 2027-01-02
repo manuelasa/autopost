@@ -1,0 +1,143 @@
+{
+ "date": "2027-01-01",
+ "posts": [
+  {
+   "slot": "19:57",
+   "kind": "news",
+   "broke_at": "2027-01-01T13:46:00-05:00",
+   "block_end": "2027-01-01T19:12:00-05:00",
+   "labels": {
+    "topic": "celebrity",
+    "style": "hidden-story",
+    "hook": "money"
+   },
+   "send_to": "the friend who has watched every Marvel movie in order",
+   "why": "share and comment: Marvel fans will send the Doctor Doom detail to each other, and the question on slide 6 keeps people swiping",
+   "slides": [
+    {
+     "text": "Robert Downey Jr.'s Avengers movie hit $1.7 billion in about 2 weeks",
+     "photo": {
+      "person": "Robert Downey Jr.",
+      "with": "192867316",
+      "mood": "red",
+      "panels": [
+       {
+        "person": "Chris Evans",
+        "with": "27440635",
+        "mood": "ice"
+       },
+       {
+        "person": "Chris Hemsworth",
+        "with": "81072292",
+        "mood": "fire"
+       }
+      ]
+     }
+    },
+    {
+     "text": "This time he isn't Iron Man. He plays the villain, Doctor Doom",
+     "photo": {
+      "person": "Robert Downey Jr.",
+      "with": "192676983",
+      "mood": "teal"
+     }
+    },
+    {
+     "text": "But his link to Doom is older than Iron Man. How? First, the money",
+     "photo": {
+      "person": "Robert Downey Jr.",
+      "with": "192676960",
+      "mood": "violet"
+     }
+    },
+    {
+     "text": "Its first weekend in the US and Canada made $365 million, the biggest ever",
+     "photo": {
+      "people": [
+       {
+        "person": "Chris Evans",
+        "with": "138937781"
+       },
+       {
+        "person": "Chris Hemsworth",
+        "with": "151174343"
+       }
+      ]
+     }
+    },
+    {
+     "text": "$1 billion in 6 days. Then $28 million more on New Year's Eve alone",
+     "photo": {
+      "thing": "Entrance of Grauman's Chinese Theatre at night in June 2016",
+      "backup": "TCL Chinese Theatre",
+      "mood": "gold"
+     }
+    },
+    {
+     "text": "Before Iron Man, Marvel met Downey about a different role. Can you guess which?",
+     "photo": {
+      "person": "Robert Downey Jr.",
+      "with": "115307496",
+      "mood": "red",
+      "hidden": true
+     }
+    },
+    {
+     "text": "Doctor Doom. The same villain he plays now, about 20 years later",
+     "photo": {
+      "person": "Robert Downey Jr.",
+      "mood": "red",
+      "same": true
+     }
+    },
+    {
+     "text": "Iron Man's director, Jon Favreau, told that story. Another actor got Doom in 2005",
+     "photo": {
+      "person": "Jon Favreau",
+      "with": "34298062",
+      "mood": "ice"
+     }
+    },
+    {
+     "text": "So Downey became Iron Man in 2008. Now he finally gets to be Doom",
+     "photo": {
+      "person": "Robert Downey Jr.",
+      "with": "192676976",
+      "mood": "gold"
+     }
+    },
+    {
+     "text": "x",
+     "photo": {
+      "thing": "Intuit Dome Eastern Exterior",
+      "backup": "Intuit Dome",
+      "mood": "violet"
+     }
+    }
+   ],
+   "caption": "Robert Downey Jr. is back, and Avengers: Doomsday has already made $1.7 billion worldwide. 🎬\n\nThat count runs through New Year's Eve, when it made $28 million in a single day. It also had the biggest opening weekend ever in the US and Canada: $365 million.\n\nThe part most people miss: before he was Iron Man, Marvel had already met with Downey about playing Doctor Doom. Iron Man director Jon Favreau has told the story. Julian McMahon played Doom in the 2005 Fantastic Four, and Downey became Iron Man in 2008.\n\n(That's ticket sales, not what he was paid.)\n\nIron Man or Doctor Doom: which Downey do you like more?",
+   "hashtags": [
+    "RobertDowneyJr",
+    "AvengersDoomsday",
+    "DoctorDoom",
+    "Marvel",
+    "BoxOffice"
+   ],
+   "twist": {
+    "type": "before",
+    "text": "Before Iron Man, Marvel had already met with Downey about playing Doctor Doom",
+    "slide": 7,
+    "source": "https://www.denofgeek.com/movies/marvel-robert-downey-jr-doctor-doom"
+   },
+   "sources": [
+    "https://www.cbr.com/marvels-44b-box-office-comeback-ends-7-year-streak-mcu/",
+    "https://khanlist.com/story/marvel-cinematic-universe-racks-up-44b-in-2026-more-than-5ea5c1e3",
+    "https://thedisneyscoop.com/avengers-doomsday-crosses-1-7-billion-worldwide-new-years-eve",
+    "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/20/doomsday-leads-a-box-office-bonanza-despite-bad-reviews-as-dune-scores-with-audiences",
+    "https://www.comicbasics.com/avengers-doomsday-passes-the-lion-king-and-jurassic-world-at-the-global-box-office/",
+    "https://www.denofgeek.com/movies/marvel-robert-downey-jr-doctor-doom",
+    "https://www.gamespot.com/articles/robert-downey-jr-almost-played-dr-doom-before-iron-man/1100-6514563/"
+   ]
+  }
+ ]
+}
