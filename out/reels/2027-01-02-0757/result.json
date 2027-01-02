@@ -1,6 +1,6 @@
 {
  "ok": true,
- "seconds": 32.9,
+ "seconds": 33.0,
  "source": "1280x720",
  "captions": [
   "seven years ago,",
@@ -13,7 +13,7 @@
   "perform a song from a",
   "hip-hop album they were",
   "working on.",
-  "And And I'm quoting him,",
+  "And I'm quoting him,",
   "about the life of",
   "somebody who embodies",
   "hip-hop,",
@@ -23,5 +23,7 @@
   "laughing.",
   "But Lin-Manuel was serious.",
   "And who's laughing now?"
- ]
+ ],
+ "buffer_id": "6b38ea0685d68a419cc44dff",
+ "due": "2027-01-02T07:57:00-05:00"
 }
