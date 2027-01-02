@@ -9,7 +9,7 @@ It has been moved before, but never delayed. After Pearl Harbor, the 1942 game w
 
 Then Duke's coach, Wallace Wade, went back into the Army at 49. His players were going to war, and he wanted to stay with them. Duke's stadium now carries his name.
 
-(Photos are from earlier years.)
+(Photos are from earlier years. The flooded street is in Sacramento.)
 
 Who wins on Saturday, Texas or Wake Forest?
 
@@ -23,8 +23,8 @@ Photos via Wikimedia Commons, all edited (cropped, relit, combined, text added):
 7. Duke University, Public domain, commons.wikimedia.org/?curid=129092492
 8. Los Angeles Times, CC BY 4.0, commons.wikimedia.org/?curid=137002003
 9. B, CC BY-SA 4.0, commons.wikimedia.org/?curid=73496449
-10. Kleaphotographer, CC BY-SA 4.0, commons.wikimedia.org/?curid=95470771
-Licences: creativecommons.org/licenses/by-sa/4.0, creativecommons.org/licenses/by/4.0
+10. Flickr user Xurble, CC BY 2.0, commons.wikimedia.org/?curid=1651593
+Licences: creativecommons.org/licenses/by-sa/4.0, creativecommons.org/licenses/by/2.0, creativecommons.org/licenses/by/4.0
 Slides made from BY-SA photos are shared under the same licence.
 
 #RoseBowl #TexasLonghorns #WakeForest #CollegeFootball #WallaceWade
